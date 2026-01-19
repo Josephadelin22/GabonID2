@@ -2,95 +2,74 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Gabon ID - Sovereign Government Palette */
+    --background: 220 30% 6%;
+    --foreground: 45 30% 95%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 220 25% 10%;
+    --card-foreground: 45 30% 95%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 220 25% 12%;
+    --popover-foreground: 45 30% 95%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Deep Navy Blue - Primary */
+    --primary: 220 60% 15%;
+    --primary-foreground: 45 30% 95%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Gold Accent */
+    --secondary: 45 70% 47%;
+    --secondary-foreground: 220 30% 6%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Emerald Green */
+    --accent: 160 84% 39%;
+    --accent-foreground: 220 30% 6%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 15% 55%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 45 30% 95%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 220 20% 20%;
+    --input: 220 20% 18%;
+    --ring: 45 70% 47%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
-    --sidebar-background: 0 0% 98%;
+    /* Custom Gabon ID tokens */
+    --navy-deep: 220 60% 8%;
+    --navy-medium: 220 50% 15%;
+    --navy-light: 220 40% 22%;
+    --gold: 45 70% 47%;
+    --gold-light: 45 80% 60%;
+    --gold-dark: 45 60% 35%;
+    --emerald: 160 84% 39%;
+    --emerald-light: 160 70% 50%;
+    --emerald-dark: 160 84% 25%;
+    
+    /* Gradients */
+    --gradient-sovereign: linear-gradient(135deg, hsl(220 60% 8%) 0%, hsl(160 40% 12%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(45 70% 47%) 0%, hsl(45 60% 35%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(220 25% 12%) 0%, hsl(220 30% 8%) 100%);
+    --gradient-blockchain: linear-gradient(180deg, rgba(201, 162, 39, 0.1) 0%, transparent 50%);
+    
+    /* Shadows */
+    --shadow-gold: 0 4px 30px -5px hsla(45, 70%, 47%, 0.3);
+    --shadow-card: 0 8px 32px -8px hsla(220, 60%, 5%, 0.6);
+    --shadow-sos: 0 0 40px -5px hsla(0, 72%, 51%, 0.5);
 
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 220 60% 8%;
+    --sidebar-foreground: 45 30% 95%;
+    --sidebar-primary: 45 70% 47%;
+    --sidebar-primary-foreground: 220 30% 6%;
+    --sidebar-accent: 220 40% 15%;
+    --sidebar-accent-foreground: 45 30% 95%;
+    --sidebar-border: 220 20% 20%;
+    --sidebar-ring: 45 70% 47%;
   }
 }
 
@@ -100,6 +79,160 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .gabon-gradient {
+    background: var(--gradient-sovereign);
+  }
+
+  .gold-gradient {
+    background: var(--gradient-gold);
+  }
+
+  .card-gradient {
+    background: var(--gradient-card);
+  }
+
+  .blockchain-mesh {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .blockchain-mesh::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 20% 30%, hsla(45, 70%, 47%, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, hsla(160, 84%, 39%, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+
+  .text-gold-gradient {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+
+  .bg-navy-deep {
+    background-color: hsl(var(--navy-deep));
+  }
+
+  .bg-navy-medium {
+    background-color: hsl(var(--navy-medium));
+  }
+
+  .glow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .glow-sos {
+    box-shadow: var(--shadow-sos);
+    animation: pulse-sos 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-sos {
+    0%, 100% {
+      box-shadow: 0 0 20px -5px hsla(0, 72%, 51%, 0.5);
+    }
+    50% {
+      box-shadow: 0 0 40px -5px hsla(0, 72%, 51%, 0.8);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsla(45, 70%, 47%, 0.2) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Biometric scan animation */
+  @keyframes scan {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+  }
+
+  .biometric-scan::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(var(--gold)), transparent);
+    animation: scan 2s ease-in-out infinite;
+  }
+
+  /* Network mesh pattern */
+  .network-pattern {
+    background-image: 
+      radial-gradient(circle at 1px 1px, hsla(45, 70%, 47%, 0.15) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 }
