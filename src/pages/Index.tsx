@@ -1,13 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import { GabonLogo } from "@/components/GabonLogo";
 import { Button } from "@/components/ui/button";
-import { Shield, Users, Lock, ArrowRight } from "lucide-react";
+import { Shield, Users, Lock, ArrowRight, Link2 } from "lucide-react";
 
 export default function Index() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen gabon-gradient blockchain-mesh flex flex-col">
+    <div className="min-h-screen gabon-gradient blockchain-mesh coat-of-arms flex flex-col">
       {/* Network pattern overlay */}
       <div className="fixed inset-0 network-pattern opacity-20 pointer-events-none" />
       
@@ -27,18 +27,21 @@ export default function Index() {
             </p>
           </div>
 
-          {/* Features */}
-          <div className="grid grid-cols-3 gap-4">
+          {/* Features - Glassmorphism */}
+          <div className="grid grid-cols-3 gap-3">
             {[
               { icon: Lock, label: "Documents Sécurisés" },
-              { icon: Shield, label: "Blockchain Certifié" },
+              { icon: Link2, label: "Blockchain Certifié" },
               { icon: Users, label: "Services Consulaires" },
             ].map((feature, index) => (
               <div
                 key={index}
-                className="flex flex-col items-center gap-2 p-3 rounded-xl bg-card/30 border border-border/30"
+                className="flex flex-col items-center gap-2 p-4 rounded-xl glass-card animate-fade-in"
+                style={{ animationDelay: `${index * 150}ms` }}
               >
-                <feature.icon className="w-6 h-6 text-gold" strokeWidth={1.5} />
+                <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center">
+                  <feature.icon className="w-5 h-5 text-gold" strokeWidth={1.5} />
+                </div>
                 <span className="text-xs text-muted-foreground">{feature.label}</span>
               </div>
             ))}
@@ -49,7 +52,7 @@ export default function Index() {
             <Button
               variant="sovereign"
               size="xl"
-              className="w-full"
+              className="w-full glow-gold"
               onClick={() => navigate("/auth")}
             >
               Accéder à mon compte
@@ -70,17 +73,17 @@ export default function Index() {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 p-6 text-center space-y-2">
+      <footer className="relative z-10 p-6 text-center space-y-3">
         <div className="flex items-center justify-center gap-2 text-gold/60">
-          <div className="w-8 h-[1px] bg-gold/30" />
+          <div className="w-8 h-[1px] bg-gradient-to-r from-transparent to-gold/30" />
           <Shield className="w-4 h-4" />
-          <div className="w-8 h-[1px] bg-gold/30" />
+          <div className="w-8 h-[1px] bg-gradient-to-l from-transparent to-gold/30" />
         </div>
         <p className="text-xs text-muted-foreground">
           République Gabonaise • Ministère de l'Intérieur
         </p>
         <p className="text-xs text-gold/50">
-          Propulsé par ANINF & INOV E-TECH
+          Propriété de l'État Gabonais - Sécurisé par INOV E-TECH
         </p>
       </footer>
     </div>

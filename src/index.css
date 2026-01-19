@@ -6,70 +6,76 @@
 
 @layer base {
   :root {
-    /* Gabon ID - Sovereign Government Palette */
-    --background: 220 30% 6%;
+    /* Gabon ID - Official Royal Palette */
+    --background: 220 45% 5%;
     --foreground: 45 30% 95%;
 
-    --card: 220 25% 10%;
+    --card: 220 40% 8%;
     --card-foreground: 45 30% 95%;
 
-    --popover: 220 25% 12%;
+    --popover: 220 40% 10%;
     --popover-foreground: 45 30% 95%;
 
-    /* Deep Navy Blue - Primary */
-    --primary: 220 60% 15%;
+    /* Royal Blue Primary (#002366) */
+    --primary: 220 100% 20%;
     --primary-foreground: 45 30% 95%;
 
-    /* Gold Accent */
-    --secondary: 45 70% 47%;
-    --secondary-foreground: 220 30% 6%;
+    /* Gold Accent (#D4AF37) */
+    --secondary: 43 65% 52%;
+    --secondary-foreground: 220 100% 10%;
 
-    /* Emerald Green */
-    --accent: 160 84% 39%;
-    --accent-foreground: 220 30% 6%;
+    /* Emerald Green (#009B77) */
+    --accent: 163 100% 30%;
+    --accent-foreground: 220 100% 10%;
 
-    --muted: 220 20% 18%;
+    --muted: 220 30% 15%;
     --muted-foreground: 220 15% 55%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 45 30% 95%;
 
-    --border: 220 20% 20%;
-    --input: 220 20% 18%;
-    --ring: 45 70% 47%;
+    --border: 220 30% 18%;
+    --input: 220 30% 12%;
+    --ring: 43 65% 52%;
 
-    --radius: 0.75rem;
+    --radius: 0.875rem;
 
-    /* Custom Gabon ID tokens */
-    --navy-deep: 220 60% 8%;
-    --navy-medium: 220 50% 15%;
-    --navy-light: 220 40% 22%;
-    --gold: 45 70% 47%;
-    --gold-light: 45 80% 60%;
-    --gold-dark: 45 60% 35%;
-    --emerald: 160 84% 39%;
-    --emerald-light: 160 70% 50%;
-    --emerald-dark: 160 84% 25%;
+    /* Custom Gabon ID tokens - Official Colors */
+    --navy-deep: 220 100% 7%;
+    --navy-medium: 220 80% 14%;
+    --navy-light: 220 60% 22%;
+    --gold: 43 65% 52%;
+    --gold-light: 43 75% 62%;
+    --gold-dark: 43 55% 40%;
+    --emerald: 163 100% 30%;
+    --emerald-light: 163 80% 45%;
+    --emerald-dark: 163 100% 20%;
+    
+    /* Glassmorphism */
+    --glass-bg: rgba(0, 35, 102, 0.15);
+    --glass-border: rgba(212, 175, 55, 0.2);
+    --glass-blur: 20px;
     
     /* Gradients */
-    --gradient-sovereign: linear-gradient(135deg, hsl(220 60% 8%) 0%, hsl(160 40% 12%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(45 70% 47%) 0%, hsl(45 60% 35%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(220 25% 12%) 0%, hsl(220 30% 8%) 100%);
-    --gradient-blockchain: linear-gradient(180deg, rgba(201, 162, 39, 0.1) 0%, transparent 50%);
+    --gradient-sovereign: linear-gradient(145deg, hsl(220 100% 7%) 0%, hsl(220 80% 12%) 50%, hsl(163 60% 8%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(43 65% 52%) 0%, hsl(43 55% 40%) 100%);
+    --gradient-card: linear-gradient(145deg, rgba(0, 35, 102, 0.3) 0%, rgba(0, 155, 119, 0.1) 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 100%);
     
     /* Shadows */
-    --shadow-gold: 0 4px 30px -5px hsla(45, 70%, 47%, 0.3);
-    --shadow-card: 0 8px 32px -8px hsla(220, 60%, 5%, 0.6);
-    --shadow-sos: 0 0 40px -5px hsla(0, 72%, 51%, 0.5);
+    --shadow-gold: 0 4px 30px -5px hsla(43, 65%, 52%, 0.4);
+    --shadow-card: 0 8px 32px -8px hsla(220, 100%, 5%, 0.8);
+    --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --shadow-sos: 0 0 50px -5px hsla(0, 72%, 51%, 0.6);
 
-    --sidebar-background: 220 60% 8%;
+    --sidebar-background: 220 100% 7%;
     --sidebar-foreground: 45 30% 95%;
-    --sidebar-primary: 45 70% 47%;
-    --sidebar-primary-foreground: 220 30% 6%;
-    --sidebar-accent: 220 40% 15%;
+    --sidebar-primary: 43 65% 52%;
+    --sidebar-primary-foreground: 220 100% 10%;
+    --sidebar-accent: 220 60% 15%;
     --sidebar-accent-foreground: 45 30% 95%;
-    --sidebar-border: 220 20% 20%;
-    --sidebar-ring: 45 70% 47%;
+    --sidebar-border: 220 30% 18%;
+    --sidebar-ring: 43 65% 52%;
   }
 }
 
@@ -101,6 +107,30 @@
     background: var(--gradient-card);
   }
 
+  /* Glassmorphism */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-card {
+    background: linear-gradient(135deg, rgba(0, 35, 102, 0.25) 0%, rgba(0, 155, 119, 0.1) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  .glass-surface {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
   .blockchain-mesh {
     position: relative;
     overflow: hidden;
@@ -114,13 +144,38 @@
     right: 0;
     bottom: 0;
     background-image: 
-      radial-gradient(circle at 20% 30%, hsla(45, 70%, 47%, 0.08) 0%, transparent 50%),
-      radial-gradient(circle at 80% 70%, hsla(160, 84%, 39%, 0.06) 0%, transparent 50%);
+      radial-gradient(circle at 20% 30%, hsla(43, 65%, 52%, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, hsla(163, 100%, 30%, 0.08) 0%, transparent 50%);
     pointer-events: none;
+  }
+
+  /* Coat of Arms Watermark */
+  .coat-of-arms {
+    position: relative;
+  }
+
+  .coat-of-arms::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='none' stroke='%23D4AF37' stroke-width='1' opacity='0.1'/%3E%3Cpath d='M50 10 L55 30 L75 30 L60 42 L67 62 L50 50 L33 62 L40 42 L25 30 L45 30 Z' fill='none' stroke='%23D4AF37' stroke-width='0.5' opacity='0.08'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23009B77' stroke-width='0.5' opacity='0.08'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    pointer-events: none;
+    opacity: 0.5;
   }
 
   .text-gold {
     color: hsl(var(--gold));
+  }
+
+  .text-emerald {
+    color: hsl(var(--emerald));
   }
 
   .text-gold-gradient {
@@ -153,10 +208,10 @@
 
   @keyframes pulse-sos {
     0%, 100% {
-      box-shadow: 0 0 20px -5px hsla(0, 72%, 51%, 0.5);
+      box-shadow: 0 0 30px -5px hsla(0, 72%, 51%, 0.5);
     }
     50% {
-      box-shadow: 0 0 40px -5px hsla(0, 72%, 51%, 0.8);
+      box-shadow: 0 0 60px -5px hsla(0, 72%, 51%, 0.9);
     }
   }
 
@@ -178,15 +233,63 @@
     }
   }
 
+  /* Blockchain Chain Animation */
+  @keyframes blockchain-chain {
+    0% {
+      stroke-dashoffset: 1000;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes blockchain-pulse {
+    0%, 100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes node-connect {
+    0% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+    100% {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+  }
+
   .animate-float {
     animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-blockchain-chain {
+    animation: blockchain-chain 2s ease-out forwards;
+  }
+
+  .animate-blockchain-pulse {
+    animation: blockchain-pulse 2s ease-in-out infinite;
+  }
+
+  .animate-node-connect {
+    animation: node-connect 0.6s ease-out forwards;
   }
 
   .shimmer {
     background: linear-gradient(
       90deg,
       transparent 0%,
-      hsla(45, 70%, 47%, 0.2) 50%,
+      hsla(43, 65%, 52%, 0.3) 50%,
       transparent 100%
     );
     background-size: 200% 100%;
@@ -214,16 +317,61 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, hsl(var(--gold)), transparent);
+    height: 3px;
+    background: linear-gradient(90deg, transparent, hsl(var(--gold)), hsl(var(--emerald)), transparent);
     animation: scan 2s ease-in-out infinite;
   }
 
   /* Network mesh pattern */
   .network-pattern {
     background-image: 
-      radial-gradient(circle at 1px 1px, hsla(45, 70%, 47%, 0.15) 1px, transparent 0);
+      radial-gradient(circle at 1px 1px, hsla(43, 65%, 52%, 0.2) 1px, transparent 0);
     background-size: 40px 40px;
+  }
+
+  /* Loading bar animation */
+  @keyframes loading-progress {
+    0% {
+      width: 0%;
+    }
+    20% {
+      width: 20%;
+    }
+    50% {
+      width: 60%;
+    }
+    80% {
+      width: 85%;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+
+  .loading-bar {
+    animation: loading-progress 3s ease-out forwards;
+  }
+
+  /* Countdown circle animation */
+  @keyframes countdown-pulse {
+    0%, 100% {
+      stroke-opacity: 0.8;
+    }
+    50% {
+      stroke-opacity: 1;
+    }
+  }
+
+  .countdown-circle {
+    animation: countdown-pulse 2s ease-in-out infinite;
+  }
+
+  /* State footer */
+  .state-footer {
+    @apply text-xs text-center py-4 px-6;
+    @apply border-t border-gold/20;
+    @apply bg-navy-deep/50;
+    color: hsla(43, 65%, 52%, 0.6);
   }
 }
 
