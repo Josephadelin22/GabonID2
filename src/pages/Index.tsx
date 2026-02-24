@@ -1,7 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import { GabonLogo } from "@/components/GabonLogo";
 import { Button } from "@/components/ui/button";
-import { Shield, Users, Lock, ArrowRight, Link2, LockKeyhole } from "lucide-react";
+import { ArrowRight, LockKeyhole } from "lucide-react";
+import { PunuMaskIcon, KotaReliquaryIcon, IntoreShieldIcon } from "@/components/icons";
 
 export default function Index() {
   const navigate = useNavigate();
@@ -27,12 +28,12 @@ export default function Index() {
             </p>
           </div>
 
-          {/* Features - Glassmorphism */}
+          {/* Features - Cultural Icons */}
           <div className="grid grid-cols-3 gap-3">
             {[
-              { icon: Lock, label: "Documents Sécurisés" },
-              { icon: Link2, label: "Blockchain Certifié" },
-              { icon: Users, label: "Services Consulaires" },
+              { icon: KotaReliquaryIcon, label: "Documents Sécurisés" },
+              { icon: IntoreShieldIcon, label: "Recensement Certifié" },
+              { icon: PunuMaskIcon, label: "Identité Souveraine" },
             ].map((feature, index) => (
               <div
                 key={index}
@@ -40,7 +41,7 @@ export default function Index() {
                 style={{ animationDelay: `${index * 150}ms` }}
               >
                 <div className="w-10 h-10 rounded-full bg-jaune/20 flex items-center justify-center">
-                  <feature.icon className="w-5 h-5 text-jaune" strokeWidth={1.5} />
+                  <feature.icon className="w-6 h-6 text-jaune" strokeWidth={1.5} />
                 </div>
                 <span className="text-xs text-muted-foreground">{feature.label}</span>
               </div>
@@ -66,7 +67,7 @@ export default function Index() {
       <footer className="relative z-10 p-6 text-center space-y-3">
         <div className="flex items-center justify-center gap-2 text-gold/60">
           <div className="w-8 h-[1px] bg-gradient-to-r from-transparent to-gold/30" />
-          <Shield className="w-4 h-4" />
+          <PunuMaskIcon className="w-5 h-5 text-gold/40" strokeWidth={1} />
           <div className="w-8 h-[1px] bg-gradient-to-l from-transparent to-gold/30" />
         </div>
         <p className="text-xs text-muted-foreground">

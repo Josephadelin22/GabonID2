@@ -7,23 +7,21 @@ import { GabonLogo } from "@/components/GabonLogo";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import {
-  Lock,
   Building2,
-  GraduationCap,
   Wallet,
   FileText,
   Users,
   Bell,
   Calendar,
   CheckCircle2,
-  ClipboardCheck,
   Send,
 } from "lucide-react";
+import { KotaReliquaryIcon, IntoreShieldIcon, WisdomSpearIcon } from "@/components/icons";
 
 const services = [
-  { id: "vault", icon: Lock, title: "Coffre-Fort", description: "Documents chiffrés et certifiés blockchain", badge: "Sécurisé", variant: "gold" as const, path: "/vault" },
+  { id: "vault", icon: KotaReliquaryIcon, title: "Coffre-Fort", description: "Documents chiffrés et certifiés blockchain", badge: "Sécurisé", variant: "gold" as const, path: "/vault" },
   { id: "consular", icon: Building2, title: "Service Consulaire", description: "Recensement et demande de passeport", variant: "default" as const, path: "/consular" },
-  { id: "academic", icon: GraduationCap, title: "Académie & Bourses", description: "Connexion directe avec l'ANBG", badge: "ANBG", variant: "emerald" as const, path: "/academic" },
+  { id: "academic", icon: WisdomSpearIcon, title: "Académie & Bourses", description: "Connexion directe avec l'ANBG", badge: "ANBG", variant: "emerald" as const, path: "/academic" },
   { id: "payment", icon: Wallet, title: "Paiement", description: "Frais consulaires et factures", variant: "default" as const, path: "/payment" },
 ];
 
@@ -78,7 +76,7 @@ export default function DashboardPage() {
         <section className="p-5 rounded-2xl glass-card border border-primary/10">
           <div className="flex items-center gap-3 mb-3">
             <div className="w-10 h-10 rounded-lg bg-jaune/10 flex items-center justify-center">
-              <ClipboardCheck className="w-5 h-5 text-jaune" strokeWidth={1.5} />
+              <IntoreShieldIcon className="w-6 h-6 text-jaune" strokeWidth={1.5} />
             </div>
             <div>
               <h3 className="font-semibold text-foreground">Check-in Semestriel</h3>
