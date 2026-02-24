@@ -7,7 +7,7 @@ export default function Index() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen gabon-gradient blockchain-mesh coat-of-arms flex flex-col">
+    <div className="sovereign-dark min-h-screen gabon-gradient blockchain-mesh coat-of-arms imigongo-pattern flex flex-col">
       {/* Network pattern overlay */}
       <div className="fixed inset-0 network-pattern opacity-20 pointer-events-none" />
       
@@ -39,8 +39,8 @@ export default function Index() {
                 className="flex flex-col items-center gap-2 p-4 rounded-xl glass-card animate-fade-in"
                 style={{ animationDelay: `${index * 150}ms` }}
               >
-                <div className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center">
-                  <feature.icon className="w-5 h-5 text-gold" strokeWidth={1.5} />
+                <div className="w-10 h-10 rounded-full bg-jaune/20 flex items-center justify-center">
+                  <feature.icon className="w-5 h-5 text-jaune" strokeWidth={1.5} />
                 </div>
                 <span className="text-xs text-muted-foreground">{feature.label}</span>
               </div>

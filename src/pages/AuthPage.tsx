@@ -25,7 +25,6 @@ export default function AuthPage() {
     setStep("verifying");
   };
 
-  // DGDI Verification simulation
   useEffect(() => {
     if (step === "verifying") {
       const interval = setInterval(() => {
@@ -47,27 +46,22 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen gabon-gradient blockchain-mesh coat-of-arms flex flex-col items-center justify-center p-6">
-      {/* Network pattern overlay */}
+    <div className="sovereign-dark min-h-screen gabon-gradient blockchain-mesh coat-of-arms imigongo-pattern flex flex-col items-center justify-center p-6">
       <div className="fixed inset-0 network-pattern opacity-30 pointer-events-none" />
       
-      {/* Content */}
       <div className="relative z-10 w-full max-w-md space-y-8 animate-fade-in">
-        {/* Logo */}
         <div className="flex justify-center">
           <GabonLogo size="xl" />
         </div>
 
-        {/* Auth Card - Glassmorphism */}
         <div className="relative p-6 rounded-2xl glass-card overflow-hidden">
           {/* Blockchain decorative nodes */}
-          <div className="absolute -top-3 -left-3 w-6 h-6 rounded-full bg-gold/20 border border-gold/40 animate-blockchain-pulse" />
+          <div className="absolute -top-3 -left-3 w-6 h-6 rounded-full bg-jaune/20 border border-jaune/40 animate-blockchain-pulse" />
           <div className="absolute -bottom-2 -right-2 w-4 h-4 rounded-full bg-emerald/30 border border-emerald/50 animate-blockchain-pulse" style={{ animationDelay: "0.5s" }} />
           <div className="absolute top-1/2 -left-1 w-3 h-3 rounded-full bg-gold/15 border border-gold/30 animate-blockchain-pulse" style={{ animationDelay: "1s" }} />
           
-          {/* Blockchain connecting lines */}
           <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible" style={{ zIndex: -1 }}>
-            <line x1="-12" y1="-12" x2="50" y2="50" stroke="hsl(43, 65%, 52%)" strokeWidth="0.5" strokeOpacity="0.2" strokeDasharray="4 4" />
+            <line x1="-12" y1="-12" x2="50" y2="50" stroke="hsl(49, 97%, 54%)" strokeWidth="0.5" strokeOpacity="0.2" strokeDasharray="4 4" />
             <line x1="calc(100% + 8)" y1="calc(100% + 8)" x2="calc(100% - 50)" y2="calc(100% - 50)" stroke="hsl(163, 100%, 30%)" strokeWidth="0.5" strokeOpacity="0.2" strokeDasharray="4 4" />
           </svg>
           
@@ -129,16 +123,15 @@ export default function AuthPage() {
                 <h2 className="text-xl font-serif font-bold text-foreground">
                   Vérification en cours
                 </h2>
-                <p className="text-sm text-gold animate-pulse">
+                <p className="text-sm text-jaune animate-pulse">
                   Connexion avec la base DGDI Libreville...
                 </p>
               </div>
 
-              {/* Loading Bar */}
               <div className="space-y-3">
                 <div className="h-2 rounded-full bg-navy-medium overflow-hidden">
                   <div 
-                    className="h-full rounded-full bg-gradient-to-r from-gold via-emerald to-gold transition-all duration-100"
+                    className="h-full rounded-full bg-gradient-to-r from-jaune via-emerald to-gold transition-all duration-100"
                     style={{ width: `${loadingProgress}%` }}
                   />
                 </div>
@@ -148,7 +141,6 @@ export default function AuthPage() {
                 </div>
               </div>
 
-              {/* Status indicators */}
               <div className="space-y-2">
                 <div className={`flex items-center gap-2 text-sm ${loadingProgress > 30 ? "text-emerald" : "text-muted-foreground"}`}>
                   <CheckCircle2 className={`w-4 h-4 ${loadingProgress > 30 ? "animate-node-connect" : "opacity-30"}`} />
@@ -184,7 +176,7 @@ export default function AuthPage() {
               <div className="flex flex-col items-center space-y-4">
                 <BiometricButton onSuccess={handleBiometricSuccess} />
                 <p className="text-sm text-muted-foreground flex items-center gap-2">
-                  <Fingerprint className="w-4 h-4 text-gold" />
+                  <Fingerprint className="w-4 h-4 text-jaune" />
                   Scan FaceID / Liveness Detection
                 </p>
               </div>
@@ -203,7 +195,6 @@ export default function AuthPage() {
           )}
         </div>
 
-        {/* State Footer */}
         <div className="text-center space-y-2">
           <p className="text-xs text-muted-foreground">
             République Gabonaise • Ministère de l'Intérieur
