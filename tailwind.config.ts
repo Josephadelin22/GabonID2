@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        serif: ['Playfair Display', 'serif'],
+        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+        serif: ['Cinzel', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -76,6 +76,10 @@ export default {
           DEFAULT: "hsl(var(--emerald))",
           light: "hsl(var(--emerald-light))",
           dark: "hsl(var(--emerald-dark))",
+        },
+        jaune: {
+          DEFAULT: "hsl(var(--jaune-solaire))",
+          light: "hsl(var(--jaune-solaire-light))",
         },
       },
       borderRadius: {
