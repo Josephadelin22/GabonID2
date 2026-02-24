@@ -1,8 +1,9 @@
-import { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import React from "react";
 
 interface ServiceCardProps {
-  icon: LucideIcon;
+  icon: React.ComponentType<any>;
+
   title: string;
   description: string;
   badge?: string;

@@ -1,4 +1,4 @@
-import { Shield } from "lucide-react";
+import { PunuMaskIcon } from "./icons/PunuMaskIcon";
 
 interface GabonLogoProps {
   size?: "sm" | "md" | "lg" | "xl";
@@ -19,6 +19,13 @@ const textSizeClasses = {
   xl: "text-4xl",
 };
 
+const iconSizeClasses = {
+  sm: "w-5 h-5",
+  md: "w-7 h-7",
+  lg: "w-10 h-10",
+  xl: "w-14 h-14",
+};
+
 export function GabonLogo({ size = "md", showText = true }: GabonLogoProps) {
   return (
     <div className="flex flex-col items-center gap-2">
@@ -26,10 +33,10 @@ export function GabonLogo({ size = "md", showText = true }: GabonLogoProps) {
         {/* Outer glow */}
         <div className="absolute inset-0 rounded-xl bg-gold/20 blur-xl" />
         
-        {/* Shield container */}
+        {/* Shield container with Punu Mask */}
         <div className="relative w-full h-full flex items-center justify-center">
           <div className="absolute inset-0 bg-gradient-to-br from-gold via-jaune to-gold-dark rounded-xl shadow-lg" />
-          <Shield className="relative w-2/3 h-2/3 text-primary" strokeWidth={2.5} />
+          <PunuMaskIcon className={`relative ${iconSizeClasses[size]} text-primary`} strokeWidth={2} />
         </div>
         
         {/* Blockchain nodes */}
