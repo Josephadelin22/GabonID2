@@ -5,6 +5,7 @@ import { ServiceCard } from "@/components/ServiceCard";
 import { SOSButton } from "@/components/SOSButton";
 import { GabonLogo } from "@/components/GabonLogo";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
 import {
   Lock,
   Building2,
@@ -14,53 +15,16 @@ import {
   Users,
   Bell,
   Calendar,
-  MapPin,
   CheckCircle2,
-  Fingerprint,
+  ClipboardCheck,
+  Send,
 } from "lucide-react";
 
-const mockUser = {
-  name: "Jean-Pierre Moussavou",
-  nip: "GAB-2024-123456",
-  status: "Vérifié - Résident Kigali",
-  location: "Kigali, Rwanda",
-};
-
 const services = [
-  {
-    id: "vault",
-    icon: Lock,
-    title: "Coffre-Fort",
-    description: "Documents chiffrés et certifiés blockchain",
-    badge: "Sécurisé",
-    variant: "gold" as const,
-    path: "/vault",
-  },
-  {
-    id: "consular",
-    icon: Building2,
-    title: "Service Consulaire",
-    description: "Recensement et demande de passeport",
-    variant: "default" as const,
-    path: "/consular",
-  },
-  {
-    id: "academic",
-    icon: GraduationCap,
-    title: "Académie & Bourses",
-    description: "Connexion directe avec l'ANBG",
-    badge: "ANBG",
-    variant: "emerald" as const,
-    path: "/academic",
-  },
-  {
-    id: "payment",
-    icon: Wallet,
-    title: "Paiement",
-    description: "Frais consulaires et factures",
-    variant: "default" as const,
-    path: "/payment",
-  },
+  { id: "vault", icon: Lock, title: "Coffre-Fort", description: "Documents chiffrés et certifiés blockchain", badge: "Sécurisé", variant: "gold" as const, path: "/vault" },
+  { id: "consular", icon: Building2, title: "Service Consulaire", description: "Recensement et demande de passeport", variant: "default" as const, path: "/consular" },
+  { id: "academic", icon: GraduationCap, title: "Académie & Bourses", description: "Connexion directe avec l'ANBG", badge: "ANBG", variant: "emerald" as const, path: "/academic" },
+  { id: "payment", icon: Wallet, title: "Paiement", description: "Frais consulaires et factures", variant: "default" as const, path: "/payment" },
 ];
 
 const recentActivity = [
@@ -71,18 +35,22 @@ const recentActivity = [
 
 export default function DashboardPage() {
   const navigate = useNavigate();
-  const [daysRemaining] = useState(45);
+  const { user } = useAuth();
+  const [checkinSubmitted, setCheckinSubmitted] = useState(false);
 
   const handleSOSClick = () => navigate("/sos");
 
-  const handleCheckin = () => {
-    alert("Check-in en cours... GPS et reconnaissance faciale activés.");
+  const handleCheckinSubmit = () => {
+    setCheckinSubmitted(true);
+    // In real app, this would create a checkin record in DB
   };
 
-  const totalDays = 180;
-  const progress = ((totalDays - daysRemaining) / totalDays) * 100;
-  const circumference = 2 * Math.PI * 40;
-  const strokeDashoffset = circumference - (progress / 100) * circumference;
+  const mockUser = {
+    name: user?.user_metadata?.full_name || "Citoyen",
+    nip: "GAB-2024-123456",
+    status: "Vérifié",
+    location: "Kigali, Rwanda",
+  };
 
   return (
     <div className="min-h-screen bg-background imigongo-pattern">
@@ -106,48 +74,40 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        {/* Check-in Countdown */}
+        {/* Check-in Register (Manual) */}
         <section className="p-5 rounded-2xl glass-card border border-primary/10">
-          <div className="flex items-center gap-4">
-            <div className="relative w-24 h-24 flex-shrink-0">
-              <svg className="w-full h-full transform -rotate-90">
-                <circle cx="48" cy="48" r="40" stroke="hsl(var(--border))" strokeWidth="6" fill="none" />
-                <circle
-                  cx="48" cy="48" r="40"
-                  stroke="url(#countdownGradient)"
-                  strokeWidth="6" fill="none" strokeLinecap="round"
-                  strokeDasharray={circumference}
-                  strokeDashoffset={strokeDashoffset}
-                  className="countdown-circle transition-all duration-1000"
-                />
-                <defs>
-                  <linearGradient id="countdownGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="hsl(49, 97%, 54%)" />
-                    <stop offset="100%" stopColor="hsl(163, 100%, 30%)" />
-                  </linearGradient>
-                </defs>
-              </svg>
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-2xl font-bold text-jaune">{daysRemaining}</span>
-                <span className="text-xs text-muted-foreground">jours</span>
-              </div>
+          <div className="flex items-center gap-3 mb-3">
+            <div className="w-10 h-10 rounded-lg bg-jaune/10 flex items-center justify-center">
+              <ClipboardCheck className="w-5 h-5 text-jaune" strokeWidth={1.5} />
             </div>
-
-            <div className="flex-1">
+            <div>
               <h3 className="font-semibold text-foreground">Check-in Semestriel</h3>
-              <p className="text-sm text-muted-foreground mt-1">
-                Prochain recensement obligatoire dans {daysRemaining} jours
-              </p>
-              <Button variant="emerald" size="sm" className="mt-3" onClick={handleCheckin}>
-                <Fingerprint className="w-4 h-4" />
-                Faire mon Check-in
-              </Button>
+              <p className="text-xs text-muted-foreground">Registre de validation de présence</p>
             </div>
           </div>
-          <p className="text-xs text-muted-foreground mt-4 pt-3 border-t border-border">
-            <MapPin className="w-3 h-3 inline mr-1" />
-            Confirmation GPS + reconnaissance faciale requise
-          </p>
+
+          {checkinSubmitted ? (
+            <div className="p-4 rounded-xl bg-emerald/10 border border-emerald/30">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-emerald" />
+                <div>
+                  <p className="text-sm font-medium text-emerald">Demande de check-in soumise</p>
+                  <p className="text-xs text-emerald/70">En attente de validation par l'administration</p>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <p className="text-sm text-muted-foreground">
+                Soumettez votre check-in semestriel pour confirmer votre résidence. 
+                Votre demande sera validée par un administrateur.
+              </p>
+              <Button variant="emerald" size="sm" onClick={handleCheckinSubmit}>
+                <Send className="w-4 h-4" />
+                Soumettre mon Check-in
+              </Button>
+            </div>
+          )}
         </section>
 
         {/* Services Grid */}

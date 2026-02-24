@@ -1,55 +1,76 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { GabonLogo } from "@/components/GabonLogo";
-import { BiometricButton } from "@/components/BiometricButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Shield, Fingerprint, Eye, EyeOff, CheckCircle2 } from "lucide-react";
+import { Shield, Eye, EyeOff, ArrowLeft, Loader2, UserPlus, LogIn } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function AuthPage() {
-  const [nip, setNip] = useState("");
-  const [showNip, setShowNip] = useState(false);
-  const [step, setStep] = useState<"nip" | "verifying" | "biometric">("nip");
+  const [mode, setMode] = useState<"login" | "signup">("login");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
-  const [loadingProgress, setLoadingProgress] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
   const navigate = useNavigate();
+  const { signIn, signUp } = useAuth();
 
-  const handleNipSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (nip.length < 10) {
-      setError("Le NIP doit contenir au moins 10 caractères");
-      return;
-    }
     setError("");
-    setStep("verifying");
-  };
+    setSuccessMessage("");
+    setLoading(true);
 
-  useEffect(() => {
-    if (step === "verifying") {
-      const interval = setInterval(() => {
-        setLoadingProgress((prev) => {
-          if (prev >= 100) {
-            clearInterval(interval);
-            setTimeout(() => setStep("biometric"), 500);
-            return 100;
-          }
-          return prev + 2;
-        });
-      }, 60);
-      return () => clearInterval(interval);
+    if (mode === "login") {
+      const { error } = await signIn(email, password);
+      if (error) {
+        setError(error.message === "Invalid login credentials" 
+          ? "Identifiants incorrects. Vérifiez votre email et mot de passe."
+          : error.message);
+      } else {
+        navigate("/dashboard");
+      }
+    } else {
+      if (!fullName.trim()) {
+        setError("Veuillez entrer votre nom complet.");
+        setLoading(false);
+        return;
+      }
+      if (password.length < 6) {
+        setError("Le mot de passe doit contenir au moins 6 caractères.");
+        setLoading(false);
+        return;
+      }
+      const { error } = await signUp(email, password, fullName);
+      if (error) {
+        setError(error.message);
+      } else {
+        setSuccessMessage("Compte créé ! Vérifiez votre email pour confirmer votre inscription.");
+      }
     }
-  }, [step]);
-
-  const handleBiometricSuccess = () => {
-    navigate("/dashboard");
+    setLoading(false);
   };
 
   return (
     <div className="sovereign-dark min-h-screen gabon-gradient blockchain-mesh coat-of-arms imigongo-pattern flex flex-col items-center justify-center p-6">
       <div className="fixed inset-0 network-pattern opacity-30 pointer-events-none" />
-      
+
       <div className="relative z-10 w-full max-w-md space-y-8 animate-fade-in">
+        {/* Back button */}
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => navigate("/")}
+          className="text-muted-foreground hover:text-foreground"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Retour à l'accueil
+        </Button>
+
         <div className="flex justify-center">
           <GabonLogo size="xl" />
         </div>
@@ -58,141 +79,119 @@ export default function AuthPage() {
           {/* Blockchain decorative nodes */}
           <div className="absolute -top-3 -left-3 w-6 h-6 rounded-full bg-jaune/20 border border-jaune/40 animate-blockchain-pulse" />
           <div className="absolute -bottom-2 -right-2 w-4 h-4 rounded-full bg-emerald/30 border border-emerald/50 animate-blockchain-pulse" style={{ animationDelay: "0.5s" }} />
-          <div className="absolute top-1/2 -left-1 w-3 h-3 rounded-full bg-gold/15 border border-gold/30 animate-blockchain-pulse" style={{ animationDelay: "1s" }} />
-          
-          <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible" style={{ zIndex: -1 }}>
-            <line x1="-12" y1="-12" x2="50" y2="50" stroke="hsl(49, 97%, 54%)" strokeWidth="0.5" strokeOpacity="0.2" strokeDasharray="4 4" />
-            <line x1="calc(100% + 8)" y1="calc(100% + 8)" x2="calc(100% - 50)" y2="calc(100% - 50)" stroke="hsl(163, 100%, 30%)" strokeWidth="0.5" strokeOpacity="0.2" strokeDasharray="4 4" />
-          </svg>
-          
-          {step === "nip" && (
-            <form onSubmit={handleNipSubmit} className="space-y-6">
-              <div className="text-center space-y-2">
-                <h2 className="text-xl font-serif font-bold text-foreground">
-                  Accès Sécurisé
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                  Portail d'Authentification Multi-Niveau
-                </p>
-              </div>
 
-              <div className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="text-center space-y-2">
+              <h2 className="text-xl font-serif font-bold text-foreground">
+                {mode === "login" ? "Connexion Sécurisée" : "Créer un Compte"}
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                {mode === "login" 
+                  ? "Accédez à votre espace citoyen" 
+                  : "Inscrivez-vous sur le portail Gabon ID"}
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              {mode === "signup" && (
                 <div className="space-y-2">
-                  <Label htmlFor="nip" className="text-sm font-medium text-foreground">
-                    Numéro d'Identifiant Personnel (NIP)
+                  <Label htmlFor="fullName" className="text-sm font-medium text-foreground">
+                    Nom complet
                   </Label>
-                  <div className="relative">
-                    <Input
-                      id="nip"
-                      type={showNip ? "text" : "password"}
-                      value={nip}
-                      onChange={(e) => setNip(e.target.value)}
-                      placeholder="Entrez votre NIP"
-                      className="h-12 glass-surface text-foreground placeholder:text-muted-foreground pr-12"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowNip(!showNip)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      {showNip ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                    </button>
-                  </div>
-                  {error && (
-                    <p className="text-sm text-destructive">{error}</p>
-                  )}
-                </div>
-
-                <Button type="submit" variant="sovereign" className="w-full" size="lg">
-                  <Shield className="w-5 h-5" />
-                  Vérifier l'identité
-                </Button>
-              </div>
-
-              <div className="pt-4 border-t border-gold/20">
-                <p className="text-xs text-center text-muted-foreground">
-                  Connexion sécurisée via l'infrastructure ANINF/DGDI
-                </p>
-              </div>
-            </form>
-          )}
-
-          {step === "verifying" && (
-            <div className="space-y-6 py-8">
-              <div className="text-center space-y-2">
-                <h2 className="text-xl font-serif font-bold text-foreground">
-                  Vérification en cours
-                </h2>
-                <p className="text-sm text-jaune animate-pulse">
-                  Connexion avec la base DGDI Libreville...
-                </p>
-              </div>
-
-              <div className="space-y-3">
-                <div className="h-2 rounded-full bg-navy-medium overflow-hidden">
-                  <div 
-                    className="h-full rounded-full bg-gradient-to-r from-jaune via-emerald to-gold transition-all duration-100"
-                    style={{ width: `${loadingProgress}%` }}
+                  <Input
+                    id="fullName"
+                    type="text"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder="Jean-Pierre Moussavou"
+                    className="h-12 glass-surface text-foreground placeholder:text-muted-foreground"
                   />
                 </div>
-                <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>Authentification NIP</span>
-                  <span>{loadingProgress}%</span>
-                </div>
+              )}
+
+              <div className="space-y-2">
+                <Label htmlFor="email" className="text-sm font-medium text-foreground">
+                  Adresse email
+                </Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="votre@email.com"
+                  className="h-12 glass-surface text-foreground placeholder:text-muted-foreground"
+                  required
+                />
               </div>
 
               <div className="space-y-2">
-                <div className={`flex items-center gap-2 text-sm ${loadingProgress > 30 ? "text-emerald" : "text-muted-foreground"}`}>
-                  <CheckCircle2 className={`w-4 h-4 ${loadingProgress > 30 ? "animate-node-connect" : "opacity-30"}`} />
-                  Connexion au serveur ANINF
-                </div>
-                <div className={`flex items-center gap-2 text-sm ${loadingProgress > 60 ? "text-emerald" : "text-muted-foreground"}`}>
-                  <CheckCircle2 className={`w-4 h-4 ${loadingProgress > 60 ? "animate-node-connect" : "opacity-30"}`} />
-                  Vérification NIP dans la base DGDI
-                </div>
-                <div className={`flex items-center gap-2 text-sm ${loadingProgress > 90 ? "text-emerald" : "text-muted-foreground"}`}>
-                  <CheckCircle2 className={`w-4 h-4 ${loadingProgress > 90 ? "animate-node-connect" : "opacity-30"}`} />
-                  Préparation de la preuve de vie
+                <Label htmlFor="password" className="text-sm font-medium text-foreground">
+                  Mot de passe
+                </Label>
+                <div className="relative">
+                  <Input
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Entrez votre mot de passe"
+                    className="h-12 glass-surface text-foreground placeholder:text-muted-foreground pr-12"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
                 </div>
               </div>
-            </div>
-          )}
 
-          {step === "biometric" && (
-            <div className="space-y-6 py-4">
-              <div className="text-center space-y-2">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald/20 text-emerald text-sm mb-2">
-                  <CheckCircle2 className="w-4 h-4" />
-                  NIP Vérifié
-                </div>
-                <h2 className="text-xl font-serif font-bold text-foreground">
-                  Vérification Biométrique
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                  Authentification Biométrique Certifiée
-                </p>
-              </div>
+              {error && (
+                <p className="text-sm text-destructive bg-destructive/10 p-3 rounded-lg">{error}</p>
+              )}
+              {successMessage && (
+                <p className="text-sm text-emerald bg-emerald/10 p-3 rounded-lg">{successMessage}</p>
+              )}
 
-              <div className="flex flex-col items-center space-y-4">
-                <BiometricButton onSuccess={handleBiometricSuccess} />
-                <p className="text-sm text-muted-foreground flex items-center gap-2">
-                  <Fingerprint className="w-4 h-4 text-jaune" />
-                  Scan FaceID / Liveness Detection
-                </p>
-              </div>
-
-              <Button
-                variant="outline"
-                className="w-full border-gold/30 hover:bg-gold/10"
-                onClick={() => {
-                  setStep("nip");
-                  setLoadingProgress(0);
-                }}
-              >
-                Retour
+              <Button type="submit" variant="sovereign" className="w-full" size="lg" disabled={loading}>
+                {loading ? (
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                ) : mode === "login" ? (
+                  <>
+                    <LogIn className="w-5 h-5" />
+                    Se connecter
+                  </>
+                ) : (
+                  <>
+                    <UserPlus className="w-5 h-5" />
+                    Créer mon compte
+                  </>
+                )}
               </Button>
             </div>
-          )}
+
+            <div className="pt-4 border-t border-gold/20 text-center">
+              <button
+                type="button"
+                onClick={() => {
+                  setMode(mode === "login" ? "signup" : "login");
+                  setError("");
+                  setSuccessMessage("");
+                }}
+                className="text-sm text-jaune hover:text-jaune-light transition-colors"
+              >
+                {mode === "login"
+                  ? "Pas encore de compte ? Inscrivez-vous"
+                  : "Déjà un compte ? Connectez-vous"}
+              </button>
+            </div>
+
+            <p className="text-xs text-center text-muted-foreground">
+              Connexion sécurisée via l'infrastructure ANINF/DGDI
+            </p>
+          </form>
         </div>
 
         <div className="text-center space-y-2">

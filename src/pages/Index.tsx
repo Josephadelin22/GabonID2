@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { GabonLogo } from "@/components/GabonLogo";
 import { Button } from "@/components/ui/button";
-import { Shield, Users, Lock, ArrowRight, Link2 } from "lucide-react";
+import { Shield, Users, Lock, ArrowRight, Link2, LockKeyhole } from "lucide-react";
 
 export default function Index() {
   const navigate = useNavigate();
@@ -47,7 +47,7 @@ export default function Index() {
             ))}
           </div>
 
-          {/* CTA Buttons */}
+          {/* CTA Button */}
           <div className="space-y-3">
             <Button
               variant="sovereign"
@@ -58,21 +58,11 @@ export default function Index() {
               Accéder à mon compte
               <ArrowRight className="w-5 h-5" />
             </Button>
-            
-            <Button
-              variant="gold-outline"
-              size="lg"
-              className="w-full"
-              onClick={() => navigate("/admin")}
-            >
-              <Users className="w-5 h-5" />
-              Vue Ambassadeur
-            </Button>
           </div>
         </div>
       </main>
 
-      {/* Footer */}
+      {/* Footer with hidden ambassador lock */}
       <footer className="relative z-10 p-6 text-center space-y-3">
         <div className="flex items-center justify-center gap-2 text-gold/60">
           <div className="w-8 h-[1px] bg-gradient-to-r from-transparent to-gold/30" />
@@ -82,9 +72,19 @@ export default function Index() {
         <p className="text-xs text-muted-foreground">
           République Gabonaise • Ministère de l'Intérieur
         </p>
-        <p className="text-xs text-gold/50">
-          Propriété de l'État Gabonais - Sécurisé par INOV E-TECH
-        </p>
+        <div className="flex items-center justify-center gap-1">
+          <p className="text-xs text-gold/50">
+            Propriété de l'État Gabonais - Sécurisé par INOV E-TECH
+          </p>
+          {/* Hidden ambassador access - tiny lock icon */}
+          <button
+            onClick={() => navigate("/ambassador")}
+            className="opacity-[0.15] hover:opacity-30 transition-opacity p-1"
+            title=""
+          >
+            <LockKeyhole className="w-3 h-3 text-gold" />
+          </button>
+        </div>
       </footer>
     </div>
   );

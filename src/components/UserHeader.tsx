@@ -1,6 +1,7 @@
-import { Bell, Settings, Shield } from "lucide-react";
+import { Bell, Shield } from "lucide-react";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { BurgerMenu } from "./BurgerMenu";
 
 interface UserHeaderProps {
   user: {
@@ -10,11 +11,10 @@ interface UserHeaderProps {
     status: string;
     location: string;
   };
-  onSettings?: () => void;
   onNotifications?: () => void;
 }
 
-export function UserHeader({ user, onSettings, onNotifications }: UserHeaderProps) {
+export function UserHeader({ user, onNotifications }: UserHeaderProps) {
   return (
     <header className="flex items-center justify-between p-4 border-b border-border bg-card/50 backdrop-blur-sm">
       <div className="flex items-center gap-3">
@@ -41,9 +41,7 @@ export function UserHeader({ user, onSettings, onNotifications }: UserHeaderProp
         <Button variant="ghost" size="icon" onClick={onNotifications}>
           <Bell className="w-5 h-5 text-muted-foreground" />
         </Button>
-        <Button variant="ghost" size="icon" onClick={onSettings}>
-          <Settings className="w-5 h-5 text-muted-foreground" />
-        </Button>
+        <BurgerMenu />
       </div>
     </header>
   );
