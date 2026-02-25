@@ -45,6 +45,46 @@ import {
 // ─── Types ─────────────────────────────────────────────────
 type PortalTab = "overview" | "admins" | "documents" | "sos" | "checkins" | "contacts" | "audit";
 
+// ─── Mock Data ─────────────────────────────────────────────
+const stats = [
+  { label: "Citoyens", value: "3,847", icon: Users, color: "jaune" },
+  { label: "Étudiants", value: "1,250", icon: GraduationCap, color: "emerald" },
+  { label: "SOS Actifs", value: "2", icon: AlertTriangle, color: "destructive" },
+  { label: "Admins", value: "5", icon: UserCog, color: "jaune" },
+];
+
+const sosCases = [
+  { id: "1", name: "Marie Ndong", location: "Kigali Centre", time: "Il y a 5 min", status: "active", bloodType: "A+", phone: "+250 78 XXX XXX", emergency: "Jean Ndong (Père)", lat: -1.9403, lng: 29.8739, isStudent: false, created_at: new Date(Date.now() - 5 * 60000).toISOString() },
+  { id: "2", name: "Paul Obame", location: "Nyamirambo", time: "Il y a 12 min", status: "responding", bloodType: "O-", phone: "+250 72 XXX XXX", emergency: "Aline Obame (Sœur)", lat: -1.9756, lng: 30.0344, isStudent: true, created_at: new Date(Date.now() - 12 * 60000).toISOString() },
+  { id: "3", name: "Claire Nze", location: "Kimihurura", time: "Il y a 1h", status: "resolved", bloodType: "B+", phone: "+250 73 XXX XXX", emergency: "Marc Nze", lat: -1.95, lng: 29.88, isStudent: false, created_at: new Date(Date.now() - 3600000).toISOString() },
+];
+
+const pendingDocuments = [
+  { id: "1", title: "Passeport - Renouvellement", citizen: "Marie Ndong", status: "pending", created_at: "2026-02-22", blockchain_hash: "a3f2b8c1d4e5f6789012345678abcdef01234567890abcdef1234567890abcdef", signed_at: "2026-02-21", type: "passeport" },
+  { id: "2", title: "Certificat de Naissance", citizen: "Paul Obame", status: "pending", created_at: "2026-02-20", blockchain_hash: null, signed_at: null, type: "certificat" },
+  { id: "3", title: "Licence ANBG", citizen: "Claire Nze", status: "flagged", created_at: "2026-02-18", blockchain_hash: "f7e6d5c4b3a29182736455463728192038475665748392010293847566758493", signed_at: "2026-02-17", type: "certificat" },
+];
+
+const checkinRecords = [
+  { id: "1", name: "Jean Moussavou", semester: "S1 2026", created_at: "2026-02-15", status: "pending", location: "Kigali" },
+  { id: "2", name: "Marie Ndong", semester: "S1 2026", created_at: "2026-02-14", status: "validated", location: "Kigali" },
+  { id: "3", name: "Paul Obame", semester: "S1 2026", created_at: "2026-02-13", status: "pending", location: "Butare" },
+  { id: "4", name: "Claire Nze", semester: "S1 2026", created_at: "2026-02-12", status: "flagged", location: "Kigali" },
+];
+
+const auditLogs = [
+  { id: "1", action: "Document signé", target_name: "Passeport - Marie Ndong", created_at: new Date(Date.now() - 3600000).toISOString(), category: "documents" },
+  { id: "2", action: "Admin promu", target_name: "Agent Nze", created_at: new Date(Date.now() - 7200000).toISOString(), category: "admin" },
+  { id: "3", action: "SOS traité", target_name: "Paul Obame", created_at: new Date(Date.now() - 10800000).toISOString(), category: "sos" },
+  { id: "4", action: "Check-in validé", target_name: "Claire Nze", created_at: new Date(Date.now() - 14400000).toISOString(), category: "checkin" },
+  { id: "5", action: "Message envoyé", target_name: "Étudiants ANBG", created_at: new Date(Date.now() - 18000000).toISOString(), category: "messages" },
+];
+
+const students = [
+  { id: "1", full_name: "Claire Nze", university: "Univ. du Rwanda", program: "Master Informatique", location: "Kigali" },
+  { id: "2", full_name: "Paul Obame", university: "Kigali Ind. College", program: "Licence Génie Civil", location: "Butare" },
+];
+
 // ─── Component ─────────────────────────────────────────────
 export default function AdminPortal() {
   const navigate = useNavigate();
@@ -61,18 +101,10 @@ export default function AdminPortal() {
   const [contactMessage, setContactMessage] = useState("");
   const [alertMessage, setAlertMessage] = useState("");
 
-  // ─── DB State ──────────────────────────────────
+  // DB admins (real data)
   const [dbAdmins, setDbAdmins] = useState<{ id: string; name: string; email: string; role: string; active: boolean }[]>([]);
   const [adminsLoading, setAdminsLoading] = useState(false);
-  const [dbProfiles, setDbProfiles] = useState<any[]>([]);
-  const [dbSOS, setDbSOS] = useState<any[]>([]);
-  const [dbDocuments, setDbDocuments] = useState<any[]>([]);
-  const [dbCheckins, setDbCheckins] = useState<any[]>([]);
-  const [dbAuditLogs, setDbAuditLogs] = useState<any[]>([]);
-  const [dbStudents, setDbStudents] = useState<any[]>([]);
-  const [statsData, setStatsData] = useState({ citizens: 0, students: 0, activeSOS: 0, admins: 0 });
 
-  // ─── Fetch functions ────────────────────────────
   const fetchAdmins = async () => {
     setAdminsLoading(true);
     const { data: roles } = await supabase
@@ -96,77 +128,9 @@ export default function AdminPortal() {
     setAdminsLoading(false);
   };
 
-  const fetchAllData = async () => {
-    // Profiles
-    const { data: profiles } = await supabase.from("profiles").select("*");
-    if (profiles) {
-      setDbProfiles(profiles);
-      setDbStudents(profiles.filter(p => p.is_student));
-    }
-
-    // SOS cases
-    const { data: sosCases } = await supabase.from("sos_cases").select("*").order("created_at", { ascending: false });
-    if (sosCases) {
-      // Enrich with profile names
-      const enrichedSOS = await Promise.all(sosCases.map(async (sos) => {
-        const profile = profiles?.find(p => p.user_id === sos.user_id);
-        return {
-          ...sos,
-          name: profile?.full_name || "Citoyen inconnu",
-          location: sos.address || profile?.location || "Position inconnue",
-          bloodType: profile?.blood_type || "N/A",
-          phone: profile?.emergency_contact || "N/A",
-          emergency: profile?.emergency_name || "N/A",
-          isStudent: profile?.is_student || false,
-          lat: sos.latitude,
-          lng: sos.longitude,
-        };
-      }));
-      setDbSOS(enrichedSOS);
-    }
-
-    // Documents
-    const { data: docs } = await supabase.from("documents").select("*").order("created_at", { ascending: false });
-    if (docs) {
-      const enrichedDocs = docs.map(doc => {
-        const profile = profiles?.find(p => p.user_id === doc.user_id);
-        return { ...doc, citizen: profile?.full_name || "Citoyen" };
-      });
-      setDbDocuments(enrichedDocs);
-    }
-
-    // Checkins
-    const { data: checkins } = await supabase.from("checkins").select("*").order("created_at", { ascending: false });
-    if (checkins) {
-      const enrichedCheckins = checkins.map(c => {
-        const profile = profiles?.find(p => p.user_id === c.user_id);
-        return { ...c, name: profile?.full_name || "Citoyen" };
-      });
-      setDbCheckins(enrichedCheckins);
-    }
-
-    // Audit logs
-    const { data: logs } = await supabase.from("audit_logs").select("*").order("created_at", { ascending: false }).limit(50);
-    if (logs) setDbAuditLogs(logs);
-
-    // Stats
-    const totalCitizens = profiles?.length || 0;
-    const totalStudents = profiles?.filter(p => p.is_student).length || 0;
-    const activeSOS = sosCases?.filter(s => s.status === "active").length || 0;
-    setStatsData({ citizens: totalCitizens, students: totalStudents, activeSOS, admins: 0 });
-  };
-
   useEffect(() => {
-    if (hasAccess) {
-      fetchAdmins();
-      fetchAllData();
-    }
+    if (hasAccess) fetchAdmins();
   }, [hasAccess]);
-
-  // Update admin count once loaded
-  useEffect(() => {
-    setStatsData(prev => ({ ...prev, admins: dbAdmins.length }));
-  }, [dbAdmins]);
 
   // Register admin form (ambassador only)
   const [registerDialog, setRegisterDialog] = useState(false);
@@ -195,17 +159,17 @@ export default function AdminPortal() {
   // Tabs
   const allTabs: { id: PortalTab; label: string; icon: any; ambassadorOnly?: boolean; count?: number }[] = [
     { id: "overview", label: "Vue d'ensemble", icon: Activity },
-    { id: "sos", label: "Cas SOS", icon: AlertTriangle, count: dbSOS.filter(s => s.status === "active").length },
-    { id: "documents", label: "Documents", icon: FileText, count: dbDocuments.filter(d => d.status === "pending").length },
-    { id: "checkins", label: "Check-in", icon: ClipboardCheck, count: dbCheckins.filter(c => c.status === "pending").length },
+    { id: "sos", label: "Cas SOS", icon: AlertTriangle, count: sosCases.filter(s => s.status === "active").length },
+    { id: "documents", label: "Documents", icon: FileText, count: pendingDocuments.filter(d => d.status === "pending").length },
+    { id: "checkins", label: "Check-in", icon: ClipboardCheck, count: checkinRecords.filter(c => c.status === "pending").length },
     { id: "contacts", label: "Contacts", icon: MessageSquare },
     { id: "admins", label: "Admins", icon: UserCog, ambassadorOnly: true },
     { id: "audit", label: "Audit", icon: Shield, ambassadorOnly: true },
   ];
 
   const visibleTabs = allTabs.filter(t => !t.ambassadorOnly || isAmbassador);
-  const filteredSOS = sosFilter === "all" ? dbSOS : dbSOS.filter(s => s.status === sosFilter);
-  const filteredLogs = auditFilter === "all" ? dbAuditLogs : dbAuditLogs.filter((l: any) => l.details?.category === auditFilter);
+  const filteredSOS = sosFilter === "all" ? sosCases : sosCases.filter(s => s.status === sosFilter);
+  const filteredLogs = auditFilter === "all" ? auditLogs : auditLogs.filter(l => l.category === auditFilter);
 
   const handleRegisterAdmin = async () => {
     setRegisterError("");
@@ -242,12 +206,7 @@ export default function AdminPortal() {
 
   const handleLogout = async () => { await signOut(); navigate("/"); };
 
-  const stats = [
-    { label: "Citoyens", value: statsData.citizens.toLocaleString(), icon: Users, color: "jaune" },
-    { label: "Étudiants", value: statsData.students.toLocaleString(), icon: GraduationCap, color: "emerald" },
-    { label: "SOS Actifs", value: statsData.activeSOS.toString(), icon: AlertTriangle, color: "destructive" },
-    { label: "Admins", value: statsData.admins.toString(), icon: UserCog, color: "jaune" },
-  ];
+  // stats is defined as mock data above, no need to redefine
 
   const formatDate = (dateStr: string) => {
     try { return new Date(dateStr).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" }); } catch { return dateStr; }
@@ -327,10 +286,10 @@ export default function AdminPortal() {
               <h3 className="font-serif font-semibold text-destructive flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5" />Alertes SOS Actives
               </h3>
-              {dbSOS.filter(s => s.status === "active").length === 0 && (
+              {sosCases.filter(s => s.status === "active").length === 0 && (
                 <p className="text-sm text-muted-foreground p-4 glass-card rounded-xl border border-gold/10">Aucune alerte SOS active.</p>
               )}
-              {dbSOS.filter(s => s.status === "active").map((alert) => (
+              {sosCases.filter(s => s.status === "active").map((alert) => (
                 <div key={alert.id} className="p-4 rounded-xl glass-card border border-destructive/30">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center border-2 border-destructive">
@@ -360,7 +319,7 @@ export default function AdminPortal() {
                   </div>
                 </div>
                 {/* SOS pins */}
-                {dbSOS.filter(s => s.status === "active").map((sos, i) => (
+                {sosCases.filter(s => s.status === "active").map((sos, i) => (
                   <div key={sos.id} className="absolute" style={{ top: `${30 + i * 25}%`, left: `${35 + i * 20}%` }}>
                     <div className="relative">
                       <div className="w-4 h-4 rounded-full bg-destructive border-2 border-destructive-foreground animate-pulse" />
@@ -369,7 +328,7 @@ export default function AdminPortal() {
                   </div>
                 ))}
                 {/* Student pins */}
-                {dbStudents.map((student, i) => (
+                {students.map((student, i) => (
                   <div key={student.id} className="absolute" style={{ top: `${50 + i * 15}%`, left: `${55 + i * 15}%` }}>
                     <div className="relative">
                       <div className="w-3 h-3 rounded-full bg-emerald border-2 border-emerald-foreground" />
@@ -379,8 +338,8 @@ export default function AdminPortal() {
                 ))}
               </div>
               <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-destructive" />SOS Actifs ({dbSOS.filter(s => s.status === "active").length})</span>
-                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald" />Boursiers ({dbStudents.length})</span>
+                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-destructive" />SOS Actifs ({sosCases.filter(s => s.status === "active").length})</span>
+                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald" />Boursiers ({students.length})</span>
               </div>
             </section>
 
@@ -404,9 +363,9 @@ export default function AdminPortal() {
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   {[
-                    { val: dbDocuments.filter(d => d.type === "passeport").length || 127, label: "Passeports" },
-                    { val: dbDocuments.filter(d => d.type === "visa").length || 84, label: "Visas" },
-                    { val: dbDocuments.filter(d => d.type === "certificat").length || 43, label: "Certificats" },
+                    { val: pendingDocuments.filter(d => d.type === "passeport").length || 127, label: "Passeports" },
+                    { val: pendingDocuments.filter(d => d.type === "visa").length || 84, label: "Visas" },
+                    { val: pendingDocuments.filter(d => d.type === "certificat").length || 43, label: "Certificats" },
                   ].map((item, i) => (
                     <div key={i} className="p-3 rounded-lg glass-surface border border-gold/10 text-center">
                       <p className="text-lg font-bold text-foreground">{item.val}</p>
@@ -505,11 +464,11 @@ export default function AdminPortal() {
                 ? "Vérifiez, téléchargez et signez les documents. Certification blockchain incluse."
                 : "Vérifiez les documents et signalez-les à l'Ambassadeur pour authentification."}
             </p>
-            {dbDocuments.length === 0 && (
+            {pendingDocuments.length === 0 && (
               <p className="text-sm text-muted-foreground p-4 glass-card rounded-xl border border-gold/10">Aucun document trouvé.</p>
             )}
             <div className="space-y-2">
-              {dbDocuments.map((doc) => (
+              {pendingDocuments.map((doc) => (
                 <div key={doc.id} className="p-4 rounded-xl glass-card border border-gold/20">
                   <div className="flex items-center justify-between mb-2">
                     <div>
@@ -579,11 +538,11 @@ export default function AdminPortal() {
             <h3 className="font-serif font-semibold text-foreground flex items-center gap-2">
               <ClipboardCheck className="w-5 h-5 text-jaune" />Check-in Semestriel
             </h3>
-            {dbCheckins.length === 0 && (
+            {checkinRecords.length === 0 && (
               <p className="text-sm text-muted-foreground p-4 glass-card rounded-xl border border-gold/10">Aucun check-in trouvé.</p>
             )}
             <div className="space-y-2">
-              {dbCheckins.map((record) => (
+              {checkinRecords.map((record) => (
                 <div key={record.id} className={`p-4 rounded-xl glass-card border ${
                   record.status === "validated" ? "border-emerald/20" :
                   record.status === "flagged" ? "border-destructive/20" : "border-gold/20"
@@ -619,11 +578,11 @@ export default function AdminPortal() {
               <h3 className="font-serif font-semibold text-foreground flex items-center gap-2 mb-3">
                 <GraduationCap className="w-5 h-5 text-emerald" />Étudiants Boursiers
               </h3>
-              {dbStudents.length === 0 && (
+              {students.length === 0 && (
                 <p className="text-sm text-muted-foreground p-3 glass-card rounded-xl border border-gold/10">Aucun étudiant boursier trouvé.</p>
               )}
               <div className="space-y-2">
-                {dbStudents.map((student) => (
+                {students.map((student) => (
                   <div key={student.id} className="p-4 rounded-xl glass-card border border-emerald/20 flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-emerald/20 flex items-center justify-center">
                       <GraduationCap className="w-5 h-5 text-emerald" />
@@ -706,11 +665,11 @@ export default function AdminPortal() {
                 <Shield className="w-5 h-5 text-gold" />Journal des Audits
               </h3>
             </div>
-            {dbAuditLogs.length === 0 && (
+            {auditLogs.length === 0 && (
               <p className="text-sm text-muted-foreground p-4 glass-card rounded-xl border border-gold/10">Aucun log d'audit trouvé.</p>
             )}
             <div className="space-y-2">
-              {dbAuditLogs.map((log, index) => (
+              {filteredLogs.map((log, index) => (
                 <div key={log.id || index} className="p-3 rounded-lg glass-surface border border-gold/10">
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-medium text-foreground">{log.action}</p>
