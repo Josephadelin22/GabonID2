@@ -36,6 +36,7 @@ import {
   Flag,
   LogOut,
   Loader2,
+  Wallet,
 } from "lucide-react";
 
 // ─── Types ─────────────────────────────────────────────────
@@ -211,7 +212,7 @@ export default function AdminPortal() {
           <GabonLogo size="sm" showText={false} />
           <div>
             <h1 className="text-lg font-serif font-bold text-foreground">
-              {isAmbassador ? "Portail Ambassadeur" : "Portail Administration"}
+              {isAmbassador ? "Son Excellence" : (user?.user_metadata?.full_name || "Administration")}
             </h1>
             <p className="text-xs text-jaune">
               {isAmbassador ? "Ambassade du Gabon - Kigali" : "Gabon ID - Panel Admin"}
@@ -282,6 +283,80 @@ export default function AdminPortal() {
                 </div>
               ))}
             </section>
+
+            {/* Live Location Map - SOS & Boursiers */}
+            <section className="p-4 rounded-xl glass-card border border-gold/20 space-y-3">
+              <h3 className="font-serif font-semibold text-foreground flex items-center gap-2">
+                <MapPin className="w-5 h-5 text-jaune" />Localisation en Direct
+              </h3>
+              <div className="relative w-full h-48 rounded-xl overflow-hidden border border-gold/10 bg-navy-medium/50">
+                {/* Map placeholder with pins */}
+                <div className="absolute inset-0 bg-[url('https://api.mapbox.com/styles/v1/mapbox/dark-v11/static/29.87,-1.95,11,0/600x300?access_token=placeholder')] bg-cover bg-center opacity-30" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-center space-y-2">
+                    <MapPin className="w-8 h-8 text-jaune mx-auto animate-pulse" />
+                    <p className="text-xs text-muted-foreground">Kigali, Rwanda</p>
+                  </div>
+                </div>
+                {/* SOS pins */}
+                {sosCases.filter(s => s.status === "active").map((sos, i) => (
+                  <div key={sos.id} className="absolute" style={{ top: `${30 + i * 25}%`, left: `${35 + i * 20}%` }}>
+                    <div className="relative">
+                      <div className="w-4 h-4 rounded-full bg-destructive border-2 border-destructive-foreground animate-pulse" />
+                      <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[9px] text-destructive font-bold whitespace-nowrap bg-background/80 px-1 rounded">{sos.name}</span>
+                    </div>
+                  </div>
+                ))}
+                {/* Student pins */}
+                {students.map((student, i) => (
+                  <div key={student.id} className="absolute" style={{ top: `${50 + i * 15}%`, left: `${55 + i * 15}%` }}>
+                    <div className="relative">
+                      <div className="w-3 h-3 rounded-full bg-emerald border-2 border-emerald-foreground" />
+                      <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[9px] text-emerald font-medium whitespace-nowrap bg-background/80 px-1 rounded">{student.name}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-destructive" />SOS Actifs</span>
+                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald" />Boursiers</span>
+              </div>
+            </section>
+
+            {/* Financial Statistics */}
+            {isAmbassador && (
+              <section className="space-y-3">
+                <h3 className="font-serif font-semibold text-foreground flex items-center gap-2">
+                  <Wallet className="w-5 h-5 text-jaune" />Rentrées d'Argent
+                </h3>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="p-4 rounded-xl glass-card border border-emerald/20">
+                    <p className="text-xs text-muted-foreground">Ce mois</p>
+                    <p className="text-xl font-bold text-emerald">2,450,000 XAF</p>
+                    <p className="text-[10px] text-emerald/70">+12% vs mois dernier</p>
+                  </div>
+                  <div className="p-4 rounded-xl glass-card border border-jaune/20">
+                    <p className="text-xs text-muted-foreground">Ce trimestre</p>
+                    <p className="text-xl font-bold text-jaune">7,320,000 XAF</p>
+                    <p className="text-[10px] text-jaune/70">Frais consulaires</p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  <div className="p-3 rounded-lg glass-surface border border-gold/10 text-center">
+                    <p className="text-lg font-bold text-foreground">127</p>
+                    <p className="text-[10px] text-muted-foreground">Passeports</p>
+                  </div>
+                  <div className="p-3 rounded-lg glass-surface border border-gold/10 text-center">
+                    <p className="text-lg font-bold text-foreground">84</p>
+                    <p className="text-[10px] text-muted-foreground">Visas</p>
+                  </div>
+                  <div className="p-3 rounded-lg glass-surface border border-gold/10 text-center">
+                    <p className="text-lg font-bold text-foreground">43</p>
+                    <p className="text-[10px] text-muted-foreground">Certificats</p>
+                  </div>
+                </div>
+              </section>
+            )}
 
             {/* Broadcast (ambassador only) */}
             {isAmbassador && (

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { UserHeader } from "@/components/UserHeader";
 import { ServiceCard } from "@/components/ServiceCard";
@@ -15,6 +15,7 @@ import {
   Calendar,
   CheckCircle2,
   Send,
+  ArrowLeft,
 } from "lucide-react";
 import { KotaReliquaryIcon, IntoreShieldIcon, WisdomSpearIcon } from "@/components/icons";
 
@@ -33,8 +34,15 @@ const recentActivity = [
 
 export default function DashboardPage() {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, userRole, loading } = useAuth();
   const [checkinSubmitted, setCheckinSubmitted] = useState(false);
+
+  // Redirect ambassador/admin to admin portal
+  useEffect(() => {
+    if (!loading && userRole && (userRole === "ambassador" || userRole === "admin")) {
+      navigate("/admin-portal");
+    }
+  }, [loading, userRole, navigate]);
 
   const handleSOSClick = () => navigate("/sos");
 
@@ -55,6 +63,16 @@ export default function DashboardPage() {
       <UserHeader user={mockUser} />
 
       <main className="relative z-10 p-4 pb-24 space-y-6">
+        {/* Back to login button */}
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => navigate("/auth")}
+          className="text-muted-foreground hover:text-foreground -mb-3"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Retour
+        </Button>
         {/* Welcome Section */}
         <section className="relative p-5 rounded-2xl glass-card overflow-hidden border border-primary/10">
           <div className="relative flex items-center justify-between">
