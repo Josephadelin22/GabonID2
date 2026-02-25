@@ -50,11 +50,7 @@ const stats = [
   { label: "Admins", value: "5", icon: UserCog, color: "jaune" },
 ];
 
-const adminUsers = [
-  { id: "1", name: "Agent Koumba", email: "koumba@gabon.gov", role: "admin", active: true },
-  { id: "2", name: "Agent Mba", email: "mba@gabon.gov", role: "admin", active: true },
-  { id: "3", name: "Agent Nze", email: "nze@gabon.gov", role: "user", active: false },
-];
+// adminUsers is now fetched from DB - see dbAdmins state below
 
 const pendingDocuments = [
   { id: "1", title: "Passeport - Renouvellement", citizen: "Marie Ndong", status: "pending", date: "22/02/2026", priority: "normal" },
@@ -103,6 +99,45 @@ export default function AdminPortal() {
   const [contactDialog, setContactDialog] = useState<{ open: boolean; target?: string }>({ open: false });
   const [contactMessage, setContactMessage] = useState("");
   const [alertMessage, setAlertMessage] = useState("");
+
+  // DB admins
+  const [dbAdmins, setDbAdmins] = useState<{ id: string; name: string; email: string; role: string; active: boolean }[]>([]);
+  const [adminsLoading, setAdminsLoading] = useState(false);
+
+  const fetchAdmins = async () => {
+    setAdminsLoading(true);
+    const { data: roles } = await supabase
+      .from("user_roles")
+      .select("user_id, role")
+      .in("role", ["admin", "ambassador"]);
+    
+    if (roles && roles.length > 0) {
+      const userIds = roles.map(r => r.user_id);
+      const { data: profiles } = await supabase
+        .from("profiles")
+        .select("user_id, full_name")
+        .in("user_id", userIds);
+      
+      const adminList = roles.map(r => {
+        const profile = profiles?.find(p => p.user_id === r.user_id);
+        return {
+          id: r.user_id,
+          name: profile?.full_name || "Sans nom",
+          email: "",
+          role: r.role,
+          active: true,
+        };
+      });
+      setDbAdmins(adminList);
+    } else {
+      setDbAdmins([]);
+    }
+    setAdminsLoading(false);
+  };
+
+  useEffect(() => {
+    if (hasAccess) fetchAdmins();
+  }, [hasAccess]);
 
   // Register admin form (ambassador only)
   const [registerDialog, setRegisterDialog] = useState(false);
@@ -191,6 +226,7 @@ export default function AdminPortal() {
         setNewAdminEmail("");
         setNewAdminPassword("");
         setNewAdminName("");
+        fetchAdmins(); // Refresh admin list
       }
     }
     setRegisterLoading(false);
@@ -552,7 +588,7 @@ export default function AdminPortal() {
                 <UserCog className="w-5 h-5 text-jaune" />Contacter un Admin
               </h3>
               <div className="space-y-2">
-                {adminUsers.filter(a => a.role === "admin").map((admin) => (
+                {dbAdmins.filter(a => a.role === "admin").map((admin) => (
                   <div key={admin.id} className="p-3 rounded-xl glass-card border border-gold/20 flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-jaune/20 flex items-center justify-center">
                       <UserCog className="w-4 h-4 text-jaune" />
@@ -578,7 +614,7 @@ export default function AdminPortal() {
               </Button>
             </div>
             <div className="space-y-2">
-              {adminUsers.map((admin) => (
+              {dbAdmins.map((admin) => (
                 <div key={admin.id} className="p-4 rounded-xl glass-card border border-gold/20 flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-jaune/20 flex items-center justify-center">
                     <UserCog className="w-5 h-5 text-jaune" />
