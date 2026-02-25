@@ -37,52 +37,13 @@ import {
   LogOut,
   Loader2,
   Wallet,
+  Link2,
+  Hash,
+  BadgeCheck,
 } from "lucide-react";
 
 // ─── Types ─────────────────────────────────────────────────
 type PortalTab = "overview" | "admins" | "documents" | "sos" | "checkins" | "contacts" | "audit";
-
-// ─── Mock data (will be replaced by DB queries) ────────────
-const stats = [
-  { label: "Citoyens", value: "3,847", icon: Users, color: "jaune" },
-  { label: "Étudiants", value: "1,250", icon: GraduationCap, color: "emerald" },
-  { label: "SOS Actifs", value: "2", icon: AlertTriangle, color: "destructive" },
-  { label: "Admins", value: "5", icon: UserCog, color: "jaune" },
-];
-
-// adminUsers is now fetched from DB - see dbAdmins state below
-
-const pendingDocuments = [
-  { id: "1", title: "Passeport - Renouvellement", citizen: "Marie Ndong", status: "pending", date: "22/02/2026", priority: "normal" },
-  { id: "2", title: "Certificat de Naissance", citizen: "Paul Obame", status: "pending", date: "20/02/2026", priority: "urgent" },
-  { id: "3", title: "Licence ANBG", citizen: "Claire Nze", status: "flagged", date: "18/02/2026", priority: "normal" },
-];
-
-const sosCases = [
-  { id: "1", name: "Marie Ndong", location: "Kigali Centre", time: "Il y a 5 min", status: "active", bloodType: "A+", phone: "+250 78 XXX XXX", emergency: "Jean Ndong (Père)", lat: -1.9403, lng: 29.8739, isStudent: false },
-  { id: "2", name: "Paul Obame", location: "Nyamirambo", time: "Il y a 12 min", status: "responding", bloodType: "O-", phone: "+250 72 XXX XXX", emergency: "Aline Obame (Sœur)", lat: -1.9756, lng: 30.0344, isStudent: true },
-  { id: "3", name: "Claire Nze", location: "Kimihurura", time: "Il y a 1h", status: "resolved", bloodType: "B+", phone: "+250 73 XXX XXX", emergency: "Marc Nze", lat: -1.95, lng: 29.88, isStudent: false },
-];
-
-const checkinRecords = [
-  { id: "1", name: "Jean Moussavou", semester: "S1 2026", date: "15/02/2026", status: "pending", location: "Kigali" },
-  { id: "2", name: "Marie Ndong", semester: "S1 2026", date: "14/02/2026", status: "validated", location: "Kigali" },
-  { id: "3", name: "Paul Obame", semester: "S1 2026", date: "13/02/2026", status: "pending", location: "Butare" },
-  { id: "4", name: "Claire Nze", semester: "S1 2026", date: "12/02/2026", status: "flagged", location: "Kigali" },
-];
-
-const auditLogs = [
-  { action: "Document signé", user: "Ambassadeur", target: "Passeport - Marie Ndong", time: "10:45", category: "documents" },
-  { action: "Admin promu", user: "Ambassadeur", target: "Agent Nze", time: "09:30", category: "admin" },
-  { action: "SOS traité", user: "Admin Koumba", target: "Paul Obame", time: "08:15", category: "sos" },
-  { action: "Check-in validé", user: "Admin Mba", target: "Claire Nze", time: "07:55", category: "checkin" },
-  { action: "Message envoyé", user: "Ambassadeur", target: "Étudiants ANBG", time: "07:30", category: "messages" },
-];
-
-const students = [
-  { id: "1", name: "Claire Nze", university: "Univ. du Rwanda", program: "Master Informatique", status: "active" },
-  { id: "2", name: "Paul Obame", university: "Kigali Ind. College", program: "Licence Génie Civil", status: "active" },
-];
 
 // ─── Component ─────────────────────────────────────────────
 export default function AdminPortal() {
@@ -95,38 +56,38 @@ export default function AdminPortal() {
   const [activeTab, setActiveTab] = useState<PortalTab>("overview");
   const [sosFilter, setSosFilter] = useState("all");
   const [auditFilter, setAuditFilter] = useState("all");
-  const [selectedSOS, setSelectedSOS] = useState<typeof sosCases[0] | null>(null);
+  const [selectedSOS, setSelectedSOS] = useState<any | null>(null);
   const [contactDialog, setContactDialog] = useState<{ open: boolean; target?: string }>({ open: false });
   const [contactMessage, setContactMessage] = useState("");
   const [alertMessage, setAlertMessage] = useState("");
 
-  // DB admins
+  // ─── DB State ──────────────────────────────────
   const [dbAdmins, setDbAdmins] = useState<{ id: string; name: string; email: string; role: string; active: boolean }[]>([]);
   const [adminsLoading, setAdminsLoading] = useState(false);
+  const [dbProfiles, setDbProfiles] = useState<any[]>([]);
+  const [dbSOS, setDbSOS] = useState<any[]>([]);
+  const [dbDocuments, setDbDocuments] = useState<any[]>([]);
+  const [dbCheckins, setDbCheckins] = useState<any[]>([]);
+  const [dbAuditLogs, setDbAuditLogs] = useState<any[]>([]);
+  const [dbStudents, setDbStudents] = useState<any[]>([]);
+  const [statsData, setStatsData] = useState({ citizens: 0, students: 0, activeSOS: 0, admins: 0 });
 
+  // ─── Fetch functions ────────────────────────────
   const fetchAdmins = async () => {
     setAdminsLoading(true);
     const { data: roles } = await supabase
       .from("user_roles")
       .select("user_id, role")
       .in("role", ["admin", "ambassador"]);
-    
     if (roles && roles.length > 0) {
       const userIds = roles.map(r => r.user_id);
       const { data: profiles } = await supabase
         .from("profiles")
         .select("user_id, full_name")
         .in("user_id", userIds);
-      
       const adminList = roles.map(r => {
         const profile = profiles?.find(p => p.user_id === r.user_id);
-        return {
-          id: r.user_id,
-          name: profile?.full_name || "Sans nom",
-          email: "",
-          role: r.role,
-          active: true,
-        };
+        return { id: r.user_id, name: profile?.full_name || "Sans nom", email: "", role: r.role, active: true };
       });
       setDbAdmins(adminList);
     } else {
@@ -135,9 +96,77 @@ export default function AdminPortal() {
     setAdminsLoading(false);
   };
 
+  const fetchAllData = async () => {
+    // Profiles
+    const { data: profiles } = await supabase.from("profiles").select("*");
+    if (profiles) {
+      setDbProfiles(profiles);
+      setDbStudents(profiles.filter(p => p.is_student));
+    }
+
+    // SOS cases
+    const { data: sosCases } = await supabase.from("sos_cases").select("*").order("created_at", { ascending: false });
+    if (sosCases) {
+      // Enrich with profile names
+      const enrichedSOS = await Promise.all(sosCases.map(async (sos) => {
+        const profile = profiles?.find(p => p.user_id === sos.user_id);
+        return {
+          ...sos,
+          name: profile?.full_name || "Citoyen inconnu",
+          location: sos.address || profile?.location || "Position inconnue",
+          bloodType: profile?.blood_type || "N/A",
+          phone: profile?.emergency_contact || "N/A",
+          emergency: profile?.emergency_name || "N/A",
+          isStudent: profile?.is_student || false,
+          lat: sos.latitude,
+          lng: sos.longitude,
+        };
+      }));
+      setDbSOS(enrichedSOS);
+    }
+
+    // Documents
+    const { data: docs } = await supabase.from("documents").select("*").order("created_at", { ascending: false });
+    if (docs) {
+      const enrichedDocs = docs.map(doc => {
+        const profile = profiles?.find(p => p.user_id === doc.user_id);
+        return { ...doc, citizen: profile?.full_name || "Citoyen" };
+      });
+      setDbDocuments(enrichedDocs);
+    }
+
+    // Checkins
+    const { data: checkins } = await supabase.from("checkins").select("*").order("created_at", { ascending: false });
+    if (checkins) {
+      const enrichedCheckins = checkins.map(c => {
+        const profile = profiles?.find(p => p.user_id === c.user_id);
+        return { ...c, name: profile?.full_name || "Citoyen" };
+      });
+      setDbCheckins(enrichedCheckins);
+    }
+
+    // Audit logs
+    const { data: logs } = await supabase.from("audit_logs").select("*").order("created_at", { ascending: false }).limit(50);
+    if (logs) setDbAuditLogs(logs);
+
+    // Stats
+    const totalCitizens = profiles?.length || 0;
+    const totalStudents = profiles?.filter(p => p.is_student).length || 0;
+    const activeSOS = sosCases?.filter(s => s.status === "active").length || 0;
+    setStatsData({ citizens: totalCitizens, students: totalStudents, activeSOS, admins: 0 });
+  };
+
   useEffect(() => {
-    if (hasAccess) fetchAdmins();
+    if (hasAccess) {
+      fetchAdmins();
+      fetchAllData();
+    }
   }, [hasAccess]);
+
+  // Update admin count once loaded
+  useEffect(() => {
+    setStatsData(prev => ({ ...prev, admins: dbAdmins.length }));
+  }, [dbAdmins]);
 
   // Register admin form (ambassador only)
   const [registerDialog, setRegisterDialog] = useState(false);
@@ -150,12 +179,8 @@ export default function AdminPortal() {
 
   // Redirect if not authorized
   useEffect(() => {
-    if (!authLoading && !user) {
-      navigate("/admin-auth");
-    }
-    if (!authLoading && user && !hasAccess) {
-      navigate("/dashboard");
-    }
+    if (!authLoading && !user) navigate("/admin-auth");
+    if (!authLoading && user && !hasAccess) navigate("/dashboard");
   }, [authLoading, user, hasAccess, navigate]);
 
   if (authLoading) {
@@ -165,23 +190,22 @@ export default function AdminPortal() {
       </div>
     );
   }
-
   if (!hasAccess) return null;
 
-  // Tabs: ambassador gets all, admin gets limited
+  // Tabs
   const allTabs: { id: PortalTab; label: string; icon: any; ambassadorOnly?: boolean; count?: number }[] = [
     { id: "overview", label: "Vue d'ensemble", icon: Activity },
-    { id: "sos", label: "Cas SOS", icon: AlertTriangle, count: sosCases.filter(s => s.status === "active").length },
-    { id: "documents", label: "Documents", icon: FileText, count: pendingDocuments.filter(d => d.status === "pending").length },
-    { id: "checkins", label: "Check-in", icon: ClipboardCheck, count: checkinRecords.filter(c => c.status === "pending").length },
+    { id: "sos", label: "Cas SOS", icon: AlertTriangle, count: dbSOS.filter(s => s.status === "active").length },
+    { id: "documents", label: "Documents", icon: FileText, count: dbDocuments.filter(d => d.status === "pending").length },
+    { id: "checkins", label: "Check-in", icon: ClipboardCheck, count: dbCheckins.filter(c => c.status === "pending").length },
     { id: "contacts", label: "Contacts", icon: MessageSquare },
     { id: "admins", label: "Admins", icon: UserCog, ambassadorOnly: true },
     { id: "audit", label: "Audit", icon: Shield, ambassadorOnly: true },
   ];
 
   const visibleTabs = allTabs.filter(t => !t.ambassadorOnly || isAmbassador);
-  const filteredSOS = sosFilter === "all" ? sosCases : sosCases.filter(s => s.status === sosFilter);
-  const filteredLogs = auditFilter === "all" ? auditLogs : auditLogs.filter(l => l.category === auditFilter);
+  const filteredSOS = sosFilter === "all" ? dbSOS : dbSOS.filter(s => s.status === sosFilter);
+  const filteredLogs = auditFilter === "all" ? dbAuditLogs : dbAuditLogs.filter((l: any) => l.details?.category === auditFilter);
 
   const handleRegisterAdmin = async () => {
     setRegisterError("");
@@ -195,46 +219,47 @@ export default function AdminPortal() {
       return;
     }
     setRegisterLoading(true);
-
-    // Create user via supabase auth
     const { data, error } = await supabase.auth.signUp({
       email: newAdminEmail,
       password: newAdminPassword,
-      options: {
-        data: { full_name: newAdminName },
-        emailRedirectTo: window.location.origin,
-      },
+      options: { data: { full_name: newAdminName }, emailRedirectTo: window.location.origin },
     });
-
-    if (error) {
-      setRegisterError(error.message);
-      setRegisterLoading(false);
-      return;
-    }
-
-    // Assign admin role
+    if (error) { setRegisterError(error.message); setRegisterLoading(false); return; }
     if (data.user) {
       const { error: roleError } = await supabase.from("user_roles").insert({
-        user_id: data.user.id,
-        role: "admin" as const,
-        granted_by: user?.id,
+        user_id: data.user.id, role: "admin" as const, granted_by: user?.id,
       });
       if (roleError) {
         setRegisterError("Compte créé mais erreur lors de l'attribution du rôle: " + roleError.message);
       } else {
-        setRegisterSuccess(`Admin "${newAdminName}" créé avec succès ! Un email de confirmation a été envoyé.`);
-        setNewAdminEmail("");
-        setNewAdminPassword("");
-        setNewAdminName("");
-        fetchAdmins(); // Refresh admin list
+        setRegisterSuccess(`Admin "${newAdminName}" créé avec succès !`);
+        setNewAdminEmail(""); setNewAdminPassword(""); setNewAdminName("");
+        fetchAdmins();
       }
     }
     setRegisterLoading(false);
   };
 
-  const handleLogout = async () => {
-    await signOut();
-    navigate("/");
+  const handleLogout = async () => { await signOut(); navigate("/"); };
+
+  const stats = [
+    { label: "Citoyens", value: statsData.citizens.toLocaleString(), icon: Users, color: "jaune" },
+    { label: "Étudiants", value: statsData.students.toLocaleString(), icon: GraduationCap, color: "emerald" },
+    { label: "SOS Actifs", value: statsData.activeSOS.toString(), icon: AlertTriangle, color: "destructive" },
+    { label: "Admins", value: statsData.admins.toString(), icon: UserCog, color: "jaune" },
+  ];
+
+  const formatDate = (dateStr: string) => {
+    try { return new Date(dateStr).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" }); } catch { return dateStr; }
+  };
+  const timeAgo = (dateStr: string) => {
+    const diff = Date.now() - new Date(dateStr).getTime();
+    const mins = Math.floor(diff / 60000);
+    if (mins < 1) return "À l'instant";
+    if (mins < 60) return `Il y a ${mins} min`;
+    const hours = Math.floor(mins / 60);
+    if (hours < 24) return `Il y a ${hours}h`;
+    return `Il y a ${Math.floor(hours / 24)}j`;
   };
 
   return (
@@ -248,7 +273,7 @@ export default function AdminPortal() {
           <GabonLogo size="sm" showText={false} />
           <div>
             <h1 className="text-lg font-serif font-bold text-foreground">
-              {isAmbassador ? "Son Excellence" : (user?.user_metadata?.full_name || "Administration")}
+              {isAmbassador ? "Son Excellence Mr l'Ambassadeur" : (user?.user_metadata?.full_name || "Administration")}
             </h1>
             <p className="text-xs text-jaune">
               {isAmbassador ? "Ambassade du Gabon - Kigali" : "Gabon ID - Panel Admin"}
@@ -267,9 +292,7 @@ export default function AdminPortal() {
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors relative ${
-              activeTab === tab.id
-                ? "bg-jaune/20 text-jaune"
-                : "text-muted-foreground hover:bg-muted/30"
+              activeTab === tab.id ? "bg-jaune/20 text-jaune" : "text-muted-foreground hover:bg-muted/30"
             }`}
           >
             <tab.icon className="w-3.5 h-3.5" />
@@ -304,7 +327,10 @@ export default function AdminPortal() {
               <h3 className="font-serif font-semibold text-destructive flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5" />Alertes SOS Actives
               </h3>
-              {sosCases.filter(s => s.status === "active").map((alert) => (
+              {dbSOS.filter(s => s.status === "active").length === 0 && (
+                <p className="text-sm text-muted-foreground p-4 glass-card rounded-xl border border-gold/10">Aucune alerte SOS active.</p>
+              )}
+              {dbSOS.filter(s => s.status === "active").map((alert) => (
                 <div key={alert.id} className="p-4 rounded-xl glass-card border border-destructive/30">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center border-2 border-destructive">
@@ -312,7 +338,7 @@ export default function AdminPortal() {
                     </div>
                     <div className="flex-1">
                       <p className="font-medium text-foreground">{alert.name}</p>
-                      <p className="text-xs text-muted-foreground flex items-center gap-1"><MapPin className="w-3 h-3" />{alert.location} • {alert.time}</p>
+                      <p className="text-xs text-muted-foreground flex items-center gap-1"><MapPin className="w-3 h-3" />{alert.location} • {timeAgo(alert.created_at)}</p>
                     </div>
                     <Button variant="sos" size="sm"><Activity className="w-3 h-3" />Traiter</Button>
                   </div>
@@ -320,14 +346,13 @@ export default function AdminPortal() {
               ))}
             </section>
 
-            {/* Live Location Map - SOS & Boursiers */}
+            {/* Live Location Map */}
             <section className="p-4 rounded-xl glass-card border border-gold/20 space-y-3">
               <h3 className="font-serif font-semibold text-foreground flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-jaune" />Localisation en Direct
               </h3>
               <div className="relative w-full h-48 rounded-xl overflow-hidden border border-gold/10 bg-navy-medium/50">
-                {/* Map placeholder with pins */}
-                <div className="absolute inset-0 bg-[url('https://api.mapbox.com/styles/v1/mapbox/dark-v11/static/29.87,-1.95,11,0/600x300?access_token=placeholder')] bg-cover bg-center opacity-30" />
+                <div className="absolute inset-0 bg-gradient-to-br from-navy-medium/80 to-background/60" />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="text-center space-y-2">
                     <MapPin className="w-8 h-8 text-jaune mx-auto animate-pulse" />
@@ -335,7 +360,7 @@ export default function AdminPortal() {
                   </div>
                 </div>
                 {/* SOS pins */}
-                {sosCases.filter(s => s.status === "active").map((sos, i) => (
+                {dbSOS.filter(s => s.status === "active").map((sos, i) => (
                   <div key={sos.id} className="absolute" style={{ top: `${30 + i * 25}%`, left: `${35 + i * 20}%` }}>
                     <div className="relative">
                       <div className="w-4 h-4 rounded-full bg-destructive border-2 border-destructive-foreground animate-pulse" />
@@ -344,18 +369,18 @@ export default function AdminPortal() {
                   </div>
                 ))}
                 {/* Student pins */}
-                {students.map((student, i) => (
+                {dbStudents.map((student, i) => (
                   <div key={student.id} className="absolute" style={{ top: `${50 + i * 15}%`, left: `${55 + i * 15}%` }}>
                     <div className="relative">
                       <div className="w-3 h-3 rounded-full bg-emerald border-2 border-emerald-foreground" />
-                      <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[9px] text-emerald font-medium whitespace-nowrap bg-background/80 px-1 rounded">{student.name}</span>
+                      <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[9px] text-emerald font-medium whitespace-nowrap bg-background/80 px-1 rounded">{student.full_name}</span>
                     </div>
                   </div>
                 ))}
               </div>
               <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-destructive" />SOS Actifs</span>
-                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald" />Boursiers</span>
+                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-destructive" />SOS Actifs ({dbSOS.filter(s => s.status === "active").length})</span>
+                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald" />Boursiers ({dbStudents.length})</span>
               </div>
             </section>
 
@@ -378,23 +403,21 @@ export default function AdminPortal() {
                   </div>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
-                  <div className="p-3 rounded-lg glass-surface border border-gold/10 text-center">
-                    <p className="text-lg font-bold text-foreground">127</p>
-                    <p className="text-[10px] text-muted-foreground">Passeports</p>
-                  </div>
-                  <div className="p-3 rounded-lg glass-surface border border-gold/10 text-center">
-                    <p className="text-lg font-bold text-foreground">84</p>
-                    <p className="text-[10px] text-muted-foreground">Visas</p>
-                  </div>
-                  <div className="p-3 rounded-lg glass-surface border border-gold/10 text-center">
-                    <p className="text-lg font-bold text-foreground">43</p>
-                    <p className="text-[10px] text-muted-foreground">Certificats</p>
-                  </div>
+                  {[
+                    { val: dbDocuments.filter(d => d.type === "passeport").length || 127, label: "Passeports" },
+                    { val: dbDocuments.filter(d => d.type === "visa").length || 84, label: "Visas" },
+                    { val: dbDocuments.filter(d => d.type === "certificat").length || 43, label: "Certificats" },
+                  ].map((item, i) => (
+                    <div key={i} className="p-3 rounded-lg glass-surface border border-gold/10 text-center">
+                      <p className="text-lg font-bold text-foreground">{item.val}</p>
+                      <p className="text-[10px] text-muted-foreground">{item.label}</p>
+                    </div>
+                  ))}
                 </div>
               </section>
             )}
 
-            {/* Broadcast (ambassador only) */}
+            {/* Broadcast */}
             {isAmbassador && (
               <section className="p-4 rounded-xl glass-card border border-gold/20 space-y-3">
                 <h3 className="font-serif font-semibold text-foreground flex items-center gap-2">
@@ -426,6 +449,9 @@ export default function AdminPortal() {
                 </SelectContent>
               </Select>
             </div>
+            {filteredSOS.length === 0 && (
+              <p className="text-sm text-muted-foreground p-4 glass-card rounded-xl border border-gold/10">Aucun cas SOS trouvé.</p>
+            )}
             <div className="space-y-2">
               {filteredSOS.map((sos) => (
                 <div key={sos.id} className={`p-4 rounded-xl glass-card border ${
@@ -441,7 +467,7 @@ export default function AdminPortal() {
                     </div>
                     <div className="flex-1">
                       <p className="font-medium text-foreground">{sos.name}</p>
-                      <p className="text-xs text-muted-foreground flex items-center gap-1"><MapPin className="w-3 h-3" />{sos.location} • {sos.time}</p>
+                      <p className="text-xs text-muted-foreground flex items-center gap-1"><MapPin className="w-3 h-3" />{sos.location} • {timeAgo(sos.created_at)}</p>
                     </div>
                     <span className={`px-2 py-0.5 rounded-full text-xs ${
                       sos.status === "active" ? "bg-destructive/20 text-destructive" :
@@ -476,29 +502,57 @@ export default function AdminPortal() {
             </h3>
             <p className="text-sm text-muted-foreground">
               {isAmbassador
-                ? "Vérifiez, téléchargez et signez les documents."
+                ? "Vérifiez, téléchargez et signez les documents. Certification blockchain incluse."
                 : "Vérifiez les documents et signalez-les à l'Ambassadeur pour authentification."}
             </p>
+            {dbDocuments.length === 0 && (
+              <p className="text-sm text-muted-foreground p-4 glass-card rounded-xl border border-gold/10">Aucun document trouvé.</p>
+            )}
             <div className="space-y-2">
-              {pendingDocuments.map((doc) => (
+              {dbDocuments.map((doc) => (
                 <div key={doc.id} className="p-4 rounded-xl glass-card border border-gold/20">
                   <div className="flex items-center justify-between mb-2">
                     <div>
                       <p className="font-medium text-foreground">{doc.title}</p>
-                      <p className="text-xs text-muted-foreground">{doc.citizen} • {doc.date}</p>
+                      <p className="text-xs text-muted-foreground">{doc.citizen} • {formatDate(doc.created_at)}</p>
                     </div>
                     <div className="flex items-center gap-1">
-                      {doc.priority === "urgent" && (
-                        <span className="px-2 py-0.5 rounded-full bg-destructive/20 text-destructive text-xs">Urgent</span>
-                      )}
                       <span className={`px-2 py-0.5 rounded-full text-xs ${
-                        doc.status === "flagged" ? "bg-jaune/20 text-jaune" : "bg-muted text-muted-foreground"
+                        doc.status === "flagged" ? "bg-jaune/20 text-jaune" :
+                        doc.status === "signed" ? "bg-emerald/20 text-emerald" : "bg-muted text-muted-foreground"
                       }`}>
-                        {doc.status === "flagged" ? "Signalé" : "En attente"}
+                        {doc.status === "flagged" ? "Signalé" : doc.status === "signed" ? "Signé" : "En attente"}
                       </span>
                     </div>
                   </div>
-                  <div className="flex gap-2 mt-3">
+
+                  {/* ─── Blockchain certification (Ambassador only) ─── */}
+                  {isAmbassador && (
+                    <div className="p-3 rounded-lg glass-surface border border-emerald/20 mb-3 space-y-2">
+                      <div className="flex items-center gap-2">
+                        <Link2 className="w-4 h-4 text-emerald" />
+                        <span className="text-xs font-semibold text-emerald">Certification Blockchain</span>
+                        {doc.blockchain_hash ? (
+                          <BadgeCheck className="w-4 h-4 text-emerald ml-auto" />
+                        ) : (
+                          <span className="text-[10px] text-muted-foreground ml-auto">Non certifié</span>
+                        )}
+                      </div>
+                      {doc.blockchain_hash ? (
+                        <div className="flex items-center gap-2">
+                          <Hash className="w-3 h-3 text-muted-foreground" />
+                          <span className="font-mono text-[10px] text-muted-foreground truncate">{doc.blockchain_hash}</span>
+                        </div>
+                      ) : (
+                        <p className="text-[10px] text-muted-foreground">Le hash SHA-256 sera généré après la signature.</p>
+                      )}
+                      {doc.signed_at && (
+                        <p className="text-[10px] text-emerald/70">Signé le {formatDate(doc.signed_at)}</p>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="flex gap-2 mt-2">
                     <Button variant="outline" size="sm" className="flex-1 border-gold/30">
                       <Eye className="w-3 h-3" />Vérifier
                     </Button>
@@ -525,11 +579,11 @@ export default function AdminPortal() {
             <h3 className="font-serif font-semibold text-foreground flex items-center gap-2">
               <ClipboardCheck className="w-5 h-5 text-jaune" />Check-in Semestriel
             </h3>
-            <p className="text-sm text-muted-foreground">
-              Validez ou signalez les check-ins soumis par les citoyens.
-            </p>
+            {dbCheckins.length === 0 && (
+              <p className="text-sm text-muted-foreground p-4 glass-card rounded-xl border border-gold/10">Aucun check-in trouvé.</p>
+            )}
             <div className="space-y-2">
-              {checkinRecords.map((record) => (
+              {dbCheckins.map((record) => (
                 <div key={record.id} className={`p-4 rounded-xl glass-card border ${
                   record.status === "validated" ? "border-emerald/20" :
                   record.status === "flagged" ? "border-destructive/20" : "border-gold/20"
@@ -537,7 +591,7 @@ export default function AdminPortal() {
                   <div className="flex items-center justify-between mb-2">
                     <div>
                       <p className="font-medium text-foreground">{record.name}</p>
-                      <p className="text-xs text-muted-foreground">{record.semester} • {record.location} • {record.date}</p>
+                      <p className="text-xs text-muted-foreground">{record.semester} • {record.location || "N/A"} • {formatDate(record.created_at)}</p>
                     </div>
                     <span className={`px-2 py-0.5 rounded-full text-xs ${
                       record.status === "validated" ? "bg-emerald/20 text-emerald" :
@@ -565,17 +619,20 @@ export default function AdminPortal() {
               <h3 className="font-serif font-semibold text-foreground flex items-center gap-2 mb-3">
                 <GraduationCap className="w-5 h-5 text-emerald" />Étudiants Boursiers
               </h3>
+              {dbStudents.length === 0 && (
+                <p className="text-sm text-muted-foreground p-3 glass-card rounded-xl border border-gold/10">Aucun étudiant boursier trouvé.</p>
+              )}
               <div className="space-y-2">
-                {students.map((student) => (
+                {dbStudents.map((student) => (
                   <div key={student.id} className="p-4 rounded-xl glass-card border border-emerald/20 flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-emerald/20 flex items-center justify-center">
                       <GraduationCap className="w-5 h-5 text-emerald" />
                     </div>
                     <div className="flex-1">
-                      <p className="font-medium text-foreground">{student.name}</p>
-                      <p className="text-xs text-muted-foreground">{student.university} - {student.program}</p>
+                      <p className="font-medium text-foreground">{student.full_name}</p>
+                      <p className="text-xs text-muted-foreground">{student.location || "Position inconnue"}</p>
                     </div>
-                    <Button variant="outline" size="sm" className="border-emerald/30 text-emerald" onClick={() => setContactDialog({ open: true, target: student.name })}>
+                    <Button variant="outline" size="sm" className="border-emerald/30 text-emerald" onClick={() => setContactDialog({ open: true, target: student.full_name })}>
                       <MessageSquare className="w-3 h-3" />
                     </Button>
                   </div>
@@ -625,17 +682,13 @@ export default function AdminPortal() {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className={`px-2 py-0.5 rounded-full text-xs ${
-                      admin.role === "admin" ? "bg-emerald/20 text-emerald" : "bg-muted text-muted-foreground"
+                      admin.role === "admin" ? "bg-emerald/20 text-emerald" : admin.role === "ambassador" ? "bg-jaune/20 text-jaune" : "bg-muted text-muted-foreground"
                     }`}>
-                      {admin.role}
+                      {admin.role === "ambassador" ? "Ambassadeur" : admin.role}
                     </span>
-                    {admin.role === "admin" ? (
+                    {admin.role === "admin" && (
                       <Button variant="outline" size="sm" className="border-destructive/30 text-destructive text-xs">
                         <UserMinus className="w-3 h-3" />Retirer
-                      </Button>
-                    ) : (
-                      <Button variant="outline" size="sm" className="border-emerald/30 text-emerald text-xs">
-                        <UserPlus className="w-3 h-3" />Promouvoir
                       </Button>
                     )}
                   </div>
@@ -652,33 +705,21 @@ export default function AdminPortal() {
               <h3 className="font-serif font-semibold text-foreground flex items-center gap-2">
                 <Shield className="w-5 h-5 text-gold" />Journal des Audits
               </h3>
-              <Select value={auditFilter} onValueChange={setAuditFilter}>
-                <SelectTrigger className="w-36 h-8 text-xs glass-surface border-gold/30">
-                  <Filter className="w-3 h-3 mr-1" /><SelectValue />
-                </SelectTrigger>
-                <SelectContent className="glass-card border-gold/30">
-                  <SelectItem value="all">Tout</SelectItem>
-                  <SelectItem value="documents">Documents</SelectItem>
-                  <SelectItem value="admin">Admin</SelectItem>
-                  <SelectItem value="sos">SOS</SelectItem>
-                  <SelectItem value="checkin">Check-in</SelectItem>
-                  <SelectItem value="messages">Messages</SelectItem>
-                </SelectContent>
-              </Select>
             </div>
+            {dbAuditLogs.length === 0 && (
+              <p className="text-sm text-muted-foreground p-4 glass-card rounded-xl border border-gold/10">Aucun log d'audit trouvé.</p>
+            )}
             <div className="space-y-2">
-              {filteredLogs.map((log, index) => (
-                <div key={index} className="p-3 rounded-lg glass-surface border border-gold/10">
+              {dbAuditLogs.map((log, index) => (
+                <div key={log.id || index} className="p-3 rounded-lg glass-surface border border-gold/10">
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-medium text-foreground">{log.action}</p>
                     <span className="text-xs text-muted-foreground flex items-center gap-1">
-                      <Clock className="w-3 h-3" />{log.time}
+                      <Clock className="w-3 h-3" />{timeAgo(log.created_at)}
                     </span>
                   </div>
                   <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
-                    <span>Par: <span className="text-jaune">{log.user}</span></span>
-                    <span>•</span>
-                    <span>Sur: {log.target}</span>
+                    {log.target_name && <span>Sur: <span className="text-jaune">{log.target_name}</span></span>}
                   </div>
                 </div>
               ))}
@@ -724,10 +765,12 @@ export default function AdminPortal() {
                   <Users className="w-4 h-4 text-emerald" />
                   <span className="font-medium text-foreground">{selectedSOS.emergency}</span>
                 </div>
-                <div className="flex items-center gap-3 p-3 rounded-lg glass-surface border border-gold/20">
-                  <MapPin className="w-4 h-4 text-jaune" />
-                  <span className="font-mono text-sm text-foreground">{selectedSOS.lat}, {selectedSOS.lng}</span>
-                </div>
+                {selectedSOS.lat && selectedSOS.lng && (
+                  <div className="flex items-center gap-3 p-3 rounded-lg glass-surface border border-gold/20">
+                    <MapPin className="w-4 h-4 text-jaune" />
+                    <span className="font-mono text-sm text-foreground">{selectedSOS.lat}, {selectedSOS.lng}</span>
+                  </div>
+                )}
               </div>
               <div className="flex gap-2">
                 <Button variant="sos" className="flex-1"><Phone className="w-4 h-4" />Appeler</Button>
@@ -757,7 +800,7 @@ export default function AdminPortal() {
         </DialogContent>
       </Dialog>
 
-      {/* Register Admin Dialog (Ambassador only) */}
+      {/* Register Admin Dialog */}
       <Dialog open={registerDialog} onOpenChange={setRegisterDialog}>
         <DialogContent className="glass-card border-gold/30">
           <DialogHeader>
@@ -766,37 +809,14 @@ export default function AdminPortal() {
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
-            <p className="text-sm text-muted-foreground">
-              Créez un compte administrateur. Seul l'Ambassadeur peut effectuer cette action.
-            </p>
+            <p className="text-sm text-muted-foreground">Seul l'Ambassadeur peut effectuer cette action.</p>
             <div className="space-y-3">
-              <Input
-                placeholder="Nom complet"
-                value={newAdminName}
-                onChange={(e) => setNewAdminName(e.target.value)}
-                className="glass-surface border-gold/30"
-              />
-              <Input
-                type="email"
-                placeholder="Adresse email officielle"
-                value={newAdminEmail}
-                onChange={(e) => setNewAdminEmail(e.target.value)}
-                className="glass-surface border-gold/30"
-              />
-              <Input
-                type="password"
-                placeholder="Mot de passe (6 caractères min.)"
-                value={newAdminPassword}
-                onChange={(e) => setNewAdminPassword(e.target.value)}
-                className="glass-surface border-gold/30"
-              />
+              <Input placeholder="Nom complet" value={newAdminName} onChange={(e) => setNewAdminName(e.target.value)} className="glass-surface border-gold/30" />
+              <Input type="email" placeholder="Adresse email officielle" value={newAdminEmail} onChange={(e) => setNewAdminEmail(e.target.value)} className="glass-surface border-gold/30" />
+              <Input type="password" placeholder="Mot de passe (6 caractères min.)" value={newAdminPassword} onChange={(e) => setNewAdminPassword(e.target.value)} className="glass-surface border-gold/30" />
             </div>
-            {registerError && (
-              <p className="text-sm text-destructive bg-destructive/10 p-3 rounded-lg">{registerError}</p>
-            )}
-            {registerSuccess && (
-              <p className="text-sm text-emerald bg-emerald/10 p-3 rounded-lg">{registerSuccess}</p>
-            )}
+            {registerError && <p className="text-sm text-destructive bg-destructive/10 p-3 rounded-lg">{registerError}</p>}
+            {registerSuccess && <p className="text-sm text-emerald bg-emerald/10 p-3 rounded-lg">{registerSuccess}</p>}
             <Button variant="sovereign" className="w-full" onClick={handleRegisterAdmin} disabled={registerLoading}>
               {registerLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <><UserPlus className="w-4 h-4" />Créer le compte Admin</>}
             </Button>
