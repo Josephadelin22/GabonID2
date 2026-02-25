@@ -79,7 +79,7 @@ export default function Index() {
           </p>
           {/* Hidden ambassador access - tiny lock icon */}
           <button
-            onClick={() => navigate("/ambassador")}
+            onClick={() => navigate("/admin-auth")}
             className="opacity-[0.15] hover:opacity-30 transition-opacity p-1"
             title=""
           >

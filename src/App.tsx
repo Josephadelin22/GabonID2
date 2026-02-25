@@ -10,8 +10,8 @@ import DashboardPage from "./pages/DashboardPage";
 import VaultPage from "./pages/VaultPage";
 import PaymentPage from "./pages/PaymentPage";
 import SOSPage from "./pages/SOSPage";
-import AdminDashboard from "./pages/AdminDashboard";
-import AmbassadorPage from "./pages/AmbassadorPage";
+import AdminAuthPage from "./pages/AdminAuthPage";
+import AdminPortal from "./pages/AdminPortal";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,8 +30,8 @@ const App = () => (
             <Route path="/vault" element={<VaultPage />} />
             <Route path="/payment" element={<PaymentPage />} />
             <Route path="/sos" element={<SOSPage />} />
-            <Route path="/admin" element={<AdminDashboard />} />
-            <Route path="/ambassador" element={<AmbassadorPage />} />
+            <Route path="/admin-auth" element={<AdminAuthPage />} />
+            <Route path="/admin-portal" element={<AdminPortal />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
