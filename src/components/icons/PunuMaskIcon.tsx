@@ -6,9 +6,8 @@ interface IconProps {
 }
 
 /**
- * Buste féminin de profil — Symbole d'Identité / Profil
- * Inspiré des coiffures traditionnelles gabonaises, boucles d'oreilles créoles,
- * bandeau bordeaux et silhouette élégante.
+ * Masque Punu stylisé — Symbole d'Identité / Profil
+ * Inspiré des masques blancs Punu du Gabon, symbolisant la sérénité et l'ancrage des ancêtres.
  */
 export function PunuMaskIcon({ className = "w-6 h-6", strokeWidth = 1.5 }: IconProps) {
   return (
@@ -18,103 +17,60 @@ export function PunuMaskIcon({ className = "w-6 h-6", strokeWidth = 1.5 }: IconP
       xmlns="http://www.w3.org/2000/svg"
       className={cn(className)}
     >
-      {/* Chevelure volumineuse — chignon haut */}
+      {/* Coiffe haute stylisée (crête bilobée) */}
       <path
-        d="M38 12 C42 10 46 12 48 16 C50 20 50 26 48 30 C46 28 44 26 42 26"
-        fill="currentColor"
-        opacity="0.85"
-      />
-      <path
-        d="M38 12 C34 8 28 6 24 8 C20 10 18 14 18 20 C18 26 20 30 24 32"
-        fill="currentColor"
-        opacity="0.85"
-      />
-      {/* Lignes de tresses dans la chevelure */}
-      <path d="M22 12 C24 10 28 8 32 9" stroke="currentColor" strokeWidth={strokeWidth * 0.4} opacity="0.5" />
-      <path d="M20 16 C22 13 28 10 34 11" stroke="currentColor" strokeWidth={strokeWidth * 0.4} opacity="0.5" />
-      <path d="M19 20 C21 17 27 13 36 13" stroke="currentColor" strokeWidth={strokeWidth * 0.4} opacity="0.5" />
-      <path d="M19 24 C21 20 28 16 40 16" stroke="currentColor" strokeWidth={strokeWidth * 0.4} opacity="0.5" />
-      <path d="M20 28 C24 24 32 20 44 20" stroke="currentColor" strokeWidth={strokeWidth * 0.4} opacity="0.5" />
-
-      {/* Bandeau bordeaux */}
-      <path
-        d="M24 22 C28 18 36 16 42 18"
-        stroke="hsl(0, 50%, 35%)"
-        strokeWidth={strokeWidth * 1.8}
-        strokeLinecap="round"
-        fill="none"
-      />
-      {/* Petits motifs sur le bandeau */}
-      <rect x="30" y="17" width="2" height="2" fill="hsl(0, 50%, 35%)" opacity="0.8" rx="0.3" />
-      <rect x="34" y="16.5" width="2" height="2" fill="hsl(0, 50%, 35%)" opacity="0.8" rx="0.3" />
-
-      {/* Visage — profil droit */}
-      <path
-        d="M30 24 C28 24 26 26 26 28 L26 34 C26 36 27 38 28 40 L30 42 C31 43 32 44 32 46 L32 48 C30 48 28 46 28 44"
+        d="M32 4 C26 4 22 8 20 14 C18 10 14 8 12 10 C10 12 12 18 16 22 L20 18"
         stroke="currentColor"
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
-        fill="none"
       />
-      
-      {/* Front et nez — profil */}
       <path
-        d="M30 24 L32 24 C36 24 38 26 38 28 L38 30 L40 32 L38 34 L38 36 C38 38 36 40 34 42"
+        d="M32 4 C38 4 42 8 44 14 C46 10 50 8 52 10 C54 12 52 18 48 22 L44 18"
         stroke="currentColor"
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
-        fill="none"
       />
+      {/* Haut de la coiffe — lignes de gravure */}
+      <path d="M24 10 L32 6 L40 10" stroke="currentColor" strokeWidth={strokeWidth * 0.7} strokeLinecap="round" />
+      <path d="M26 13 L32 10 L38 13" stroke="currentColor" strokeWidth={strokeWidth * 0.7} strokeLinecap="round" />
 
-      {/* Œil fermé — paupière */}
-      <path d="M31 30 C32 29 34 29 35 30" stroke="currentColor" strokeWidth={strokeWidth * 0.9} strokeLinecap="round" />
-      {/* Cils */}
-      <path d="M35 30 L36 29" stroke="currentColor" strokeWidth={strokeWidth * 0.5} strokeLinecap="round" />
-
-      {/* Lèvres */}
-      <path d="M36 37 C37 36.5 38 37 39 38" stroke="hsl(0, 50%, 40%)" strokeWidth={strokeWidth * 0.9} strokeLinecap="round" />
-      <path d="M36 38 C37 38.5 38 38 39 38" stroke="hsl(0, 50%, 40%)" strokeWidth={strokeWidth * 0.6} strokeLinecap="round" />
-
-      {/* Oreille */}
-      <path d="M28 30 C26 30 25 32 26 34" stroke="currentColor" strokeWidth={strokeWidth * 0.8} strokeLinecap="round" fill="none" />
-
-      {/* Boucle d'oreille créole */}
-      <circle cx="26" cy="38" r="4" stroke="currentColor" strokeWidth={strokeWidth * 0.9} fill="none" />
-      <circle cx="26" cy="38" r="2.5" stroke="currentColor" strokeWidth={strokeWidth * 0.5} fill="none" />
-
-      {/* Menton et cou */}
-      <path
-        d="M34 42 C36 44 36 46 34 48 L34 52"
+      {/* Visage ovale */}
+      <ellipse
+        cx="32"
+        cy="36"
+        rx="14"
+        ry="18"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        fill="none"
-      />
-      <path
-        d="M28 44 L28 52"
-        stroke="currentColor"
-        strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        fill="none"
       />
 
-      {/* Épaule / col du vêtement */}
+      {/* Motif frontal losange (scarification Punu) */}
       <path
-        d="M24 52 C26 50 30 50 34 52 C38 54 42 56 46 56"
-        stroke="hsl(0, 50%, 35%)"
-        strokeWidth={strokeWidth * 1.5}
-        strokeLinecap="round"
-        fill="none"
+        d="M32 22 L34 25 L32 28 L30 25 Z"
+        stroke="currentColor"
+        strokeWidth={strokeWidth * 0.8}
+        strokeLinejoin="round"
       />
-      <path
-        d="M28 52 C24 54 20 56 16 56"
-        stroke="hsl(0, 50%, 35%)"
-        strokeWidth={strokeWidth * 1.5}
-        strokeLinecap="round"
-        fill="none"
-      />
+
+      {/* Yeux fermés — paupières lourdes */}
+      <path d="M25 34 C26 32 28 32 29 34" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" />
+      <path d="M35 34 C36 32 38 32 39 34" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" />
+
+      {/* Nez stylisé */}
+      <path d="M31 36 L30 40 L32 41 L34 40 L33 36" stroke="currentColor" strokeWidth={strokeWidth * 0.8} strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* Lèvres (petites, proéminentes) */}
+      <path d="M29 44 C30 43 31 42.5 32 43 C33 42.5 34 43 35 44" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" />
+      <path d="M30 44 C31 45 33 45 34 44" stroke="currentColor" strokeWidth={strokeWidth * 0.7} strokeLinecap="round" />
+
+      {/* Oreilles stylisées avec ornements */}
+      <path d="M18 34 C16 32 15 36 17 38" stroke="currentColor" strokeWidth={strokeWidth * 0.8} strokeLinecap="round" />
+      <path d="M46 34 C48 32 49 36 47 38" stroke="currentColor" strokeWidth={strokeWidth * 0.8} strokeLinecap="round" />
+
+      {/* Menton */}
+      <path d="M26 50 C28 54 36 54 38 50" stroke="currentColor" strokeWidth={strokeWidth * 0.7} strokeLinecap="round" />
     </svg>
   );
 }
