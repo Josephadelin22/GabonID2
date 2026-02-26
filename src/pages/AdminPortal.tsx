@@ -8,55 +8,30 @@ import { GabonLogo } from "@/components/GabonLogo";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Progress } from "@/components/ui/progress";
 import {
-  ArrowLeft,
-  Users,
-  AlertTriangle,
-  Send,
-  MapPin,
-  Bell,
-  Activity,
-  Eye,
-  Shield,
-  Clock,
-  FileText,
-  Download,
-  PenTool,
-  UserCog,
-  UserPlus,
-  UserMinus,
-  GraduationCap,
-  MessageSquare,
-  Filter,
-  Phone,
-  Heart,
-  CheckCircle2,
-  XCircle,
-  ClipboardCheck,
-  Flag,
-  LogOut,
-  Loader2,
-  Wallet,
-  Link2,
-  Hash,
-  BadgeCheck,
+  ArrowLeft, Users, AlertTriangle, Send, MapPin, Bell, Activity, Eye, Shield, Clock,
+  FileText, Download, PenTool, UserCog, UserPlus, UserMinus, GraduationCap, MessageSquare,
+  Filter, Phone, Heart, CheckCircle2, XCircle, ClipboardCheck, Flag, LogOut, Loader2,
+  Wallet, Link2, Hash, BadgeCheck, Globe, BarChart3, Fingerprint, TrendingUp, Zap,
+  Radio, Navigation, Siren, ShieldCheck, Lock, Crosshair,
 } from "lucide-react";
 
 // ─── Types ─────────────────────────────────────────────────
-type PortalTab = "overview" | "admins" | "documents" | "sos" | "checkins" | "contacts" | "audit";
+type PortalTab = "overview" | "admins" | "documents" | "sos" | "checkins" | "contacts" | "audit" | "analytics";
 
 // ─── Mock Data ─────────────────────────────────────────────
 const stats = [
-  { label: "Citoyens", value: "3,847", icon: Users, color: "jaune" },
-  { label: "Étudiants", value: "1,250", icon: GraduationCap, color: "emerald" },
-  { label: "SOS Actifs", value: "2", icon: AlertTriangle, color: "destructive" },
-  { label: "Admins", value: "5", icon: UserCog, color: "jaune" },
+  { label: "Total Enrôlés", value: "450", sub: "Étudiants actifs", icon: Users, color: "jaune" },
+  { label: "Passeport", value: "60%", sub: "Identifiés", icon: Fingerprint, color: "emerald" },
+  { label: "NIP", value: "40%", sub: "Identifiés", icon: ShieldCheck, color: "gold" },
+  { label: "Docs Blockchain", value: "1,200", sub: "Certifiés", icon: Link2, color: "emerald" },
 ];
 
 const sosCases = [
-  { id: "1", name: "Marie Ndong", location: "Kigali Centre", time: "Il y a 5 min", status: "active", bloodType: "A+", phone: "+250 78 XXX XXX", emergency: "Jean Ndong (Père)", lat: -1.9403, lng: 29.8739, isStudent: false, created_at: new Date(Date.now() - 5 * 60000).toISOString() },
-  { id: "2", name: "Paul Obame", location: "Nyamirambo", time: "Il y a 12 min", status: "responding", bloodType: "O-", phone: "+250 72 XXX XXX", emergency: "Aline Obame (Sœur)", lat: -1.9756, lng: 30.0344, isStudent: true, created_at: new Date(Date.now() - 12 * 60000).toISOString() },
-  { id: "3", name: "Claire Nze", location: "Kimihurura", time: "Il y a 1h", status: "resolved", bloodType: "B+", phone: "+250 73 XXX XXX", emergency: "Marc Nze", lat: -1.95, lng: 29.88, isStudent: false, created_at: new Date(Date.now() - 3600000).toISOString() },
+  { id: "1", name: "Marie Ndong", location: "Kigali Centre", time: "Il y a 5 min", status: "active", bloodType: "A+", phone: "+250 78 XXX XXX", emergency: "Jean Ndong (Père)", lat: -1.9403, lng: 29.8739, isStudent: true, passport: "GA-2024-08712", photo: null, created_at: new Date(Date.now() - 5 * 60000).toISOString() },
+  { id: "2", name: "Paul Obame", location: "Nyamirambo", time: "Il y a 12 min", status: "responding", bloodType: "O-", phone: "+250 72 XXX XXX", emergency: "Aline Obame (Sœur)", lat: -1.9756, lng: 30.0344, isStudent: true, passport: "GA-2023-04291", photo: null, created_at: new Date(Date.now() - 12 * 60000).toISOString() },
+  { id: "3", name: "Claire Nze", location: "Kimihurura", time: "Il y a 1h", status: "resolved", bloodType: "B+", phone: "+250 73 XXX XXX", emergency: "Marc Nze", lat: -1.95, lng: 29.88, isStudent: false, passport: "GA-2022-11034", photo: null, created_at: new Date(Date.now() - 3600000).toISOString() },
 ];
 
 const pendingDocuments = [
@@ -68,7 +43,7 @@ const pendingDocuments = [
 const checkinRecords = [
   { id: "1", name: "Jean Moussavou", semester: "S1 2026", created_at: "2026-02-15", status: "pending", location: "Kigali" },
   { id: "2", name: "Marie Ndong", semester: "S1 2026", created_at: "2026-02-14", status: "validated", location: "Kigali" },
-  { id: "3", name: "Paul Obame", semester: "S1 2026", created_at: "2026-02-13", status: "pending", location: "Butare" },
+  { id: "3", name: "Paul Obame", semester: "S1 2026", created_at: "2026-02-13", status: "pending", location: "Huye" },
   { id: "4", name: "Claire Nze", semester: "S1 2026", created_at: "2026-02-12", status: "flagged", location: "Kigali" },
 ];
 
@@ -82,7 +57,17 @@ const auditLogs = [
 
 const students = [
   { id: "1", full_name: "Claire Nze", university: "Univ. du Rwanda", program: "Master Informatique", location: "Kigali" },
-  { id: "2", full_name: "Paul Obame", university: "Kigali Ind. College", program: "Licence Génie Civil", location: "Butare" },
+  { id: "2", full_name: "Paul Obame", university: "Kigali Ind. College", program: "Licence Génie Civil", location: "Huye" },
+  { id: "3", full_name: "Marie Ndong", university: "AUCA", program: "MBA Finance", location: "Kigali" },
+  { id: "4", full_name: "Jean Moussavou", university: "Univ. du Rwanda", program: "Médecine", location: "Huye" },
+  { id: "5", full_name: "Aline Mba", university: "CMU Kigali", program: "Licence Droit", location: "Musanze" },
+];
+
+// Diaspora geographic data
+const geoData = [
+  { city: "Kigali", count: 280, percent: 62, color: "jaune" },
+  { city: "Huye", count: 105, percent: 23, color: "emerald" },
+  { city: "Musanze", count: 65, percent: 15, color: "gold" },
 ];
 
 // ─── Component ─────────────────────────────────────────────
@@ -100,6 +85,7 @@ export default function AdminPortal() {
   const [contactDialog, setContactDialog] = useState<{ open: boolean; target?: string }>({ open: false });
   const [contactMessage, setContactMessage] = useState("");
   const [alertMessage, setAlertMessage] = useState("");
+  const [sosAlertFlash, setSosAlertFlash] = useState(sosCases.some(s => s.status === "active"));
 
   // DB admins (real data)
   const [dbAdmins, setDbAdmins] = useState<{ id: string; name: string; email: string; role: string; active: boolean }[]>([]);
@@ -158,10 +144,11 @@ export default function AdminPortal() {
 
   // Tabs
   const allTabs: { id: PortalTab; label: string; icon: any; ambassadorOnly?: boolean; count?: number }[] = [
-    { id: "overview", label: "Vue d'ensemble", icon: Activity },
-    { id: "sos", label: "Cas SOS", icon: AlertTriangle, count: sosCases.filter(s => s.status === "active").length },
-    { id: "documents", label: "Documents", icon: FileText, count: pendingDocuments.filter(d => d.status === "pending").length },
+    { id: "overview", label: "Mur de Contrôle", icon: Activity },
+    { id: "sos", label: "Centre SOS", icon: Siren, count: sosCases.filter(s => s.status === "active").length },
+    { id: "documents", label: "Coffre-fort", icon: Lock, count: pendingDocuments.filter(d => d.status === "pending").length },
     { id: "checkins", label: "Check-in", icon: ClipboardCheck, count: checkinRecords.filter(c => c.status === "pending").length },
+    { id: "analytics", label: "Diaspora", icon: BarChart3 },
     { id: "contacts", label: "Contacts", icon: MessageSquare },
     { id: "admins", label: "Admins", icon: UserCog, ambassadorOnly: true },
     { id: "audit", label: "Audit", icon: Shield, ambassadorOnly: true },
@@ -170,6 +157,8 @@ export default function AdminPortal() {
   const visibleTabs = allTabs.filter(t => !t.ambassadorOnly || isAmbassador);
   const filteredSOS = sosFilter === "all" ? sosCases : sosCases.filter(s => s.status === sosFilter);
   const filteredLogs = auditFilter === "all" ? auditLogs : auditLogs.filter(l => l.category === auditFilter);
+  const activeSOS = sosCases.filter(s => s.status === "active");
+  const checkinValidatedPercent = Math.round((checkinRecords.filter(c => c.status === "validated").length / checkinRecords.length) * 100);
 
   const handleRegisterAdmin = async () => {
     setRegisterError("");
@@ -206,8 +195,6 @@ export default function AdminPortal() {
 
   const handleLogout = async () => { await signOut(); navigate("/"); };
 
-  // stats is defined as mock data above, no need to redefine
-
   const formatDate = (dateStr: string) => {
     try { return new Date(dateStr).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" }); } catch { return dateStr; }
   };
@@ -222,167 +209,281 @@ export default function AdminPortal() {
   };
 
   return (
-    <div className="sovereign-dark min-h-screen bg-background">
-      {/* Header */}
-      <header className="sticky top-0 z-40 flex items-center gap-4 p-4 border-b border-gold/30 bg-navy-deep/95 backdrop-blur-sm">
-        <Button variant="ghost" size="icon" onClick={() => navigate("/")}>
-          <ArrowLeft className="w-5 h-5" />
-        </Button>
-        <div className="flex-1 flex items-center gap-3">
-          <GabonLogo size="sm" showText={false} />
-          <div>
-            <h1 className="text-lg font-serif font-bold text-foreground">
-              {isAmbassador ? "Son Excellence Mr l'Ambassadeur" : (user?.user_metadata?.full_name || "Administration")}
-            </h1>
-            <p className="text-xs text-jaune">
-              {isAmbassador ? "Ambassade du Gabon - Kigali" : "Gabon ID - Panel Admin"}
-            </p>
+    <div className={`sovereign-dark min-h-screen bg-background ${activeSOS.length > 0 ? "sos-border-pulse" : ""}`}>
+      {/* ═══════ HEADER ═══════ */}
+      <header className="sticky top-0 z-40 border-b border-gold/30 bg-navy-deep/95 backdrop-blur-md">
+        <div className="flex items-center gap-4 p-4">
+          <Button variant="ghost" size="icon" onClick={() => navigate("/")}>
+            <ArrowLeft className="w-5 h-5" />
+          </Button>
+          <div className="flex-1 flex items-center gap-3">
+            <div className="relative">
+              <GabonLogo size="sm" showText={false} />
+              {activeSOS.length > 0 && (
+                <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-destructive animate-pulse" />
+              )}
+            </div>
+            <div>
+              <h1 className="text-base font-serif font-bold text-foreground tracking-wide">
+                {isAmbassador ? "L'Œil de l'Ambassade" : "Panel Administratif"}
+              </h1>
+              <p className="text-[10px] text-gold font-medium tracking-widest uppercase">
+                {isAmbassador ? "Son Excellence Mr l'Ambassadeur" : (user?.user_metadata?.full_name || "Administration")}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            {activeSOS.length > 0 && (
+              <Button variant="sos" size="sm" className="text-xs" onClick={() => setActiveTab("sos")}>
+                <Siren className="w-3 h-3" />{activeSOS.length}
+              </Button>
+            )}
+            <Button variant="outline" size="icon" className="border-gold/30 text-muted-foreground" onClick={handleLogout}>
+              <LogOut className="w-4 h-4" />
+            </Button>
           </div>
         </div>
-        <Button variant="outline" size="sm" className="border-gold/30 text-muted-foreground" onClick={handleLogout}>
-          <LogOut className="w-4 h-4" />
-        </Button>
+        {/* Tabs */}
+        <div className="flex gap-1 px-2 pb-2 overflow-x-auto">
+          {visibleTabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-all relative ${
+                activeTab === tab.id
+                  ? "bg-gold/20 text-gold border border-gold/30 shadow-sm"
+                  : "text-muted-foreground hover:bg-muted/20 hover:text-foreground"
+              }`}
+            >
+              <tab.icon className={`w-3.5 h-3.5 ${tab.id === "sos" && activeSOS.length > 0 ? "text-destructive" : ""}`} />
+              {tab.label}
+              {tab.count && tab.count > 0 && (
+                <span className={`ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+                  tab.id === "sos" ? "bg-destructive text-destructive-foreground animate-pulse" : "bg-gold/30 text-gold"
+                }`}>
+                  {tab.count}
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
       </header>
 
-      {/* Tabs */}
-      <div className="flex gap-1 p-2 overflow-x-auto border-b border-border">
-        {visibleTabs.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors relative ${
-              activeTab === tab.id ? "bg-jaune/20 text-jaune" : "text-muted-foreground hover:bg-muted/30"
-            }`}
-          >
-            <tab.icon className="w-3.5 h-3.5" />
-            {tab.label}
-            {tab.count && tab.count > 0 && (
-              <span className="ml-1 px-1.5 py-0.5 rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold">
-                {tab.count}
-              </span>
-            )}
-          </button>
-        ))}
-      </div>
-
       <div className="p-4 space-y-6 pb-24">
-        {/* ═══════ OVERVIEW TAB ═══════ */}
+
+        {/* ═══════════════════════════════════════════════════════ */}
+        {/* ═══════ I. MUR DE CONTRÔLE (OVERVIEW) ═══════════════ */}
+        {/* ═══════════════════════════════════════════════════════ */}
         {activeTab === "overview" && (
           <>
-            <section className="grid grid-cols-2 gap-3">
-              {stats.map((stat, index) => (
-                <div key={index} className="p-4 rounded-xl glass-card border border-gold/20 animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                  <div className="flex items-center gap-2 mb-2">
-                    <stat.icon className={`w-5 h-5 ${stat.color === "jaune" ? "text-jaune" : stat.color === "emerald" ? "text-emerald" : "text-destructive"}`} />
-                    <span className="text-xs text-muted-foreground">{stat.label}</span>
+            {/* ── SOS Banner (if active) ── */}
+            {activeSOS.length > 0 && (
+              <div className="p-4 rounded-xl border-2 border-destructive/60 bg-destructive/10 glow-sos animate-fade-in cursor-pointer" onClick={() => setActiveTab("sos")}>
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-full bg-destructive/30 flex items-center justify-center border-2 border-destructive">
+                    <Siren className="w-6 h-6 text-destructive" />
                   </div>
-                  <p className="text-2xl font-bold text-foreground">{stat.value}</p>
+                  <div className="flex-1">
+                    <p className="font-serif font-bold text-destructive text-sm">⚠ ALERTE SOS CRITIQUE</p>
+                    <p className="text-xs text-destructive/80">
+                      {activeSOS.length} alerte{activeSOS.length > 1 ? "s" : ""} en cours — {activeSOS[0].name} • {activeSOS[0].location}
+                    </p>
+                  </div>
+                  <Zap className="w-5 h-5 text-destructive animate-pulse" />
                 </div>
-              ))}
-            </section>
+              </div>
+            )}
 
-            {/* Quick SOS */}
+            {/* ── Compteurs Dynamiques ── */}
             <section className="space-y-3">
-              <h3 className="font-serif font-semibold text-destructive flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5" />Alertes SOS Actives
+              <h3 className="font-serif text-sm font-semibold text-gold flex items-center gap-2">
+                <Activity className="w-4 h-4" />Tableau de Bord
               </h3>
-              {sosCases.filter(s => s.status === "active").length === 0 && (
-                <p className="text-sm text-muted-foreground p-4 glass-card rounded-xl border border-gold/10">Aucune alerte SOS active.</p>
-              )}
-              {sosCases.filter(s => s.status === "active").map((alert) => (
-                <div key={alert.id} className="p-4 rounded-xl glass-card border border-destructive/30">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center border-2 border-destructive">
-                      <AlertTriangle className="w-5 h-5 text-destructive" />
+              <div className="grid grid-cols-2 gap-3">
+                {stats.map((stat, index) => (
+                  <div key={index} className="relative p-4 rounded-xl glass-card border border-gold/20 animate-fade-in overflow-hidden" style={{ animationDelay: `${index * 80}ms` }}>
+                    {/* Decorative lance line */}
+                    <div className="absolute top-0 right-0 w-px h-full bg-gradient-to-b from-gold/40 via-transparent to-transparent" />
+                    <div className="flex items-center gap-2 mb-1">
+                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                        stat.color === "jaune" ? "bg-jaune/15" : stat.color === "emerald" ? "bg-emerald/15" : "bg-gold/15"
+                      }`}>
+                        <stat.icon className={`w-4 h-4 ${
+                          stat.color === "jaune" ? "text-jaune" : stat.color === "emerald" ? "text-emerald" : "text-gold"
+                        }`} />
+                      </div>
                     </div>
-                    <div className="flex-1">
-                      <p className="font-medium text-foreground">{alert.name}</p>
-                      <p className="text-xs text-muted-foreground flex items-center gap-1"><MapPin className="w-3 h-3" />{alert.location} • {timeAgo(alert.created_at)}</p>
-                    </div>
-                    <Button variant="sos" size="sm"><Activity className="w-3 h-3" />Traiter</Button>
+                    <p className="text-2xl font-bold text-foreground tracking-tight">{stat.value}</p>
+                    <p className="text-[10px] text-muted-foreground font-medium">{stat.label}</p>
+                    <p className="text-[9px] text-gold/60">{stat.sub}</p>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </section>
 
-            {/* Live Location Map */}
-            <section className="p-4 rounded-xl glass-card border border-gold/20 space-y-3">
-              <h3 className="font-serif font-semibold text-foreground flex items-center gap-2">
-                <MapPin className="w-5 h-5 text-jaune" />Localisation en Direct
-              </h3>
-              <div className="relative w-full h-48 rounded-xl overflow-hidden border border-gold/10 bg-navy-medium/50">
-                <div className="absolute inset-0 bg-gradient-to-br from-navy-medium/80 to-background/60" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-center space-y-2">
-                    <MapPin className="w-8 h-8 text-jaune mx-auto animate-pulse" />
-                    <p className="text-xs text-muted-foreground">Kigali, Rwanda</p>
-                  </div>
-                </div>
-                {/* SOS pins */}
-                {sosCases.filter(s => s.status === "active").map((sos, i) => (
-                  <div key={sos.id} className="absolute" style={{ top: `${30 + i * 25}%`, left: `${35 + i * 20}%` }}>
+            {/* ── Carte Interactive Rwanda (Imigongo styled) ── */}
+            <section className="relative p-4 rounded-xl glass-card border border-gold/20 space-y-3 overflow-hidden imigongo-pattern">
+              <div className="relative z-10">
+                <h3 className="font-serif text-sm font-semibold text-foreground flex items-center gap-2">
+                  <Globe className="w-4 h-4 text-gold" />Carte du Rwanda — Localisation en Direct
+                </h3>
+              </div>
+              <div className="relative z-10 w-full h-56 rounded-xl overflow-hidden border border-gold/10 bg-navy-medium/60">
+                {/* Rwanda outline SVG */}
+                <svg viewBox="0 0 400 300" className="absolute inset-0 w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  {/* Simplified Rwanda shape */}
+                  <path d="M120 60 L280 50 L320 80 L340 140 L330 200 L290 240 L200 260 L140 250 L100 220 L80 160 L90 100 Z"
+                    stroke="hsl(43, 65%, 52%)" strokeWidth="1.5" fill="none" opacity="0.3" strokeDasharray="4 2" />
+                  {/* Imigongo geometric overlay */}
+                  <pattern id="imigongo-map" width="30" height="30" patternUnits="userSpaceOnUse">
+                    <path d="M0 15 L15 0 L30 15 L15 30 Z" fill="none" stroke="hsl(43, 65%, 52%)" strokeWidth="0.3" opacity="0.15"/>
+                  </pattern>
+                  <rect width="400" height="300" fill="url(#imigongo-map)" />
+                  {/* City labels */}
+                  <text x="200" y="130" fill="hsl(43, 65%, 52%)" fontSize="9" fontFamily="Montserrat" textAnchor="middle" opacity="0.7">KIGALI</text>
+                  <text x="200" y="210" fill="hsl(163, 100%, 30%)" fontSize="8" fontFamily="Montserrat" textAnchor="middle" opacity="0.6">HUYE</text>
+                  <text x="160" y="90" fill="hsl(43, 65%, 52%)" fontSize="8" fontFamily="Montserrat" textAnchor="middle" opacity="0.5">MUSANZE</text>
+                </svg>
+
+                {/* SOS pins (pulsing red) */}
+                {activeSOS.map((sos, i) => (
+                  <div key={sos.id} className="absolute z-20 cursor-pointer" style={{ top: `${25 + i * 18}%`, left: `${40 + i * 15}%` }} onClick={() => setSelectedSOS(sos)}>
                     <div className="relative">
-                      <div className="w-4 h-4 rounded-full bg-destructive border-2 border-destructive-foreground animate-pulse" />
-                      <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[9px] text-destructive font-bold whitespace-nowrap bg-background/80 px-1 rounded">{sos.name}</span>
+                      <div className="w-5 h-5 rounded-full bg-destructive/80 border-2 border-destructive-foreground animate-pulse shadow-lg" style={{ boxShadow: "0 0 12px hsla(0, 72%, 51%, 0.6)" }} />
+                      <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-destructive/90 text-destructive-foreground text-[8px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap">
+                        ⚠ {sos.name}
+                      </div>
                     </div>
                   </div>
                 ))}
-                {/* Student pins */}
+                {/* Student pins (green) */}
                 {students.map((student, i) => (
-                  <div key={student.id} className="absolute" style={{ top: `${50 + i * 15}%`, left: `${55 + i * 15}%` }}>
-                    <div className="relative">
-                      <div className="w-3 h-3 rounded-full bg-emerald border-2 border-emerald-foreground" />
-                      <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[9px] text-emerald font-medium whitespace-nowrap bg-background/80 px-1 rounded">{student.full_name}</span>
+                  <div key={student.id} className="absolute z-10" style={{ top: `${35 + (i * 12) % 50}%`, left: `${30 + (i * 14) % 45}%` }}>
+                    <div className="relative group">
+                      <div className="w-3 h-3 rounded-full bg-emerald border border-emerald-foreground shadow-sm" />
+                      <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[7px] text-emerald font-medium whitespace-nowrap bg-background/80 px-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                        {student.full_name}
+                      </span>
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-destructive" />SOS Actifs ({sosCases.filter(s => s.status === "active").length})</span>
-                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald" />Boursiers ({students.length})</span>
+              {/* Legend */}
+              <div className="relative z-10 flex items-center gap-4 text-xs text-muted-foreground">
+                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-destructive animate-pulse" />SOS ({activeSOS.length})</span>
+                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-emerald" />Étudiants ({students.length})</span>
+                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-gold" />Check-in validés</span>
               </div>
             </section>
 
-            {/* Financial Statistics */}
+            {/* ── Quick SOS Cards ── */}
+            {activeSOS.length > 0 && (
+              <section className="space-y-3">
+                <h3 className="font-serif text-sm font-semibold text-destructive flex items-center gap-2">
+                  <Radio className="w-4 h-4 animate-pulse" />Fiches d'Urgence
+                </h3>
+                {activeSOS.map((sos) => (
+                  <div key={sos.id} className="p-4 rounded-xl border-2 border-destructive/40 glass-card space-y-3 glow-sos">
+                    <div className="flex items-center gap-3">
+                      <div className="w-14 h-14 rounded-full bg-destructive/20 flex items-center justify-center border-2 border-destructive relative">
+                        <Fingerprint className="w-7 h-7 text-destructive" />
+                        <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-destructive flex items-center justify-center">
+                          <Siren className="w-2.5 h-2.5 text-destructive-foreground" />
+                        </span>
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-serif font-bold text-foreground">{sos.name}</p>
+                        <p className="text-xs text-muted-foreground">{sos.passport}</p>
+                      </div>
+                      <div className="text-right">
+                        <span className="px-2 py-1 rounded-full bg-destructive/20 text-destructive text-[10px] font-bold">
+                          ACTIF
+                        </span>
+                      </div>
+                    </div>
+                    {/* Emergency info grid */}
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className="p-2 rounded-lg glass-surface border border-destructive/20">
+                        <p className="text-[9px] text-muted-foreground uppercase tracking-wider">Position GPS</p>
+                        <p className="text-xs font-mono text-foreground flex items-center gap-1"><Crosshair className="w-3 h-3 text-destructive" />{sos.lat}, {sos.lng}</p>
+                      </div>
+                      <div className="p-2 rounded-lg glass-surface border border-destructive/20">
+                        <p className="text-[9px] text-muted-foreground uppercase tracking-wider">Groupe Sanguin</p>
+                        <p className="text-lg font-bold text-destructive flex items-center gap-1"><Heart className="w-3 h-3" />{sos.bloodType}</p>
+                      </div>
+                      <div className="p-2 rounded-lg glass-surface border border-gold/20">
+                        <p className="text-[9px] text-muted-foreground uppercase tracking-wider">Contact Urgence</p>
+                        <p className="text-xs text-foreground">{sos.emergency}</p>
+                      </div>
+                      <div className="p-2 rounded-lg glass-surface border border-gold/20">
+                        <p className="text-[9px] text-muted-foreground uppercase tracking-wider">Localisation</p>
+                        <p className="text-xs text-foreground flex items-center gap-1"><MapPin className="w-3 h-3 text-jaune" />{sos.location}</p>
+                      </div>
+                    </div>
+                    {/* Action buttons */}
+                    <div className="flex gap-2">
+                      <Button variant="sos" size="sm" className="flex-1">
+                        <Phone className="w-3 h-3" />Appeler
+                      </Button>
+                      <Button variant="sovereign" size="sm" className="flex-1">
+                        <Navigation className="w-3 h-3" />Envoyer secours
+                      </Button>
+                      <Button variant="outline" size="sm" className="border-gold/30" onClick={() => setSelectedSOS(sos)}>
+                        <Eye className="w-3 h-3" />
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </section>
+            )}
+
+            {/* ── Financial (Ambassador only) ── */}
             {isAmbassador && (
               <section className="space-y-3">
-                <h3 className="font-serif font-semibold text-foreground flex items-center gap-2">
-                  <Wallet className="w-5 h-5 text-jaune" />Rentrées d'Argent
+                <h3 className="font-serif text-sm font-semibold text-foreground flex items-center gap-2">
+                  <Wallet className="w-4 h-4 text-gold" />Tableau Financier
                 </h3>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="p-4 rounded-xl glass-card border border-emerald/20">
-                    <p className="text-xs text-muted-foreground">Ce mois</p>
-                    <p className="text-xl font-bold text-emerald">2,450,000 XAF</p>
-                    <p className="text-[10px] text-emerald/70">+12% vs mois dernier</p>
+                    <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Ce mois</p>
+                    <p className="text-xl font-bold text-emerald">2,450,000</p>
+                    <p className="text-[10px] text-emerald/70 flex items-center gap-1"><TrendingUp className="w-3 h-3" />+12% • XAF</p>
                   </div>
-                  <div className="p-4 rounded-xl glass-card border border-jaune/20">
-                    <p className="text-xs text-muted-foreground">Ce trimestre</p>
-                    <p className="text-xl font-bold text-jaune">7,320,000 XAF</p>
-                    <p className="text-[10px] text-jaune/70">Frais consulaires</p>
+                  <div className="p-4 rounded-xl glass-card border border-gold/20">
+                    <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Ce trimestre</p>
+                    <p className="text-xl font-bold text-gold">7,320,000</p>
+                    <p className="text-[10px] text-gold/70">Frais consulaires • XAF</p>
                   </div>
                 </div>
-                <div className="grid grid-cols-3 gap-2">
+                {/* Document volume bars (lance-style) */}
+                <div className="space-y-2 p-4 rounded-xl glass-card border border-gold/10">
+                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider mb-2">Volume de Documents</p>
                   {[
-                    { val: pendingDocuments.filter(d => d.type === "passeport").length || 127, label: "Passeports" },
-                    { val: pendingDocuments.filter(d => d.type === "visa").length || 84, label: "Visas" },
-                    { val: pendingDocuments.filter(d => d.type === "certificat").length || 43, label: "Certificats" },
+                    { label: "Passeports", val: 127, max: 200, color: "bg-gold" },
+                    { label: "Visas", val: 84, max: 200, color: "bg-emerald" },
+                    { label: "Certificats", val: 43, max: 200, color: "bg-jaune" },
                   ].map((item, i) => (
-                    <div key={i} className="p-3 rounded-lg glass-surface border border-gold/10 text-center">
-                      <p className="text-lg font-bold text-foreground">{item.val}</p>
-                      <p className="text-[10px] text-muted-foreground">{item.label}</p>
+                    <div key={i} className="space-y-1">
+                      <div className="flex justify-between text-xs">
+                        <span className="text-muted-foreground">{item.label}</span>
+                        <span className="font-bold text-foreground">{item.val}</span>
+                      </div>
+                      <div className="h-2 rounded-full bg-muted/30 overflow-hidden">
+                        <div className={`h-full rounded-full ${item.color} transition-all duration-1000`} style={{ width: `${(item.val / item.max) * 100}%` }} />
+                      </div>
                     </div>
                   ))}
                 </div>
               </section>
             )}
 
-            {/* Broadcast */}
+            {/* ── Broadcast ── */}
             {isAmbassador && (
               <section className="p-4 rounded-xl glass-card border border-gold/20 space-y-3">
-                <h3 className="font-serif font-semibold text-foreground flex items-center gap-2">
-                  <Bell className="w-5 h-5 text-jaune" />Diffuser un message
+                <h3 className="font-serif text-sm font-semibold text-foreground flex items-center gap-2">
+                  <Bell className="w-4 h-4 text-gold" />Diffuser un message
                 </h3>
-                <Textarea value={alertMessage} onChange={(e) => setAlertMessage(e.target.value)} placeholder="Rédigez votre message..." className="glass-surface border-gold/30" />
+                <Textarea value={alertMessage} onChange={(e) => setAlertMessage(e.target.value)} placeholder="Rédigez votre message officiel..." className="glass-surface border-gold/30" />
                 <Button variant="sovereign" className="w-full" onClick={() => setAlertMessage("")}>
                   <Send className="w-4 h-4" />Envoyer à tous les citoyens
                 </Button>
@@ -391,11 +492,15 @@ export default function AdminPortal() {
           </>
         )}
 
-        {/* ═══════ SOS TAB ═══════ */}
+        {/* ═══════════════════════════════════════════════════════ */}
+        {/* ═══════ II. CENTRE SOS ══════════════════════════════ */}
+        {/* ═══════════════════════════════════════════════════════ */}
         {activeTab === "sos" && (
           <>
             <div className="flex items-center justify-between">
-              <h3 className="font-serif font-semibold text-foreground">Gestion des Cas SOS</h3>
+              <h3 className="font-serif text-sm font-semibold text-foreground flex items-center gap-2">
+                <Siren className="w-5 h-5 text-destructive" />Centre d'Alerte SOS
+              </h3>
               <Select value={sosFilter} onValueChange={setSosFilter}>
                 <SelectTrigger className="w-32 h-8 text-xs glass-surface border-gold/30">
                   <Filter className="w-3 h-3 mr-1" /><SelectValue />
@@ -408,36 +513,71 @@ export default function AdminPortal() {
                 </SelectContent>
               </Select>
             </div>
+
             {filteredSOS.length === 0 && (
               <p className="text-sm text-muted-foreground p-4 glass-card rounded-xl border border-gold/10">Aucun cas SOS trouvé.</p>
             )}
-            <div className="space-y-2">
+
+            <div className="space-y-3">
               {filteredSOS.map((sos) => (
-                <div key={sos.id} className={`p-4 rounded-xl glass-card border ${
-                  sos.status === "active" ? "border-destructive/30" :
+                <div key={sos.id} className={`p-4 rounded-xl glass-card border-2 ${
+                  sos.status === "active" ? "border-destructive/50 glow-sos" :
                   sos.status === "responding" ? "border-jaune/30" : "border-emerald/30"
                 }`}>
-                  <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                      sos.status === "active" ? "bg-destructive/20" :
-                      sos.status === "responding" ? "bg-jaune/20" : "bg-emerald/20"
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className={`w-12 h-12 rounded-full flex items-center justify-center relative ${
+                      sos.status === "active" ? "bg-destructive/20 border-2 border-destructive" :
+                      sos.status === "responding" ? "bg-jaune/20 border-2 border-jaune" : "bg-emerald/20 border-2 border-emerald"
                     }`}>
-                      {sos.status === "resolved" ? <CheckCircle2 className="w-5 h-5 text-emerald" /> : <AlertTriangle className={`w-5 h-5 ${sos.status === "active" ? "text-destructive" : "text-jaune"}`} />}
+                      {sos.status === "resolved" ? <CheckCircle2 className="w-6 h-6 text-emerald" /> :
+                       sos.status === "active" ? <Siren className="w-6 h-6 text-destructive animate-pulse" /> :
+                       <AlertTriangle className="w-6 h-6 text-jaune" />}
                     </div>
                     <div className="flex-1">
-                      <p className="font-medium text-foreground">{sos.name}</p>
-                      <p className="text-xs text-muted-foreground flex items-center gap-1"><MapPin className="w-3 h-3" />{sos.location} • {timeAgo(sos.created_at)}</p>
+                      <p className="font-serif font-bold text-foreground">{sos.name}</p>
+                      <p className="text-[10px] text-muted-foreground font-mono">{sos.passport}</p>
+                      <p className="text-xs text-muted-foreground flex items-center gap-1">
+                        <MapPin className="w-3 h-3" />{sos.location} • {timeAgo(sos.created_at)}
+                      </p>
                     </div>
-                    <span className={`px-2 py-0.5 rounded-full text-xs ${
+                    <span className={`px-2 py-1 rounded-full text-[10px] font-bold ${
                       sos.status === "active" ? "bg-destructive/20 text-destructive" :
                       sos.status === "responding" ? "bg-jaune/20 text-jaune" : "bg-emerald/20 text-emerald"
                     }`}>
-                      {sos.status === "active" ? "Actif" : sos.status === "responding" ? "En cours" : "Résolu"}
+                      {sos.status === "active" ? "⚠ ACTIF" : sos.status === "responding" ? "En cours" : "✓ Résolu"}
                     </span>
                   </div>
-                  <div className="flex gap-2 mt-3">
-                    {sos.status !== "resolved" && (
-                      <Button variant="sos" size="sm" className="flex-1"><Activity className="w-3 h-3" />Traiter</Button>
+
+                  {/* Emergency data for active cases */}
+                  {sos.status === "active" && (
+                    <div className="grid grid-cols-3 gap-2 mb-3">
+                      <div className="p-2 rounded-lg glass-surface border border-destructive/20 text-center">
+                        <Heart className="w-4 h-4 text-destructive mx-auto mb-1" />
+                        <p className="text-sm font-bold text-foreground">{sos.bloodType}</p>
+                        <p className="text-[8px] text-muted-foreground">Sang</p>
+                      </div>
+                      <div className="p-2 rounded-lg glass-surface border border-gold/20 text-center">
+                        <Crosshair className="w-4 h-4 text-jaune mx-auto mb-1" />
+                        <p className="text-[10px] font-mono text-foreground">{sos.lat?.toFixed(3)}</p>
+                        <p className="text-[8px] text-muted-foreground">GPS</p>
+                      </div>
+                      <div className="p-2 rounded-lg glass-surface border border-gold/20 text-center">
+                        <Users className="w-4 h-4 text-emerald mx-auto mb-1" />
+                        <p className="text-[10px] text-foreground truncate">{sos.emergency.split(" (")[0]}</p>
+                        <p className="text-[8px] text-muted-foreground">Urgence</p>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex gap-2">
+                    {sos.status === "active" && (
+                      <>
+                        <Button variant="sos" size="sm" className="flex-1"><Phone className="w-3 h-3" />Appeler</Button>
+                        <Button variant="sovereign" size="sm" className="flex-1"><Navigation className="w-3 h-3" />Secours</Button>
+                      </>
+                    )}
+                    {sos.status === "responding" && (
+                      <Button variant="emerald" size="sm" className="flex-1"><CheckCircle2 className="w-3 h-3" />Résoudre</Button>
                     )}
                     <Button variant="outline" size="sm" className="border-gold/30" onClick={() => setSelectedSOS(sos)}>
                       <Eye className="w-3 h-3" />Profil
@@ -452,80 +592,111 @@ export default function AdminPortal() {
           </>
         )}
 
-        {/* ═══════ DOCUMENTS TAB ═══════ */}
+        {/* ═══════════════════════════════════════════════════════ */}
+        {/* ═══════ III. COFFRE-FORT & CERTIFICATION ═══════════ */}
+        {/* ═══════════════════════════════════════════════════════ */}
         {activeTab === "documents" && (
           <>
-            <h3 className="font-serif font-semibold text-foreground flex items-center gap-2">
-              <FileText className="w-5 h-5 text-jaune" />
-              {isAmbassador ? "Documents en attente de signature" : "Documents à signaler à l'Ambassadeur"}
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              {isAmbassador
-                ? "Vérifiez, téléchargez et signez les documents. Certification blockchain incluse."
-                : "Vérifiez les documents et signalez-les à l'Ambassadeur pour authentification."}
-            </p>
+            <div className="space-y-1">
+              <h3 className="font-serif text-sm font-semibold text-foreground flex items-center gap-2">
+                <Lock className="w-5 h-5 text-gold" />
+                {isAmbassador ? "Coffre-fort & Certification Blockchain" : "Documents à signaler"}
+              </h3>
+              <p className="text-xs text-muted-foreground">
+                {isAmbassador
+                  ? "Validez et apposez le sceau numérique de l'Ambassade. Hash SHA-256 gravé dans la Blockchain."
+                  : "Vérifiez les documents et signalez-les à l'Ambassadeur."}
+              </p>
+            </div>
+
             {pendingDocuments.length === 0 && (
               <p className="text-sm text-muted-foreground p-4 glass-card rounded-xl border border-gold/10">Aucun document trouvé.</p>
             )}
-            <div className="space-y-2">
+
+            <div className="space-y-3">
               {pendingDocuments.map((doc) => (
-                <div key={doc.id} className="p-4 rounded-xl glass-card border border-gold/20">
-                  <div className="flex items-center justify-between mb-2">
-                    <div>
-                      <p className="font-medium text-foreground">{doc.title}</p>
-                      <p className="text-xs text-muted-foreground">{doc.citizen} • {formatDate(doc.created_at)}</p>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <span className={`px-2 py-0.5 rounded-full text-xs ${
+                <div key={doc.id} className="rounded-xl glass-card border border-gold/20 overflow-hidden">
+                  <div className="p-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-lg bg-gold/10 flex items-center justify-center border border-gold/20">
+                          <FileText className="w-5 h-5 text-gold" />
+                        </div>
+                        <div>
+                          <p className="font-medium text-foreground text-sm">{doc.title}</p>
+                          <p className="text-xs text-muted-foreground">{doc.citizen} • {formatDate(doc.created_at)}</p>
+                        </div>
+                      </div>
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                         doc.status === "flagged" ? "bg-jaune/20 text-jaune" :
                         doc.status === "signed" ? "bg-emerald/20 text-emerald" : "bg-muted text-muted-foreground"
                       }`}>
                         {doc.status === "flagged" ? "Signalé" : doc.status === "signed" ? "Signé" : "En attente"}
                       </span>
                     </div>
-                  </div>
 
-                  {/* ─── Blockchain certification (Ambassador only) ─── */}
-                  {isAmbassador && (
-                    <div className="p-3 rounded-lg glass-surface border border-emerald/20 mb-3 space-y-2">
-                      <div className="flex items-center gap-2">
-                        <Link2 className="w-4 h-4 text-emerald" />
-                        <span className="text-xs font-semibold text-emerald">Certification Blockchain</span>
+                    {/* ─── Blockchain Certification (Ambassador only) ─── */}
+                    {isAmbassador && (
+                      <div className={`p-3 rounded-lg border space-y-2 ${
+                        doc.blockchain_hash ? "border-emerald/30 bg-emerald/5" : "border-gold/20 glass-surface"
+                      }`}>
+                        <div className="flex items-center gap-2">
+                          <Link2 className={`w-4 h-4 ${doc.blockchain_hash ? "text-emerald" : "text-muted-foreground"}`} />
+                          <span className={`text-xs font-semibold ${doc.blockchain_hash ? "text-emerald" : "text-muted-foreground"}`}>
+                            Sceau Blockchain
+                          </span>
+                          {doc.blockchain_hash ? (
+                            <BadgeCheck className="w-4 h-4 text-emerald ml-auto" />
+                          ) : (
+                            <span className="text-[9px] text-muted-foreground ml-auto px-1.5 py-0.5 rounded bg-muted/30">Non scellé</span>
+                          )}
+                        </div>
                         {doc.blockchain_hash ? (
-                          <BadgeCheck className="w-4 h-4 text-emerald ml-auto" />
+                          <>
+                            <div className="flex items-center gap-2 p-2 rounded bg-muted/20">
+                              <Hash className="w-3 h-3 text-gold flex-shrink-0" />
+                              <span className="font-mono text-[9px] text-muted-foreground break-all">{doc.blockchain_hash}</span>
+                            </div>
+                            {doc.signed_at && (
+                              <p className="text-[10px] text-emerald/70 flex items-center gap-1">
+                                <ShieldCheck className="w-3 h-3" />Signé par l'Ambassade le {formatDate(doc.signed_at)}
+                              </p>
+                            )}
+                          </>
                         ) : (
-                          <span className="text-[10px] text-muted-foreground ml-auto">Non certifié</span>
+                          <p className="text-[10px] text-muted-foreground">
+                            Cliquez "Signer" pour générer le hash SHA-256 et graver dans la Blockchain.
+                          </p>
                         )}
                       </div>
-                      {doc.blockchain_hash ? (
-                        <div className="flex items-center gap-2">
-                          <Hash className="w-3 h-3 text-muted-foreground" />
-                          <span className="font-mono text-[10px] text-muted-foreground truncate">{doc.blockchain_hash}</span>
-                        </div>
+                    )}
+
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm" className="flex-1 border-gold/30">
+                        <Eye className="w-3 h-3" />Vérifier
+                      </Button>
+                      {isAmbassador ? (
+                        <>
+                          <Button variant="outline" size="sm" className="border-gold/30"><Download className="w-3 h-3" /></Button>
+                          <Button variant="sovereign" size="sm" className="flex-1">
+                            <PenTool className="w-3 h-3" />{doc.blockchain_hash ? "Re-signer" : "Signer & Sceller"}
+                          </Button>
+                        </>
                       ) : (
-                        <p className="text-[10px] text-muted-foreground">Le hash SHA-256 sera généré après la signature.</p>
-                      )}
-                      {doc.signed_at && (
-                        <p className="text-[10px] text-emerald/70">Signé le {formatDate(doc.signed_at)}</p>
+                        doc.status !== "flagged" && (
+                          <Button variant="sovereign" size="sm" className="flex-1"><Flag className="w-3 h-3" />Signaler</Button>
+                        )
                       )}
                     </div>
-                  )}
-
-                  <div className="flex gap-2 mt-2">
-                    <Button variant="outline" size="sm" className="flex-1 border-gold/30">
-                      <Eye className="w-3 h-3" />Vérifier
-                    </Button>
-                    {isAmbassador ? (
-                      <>
-                        <Button variant="outline" size="sm" className="border-gold/30"><Download className="w-3 h-3" /></Button>
-                        <Button variant="sovereign" size="sm" className="flex-1"><PenTool className="w-3 h-3" />Signer</Button>
-                      </>
-                    ) : (
-                      doc.status !== "flagged" && (
-                        <Button variant="sovereign" size="sm" className="flex-1"><Flag className="w-3 h-3" />Signaler à l'Ambassadeur</Button>
-                      )
-                    )}
                   </div>
+
+                  {/* Traçabilité bar */}
+                  {isAmbassador && doc.blockchain_hash && (
+                    <div className="px-4 py-2 border-t border-emerald/20 bg-emerald/5 flex items-center gap-2">
+                      <Shield className="w-3 h-3 text-emerald" />
+                      <p className="text-[9px] text-emerald/80">Historique inviolable — Traçabilité blockchain complète</p>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -535,12 +706,20 @@ export default function AdminPortal() {
         {/* ═══════ CHECKINS TAB ═══════ */}
         {activeTab === "checkins" && (
           <>
-            <h3 className="font-serif font-semibold text-foreground flex items-center gap-2">
-              <ClipboardCheck className="w-5 h-5 text-jaune" />Check-in Semestriel
+            <h3 className="font-serif text-sm font-semibold text-foreground flex items-center gap-2">
+              <ClipboardCheck className="w-5 h-5 text-gold" />Recensement Semestriel
             </h3>
-            {checkinRecords.length === 0 && (
-              <p className="text-sm text-muted-foreground p-4 glass-card rounded-xl border border-gold/10">Aucun check-in trouvé.</p>
-            )}
+            {/* Census gauge */}
+            <div className="p-4 rounded-xl glass-card border border-gold/20 space-y-2">
+              <div className="flex justify-between text-xs">
+                <span className="text-muted-foreground">Taux de recensement à jour</span>
+                <span className="font-bold text-gold">{checkinValidatedPercent}%</span>
+              </div>
+              <Progress value={checkinValidatedPercent} className="h-3" />
+              <p className="text-[10px] text-muted-foreground">
+                {checkinRecords.filter(c => c.status === "validated").length} validés sur {checkinRecords.length} étudiants
+              </p>
+            </div>
             <div className="space-y-2">
               {checkinRecords.map((record) => (
                 <div key={record.id} className={`p-4 rounded-xl glass-card border ${
@@ -550,13 +729,13 @@ export default function AdminPortal() {
                   <div className="flex items-center justify-between mb-2">
                     <div>
                       <p className="font-medium text-foreground">{record.name}</p>
-                      <p className="text-xs text-muted-foreground">{record.semester} • {record.location || "N/A"} • {formatDate(record.created_at)}</p>
+                      <p className="text-xs text-muted-foreground">{record.semester} • {record.location} • {formatDate(record.created_at)}</p>
                     </div>
                     <span className={`px-2 py-0.5 rounded-full text-xs ${
                       record.status === "validated" ? "bg-emerald/20 text-emerald" :
                       record.status === "flagged" ? "bg-destructive/20 text-destructive" : "bg-jaune/20 text-jaune"
                     }`}>
-                      {record.status === "validated" ? "Validé" : record.status === "flagged" ? "Signalé" : "En attente"}
+                      {record.status === "validated" ? "✓ Validé" : record.status === "flagged" ? "Signalé" : "En attente"}
                     </span>
                   </div>
                   {record.status === "pending" && (
@@ -571,16 +750,102 @@ export default function AdminPortal() {
           </>
         )}
 
+        {/* ═══════════════════════════════════════════════════════ */}
+        {/* ═══════ IV. ANALYSE DIASPORA ═════════════════════════ */}
+        {/* ═══════════════════════════════════════════════════════ */}
+        {activeTab === "analytics" && (
+          <>
+            <h3 className="font-serif text-sm font-semibold text-foreground flex items-center gap-2">
+              <BarChart3 className="w-5 h-5 text-gold" />Analyse de la Diaspora
+            </h3>
+
+            {/* Geographic distribution */}
+            <section className="p-4 rounded-xl glass-card border border-gold/20 space-y-4">
+              <h4 className="text-xs text-muted-foreground uppercase tracking-wider flex items-center gap-2">
+                <Globe className="w-3 h-3 text-gold" />Répartition Géographique
+              </h4>
+              {geoData.map((city, i) => (
+                <div key={i} className="space-y-1.5">
+                  <div className="flex justify-between items-end">
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">{city.city}</p>
+                      <p className="text-[10px] text-muted-foreground">{city.count} étudiants</p>
+                    </div>
+                    <p className="text-lg font-bold text-gold">{city.percent}%</p>
+                  </div>
+                  <div className="h-2.5 rounded-full bg-muted/30 overflow-hidden">
+                    <div className={`h-full rounded-full transition-all duration-1000 ${
+                      city.color === "jaune" ? "bg-jaune" : city.color === "emerald" ? "bg-emerald" : "bg-gold"
+                    }`} style={{ width: `${city.percent}%` }} />
+                  </div>
+                </div>
+              ))}
+            </section>
+
+            {/* Census status gauge */}
+            <section className="p-4 rounded-xl glass-card border border-gold/20 space-y-4">
+              <h4 className="text-xs text-muted-foreground uppercase tracking-wider flex items-center gap-2">
+                <ClipboardCheck className="w-3 h-3 text-emerald" />Statut de Résidence — Recensement
+              </h4>
+              <div className="flex items-center gap-4">
+                <div className="relative w-24 h-24">
+                  <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="hsl(var(--muted))" strokeWidth="8" opacity="0.3" />
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="hsl(var(--emerald))" strokeWidth="8"
+                      strokeDasharray={`${checkinValidatedPercent * 2.51} 251`} strokeLinecap="round" />
+                  </svg>
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="text-xl font-bold text-emerald">{checkinValidatedPercent}%</span>
+                  </div>
+                </div>
+                <div className="flex-1 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-emerald" />
+                    <span className="text-xs text-muted-foreground">À jour</span>
+                    <span className="ml-auto text-xs font-bold text-foreground">{checkinRecords.filter(c => c.status === "validated").length}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-jaune" />
+                    <span className="text-xs text-muted-foreground">En attente</span>
+                    <span className="ml-auto text-xs font-bold text-foreground">{checkinRecords.filter(c => c.status === "pending").length}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-destructive" />
+                    <span className="text-xs text-muted-foreground">Signalés</span>
+                    <span className="ml-auto text-xs font-bold text-foreground">{checkinRecords.filter(c => c.status === "flagged").length}</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Identification breakdown */}
+            <section className="p-4 rounded-xl glass-card border border-gold/20 space-y-3">
+              <h4 className="text-xs text-muted-foreground uppercase tracking-wider flex items-center gap-2">
+                <Fingerprint className="w-3 h-3 text-jaune" />Mode d'Identification
+              </h4>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-3 rounded-lg glass-surface border border-gold/20 text-center">
+                  <Fingerprint className="w-6 h-6 text-gold mx-auto mb-1" />
+                  <p className="text-xl font-bold text-foreground">60%</p>
+                  <p className="text-[10px] text-muted-foreground">Passeport</p>
+                </div>
+                <div className="p-3 rounded-lg glass-surface border border-emerald/20 text-center">
+                  <ShieldCheck className="w-6 h-6 text-emerald mx-auto mb-1" />
+                  <p className="text-xl font-bold text-foreground">40%</p>
+                  <p className="text-[10px] text-muted-foreground">NIP</p>
+                </div>
+              </div>
+            </section>
+          </>
+        )}
+
         {/* ═══════ CONTACTS TAB ═══════ */}
         {activeTab === "contacts" && (
           <section className="space-y-4">
             <div>
-              <h3 className="font-serif font-semibold text-foreground flex items-center gap-2 mb-3">
+              <h3 className="font-serif text-sm font-semibold text-foreground flex items-center gap-2 mb-3">
                 <GraduationCap className="w-5 h-5 text-emerald" />Étudiants Boursiers
               </h3>
-              {students.length === 0 && (
-                <p className="text-sm text-muted-foreground p-3 glass-card rounded-xl border border-gold/10">Aucun étudiant boursier trouvé.</p>
-              )}
               <div className="space-y-2">
                 {students.map((student) => (
                   <div key={student.id} className="p-4 rounded-xl glass-card border border-emerald/20 flex items-center gap-3">
@@ -588,8 +853,9 @@ export default function AdminPortal() {
                       <GraduationCap className="w-5 h-5 text-emerald" />
                     </div>
                     <div className="flex-1">
-                      <p className="font-medium text-foreground">{student.full_name}</p>
-                      <p className="text-xs text-muted-foreground">{student.location || "Position inconnue"}</p>
+                      <p className="font-medium text-foreground text-sm">{student.full_name}</p>
+                      <p className="text-[10px] text-muted-foreground">{student.university} • {student.program}</p>
+                      <p className="text-[10px] text-gold flex items-center gap-1"><MapPin className="w-3 h-3" />{student.location}</p>
                     </div>
                     <Button variant="outline" size="sm" className="border-emerald/30 text-emerald" onClick={() => setContactDialog({ open: true, target: student.full_name })}>
                       <MessageSquare className="w-3 h-3" />
@@ -600,14 +866,14 @@ export default function AdminPortal() {
             </div>
 
             <div>
-              <h3 className="font-serif font-semibold text-foreground flex items-center gap-2 mb-3">
-                <UserCog className="w-5 h-5 text-jaune" />Contacter un Admin
+              <h3 className="font-serif text-sm font-semibold text-foreground flex items-center gap-2 mb-3">
+                <UserCog className="w-5 h-5 text-gold" />Contacter un Admin
               </h3>
               <div className="space-y-2">
                 {dbAdmins.filter(a => a.role === "admin").map((admin) => (
                   <div key={admin.id} className="p-3 rounded-xl glass-card border border-gold/20 flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-jaune/20 flex items-center justify-center">
-                      <UserCog className="w-4 h-4 text-jaune" />
+                    <div className="w-8 h-8 rounded-full bg-gold/15 flex items-center justify-center">
+                      <UserCog className="w-4 h-4 text-gold" />
                     </div>
                     <p className="flex-1 text-sm font-medium text-foreground">{admin.name}</p>
                     <Button variant="outline" size="sm" className="border-gold/30" onClick={() => setContactDialog({ open: true, target: admin.name })}>
@@ -624,16 +890,16 @@ export default function AdminPortal() {
         {activeTab === "admins" && isAmbassador && (
           <section className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-serif font-semibold text-foreground">Gestion des Administrateurs</h3>
+              <h3 className="font-serif text-sm font-semibold text-foreground">Gestion des Administrateurs</h3>
               <Button variant="sovereign" size="sm" onClick={() => setRegisterDialog(true)}>
-                <UserPlus className="w-3 h-3" />Inscrire un Admin
+                <UserPlus className="w-3 h-3" />Inscrire
               </Button>
             </div>
             <div className="space-y-2">
               {dbAdmins.map((admin) => (
                 <div key={admin.id} className="p-4 rounded-xl glass-card border border-gold/20 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-jaune/20 flex items-center justify-center">
-                    <UserCog className="w-5 h-5 text-jaune" />
+                  <div className="w-10 h-10 rounded-full bg-gold/15 flex items-center justify-center">
+                    <UserCog className="w-5 h-5 text-gold" />
                   </div>
                   <div className="flex-1">
                     <p className="font-medium text-foreground">{admin.name}</p>
@@ -641,13 +907,13 @@ export default function AdminPortal() {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className={`px-2 py-0.5 rounded-full text-xs ${
-                      admin.role === "admin" ? "bg-emerald/20 text-emerald" : admin.role === "ambassador" ? "bg-jaune/20 text-jaune" : "bg-muted text-muted-foreground"
+                      admin.role === "ambassador" ? "bg-gold/20 text-gold" : "bg-emerald/20 text-emerald"
                     }`}>
-                      {admin.role === "ambassador" ? "Ambassadeur" : admin.role}
+                      {admin.role === "ambassador" ? "Ambassadeur" : "Admin"}
                     </span>
                     {admin.role === "admin" && (
                       <Button variant="outline" size="sm" className="border-destructive/30 text-destructive text-xs">
-                        <UserMinus className="w-3 h-3" />Retirer
+                        <UserMinus className="w-3 h-3" />
                       </Button>
                     )}
                   </div>
@@ -661,13 +927,10 @@ export default function AdminPortal() {
         {activeTab === "audit" && isAmbassador && (
           <section className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-serif font-semibold text-foreground flex items-center gap-2">
-                <Shield className="w-5 h-5 text-gold" />Journal des Audits
+              <h3 className="font-serif text-sm font-semibold text-foreground flex items-center gap-2">
+                <Shield className="w-5 h-5 text-gold" />Journal d'Audit Inviolable
               </h3>
             </div>
-            {auditLogs.length === 0 && (
-              <p className="text-sm text-muted-foreground p-4 glass-card rounded-xl border border-gold/10">Aucun log d'audit trouvé.</p>
-            )}
             <div className="space-y-2">
               {filteredLogs.map((log, index) => (
                 <div key={log.id || index} className="p-3 rounded-lg glass-surface border border-gold/10">
@@ -678,7 +941,7 @@ export default function AdminPortal() {
                     </span>
                   </div>
                   <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
-                    {log.target_name && <span>Sur: <span className="text-jaune">{log.target_name}</span></span>}
+                    {log.target_name && <span>→ <span className="text-gold">{log.target_name}</span></span>}
                   </div>
                 </div>
               ))}
@@ -687,7 +950,7 @@ export default function AdminPortal() {
         )}
       </div>
 
-      <div className="state-footer">Propriété de l'État Gabonais - Sécurisé par INOV E-TECH</div>
+      <div className="state-footer">Propriété de l'État Gabonais — Sécurisé par INOV E-TECH</div>
 
       {/* ═══════ DIALOGS ═══════ */}
 
@@ -696,13 +959,17 @@ export default function AdminPortal() {
         <DialogContent className="glass-card border-destructive/30">
           <DialogHeader>
             <DialogTitle className="font-serif flex items-center gap-2 text-destructive">
-              <AlertTriangle className="w-5 h-5" />Profil Citoyen en Danger
+              <Siren className="w-5 h-5" />Fiche d'Urgence — Citoyen en Danger
             </DialogTitle>
           </DialogHeader>
           {selectedSOS && (
             <div className="space-y-3">
               <div className="text-center">
-                <p className="text-lg font-bold text-foreground">{selectedSOS.name}</p>
+                <div className="w-16 h-16 rounded-full bg-destructive/20 mx-auto flex items-center justify-center border-2 border-destructive mb-2">
+                  <Fingerprint className="w-8 h-8 text-destructive" />
+                </div>
+                <p className="text-lg font-serif font-bold text-foreground">{selectedSOS.name}</p>
+                <p className="text-xs text-muted-foreground font-mono">{selectedSOS.passport}</p>
                 <p className="text-sm text-muted-foreground">{selectedSOS.location}</p>
                 {selectedSOS.isStudent && (
                   <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-emerald/20 text-emerald text-xs">
@@ -713,8 +980,8 @@ export default function AdminPortal() {
               <div className="space-y-2">
                 <div className="flex items-center gap-3 p-3 rounded-lg glass-surface border border-destructive/20">
                   <Heart className="w-4 h-4 text-destructive" />
-                  <span className="text-sm text-muted-foreground">Sang:</span>
-                  <span className="font-bold text-foreground">{selectedSOS.bloodType}</span>
+                  <span className="text-sm text-muted-foreground">Groupe sanguin:</span>
+                  <span className="font-bold text-lg text-foreground ml-auto">{selectedSOS.bloodType}</span>
                 </div>
                 <div className="flex items-center gap-3 p-3 rounded-lg glass-surface border border-gold/20">
                   <Phone className="w-4 h-4 text-jaune" />
@@ -726,7 +993,7 @@ export default function AdminPortal() {
                 </div>
                 {selectedSOS.lat && selectedSOS.lng && (
                   <div className="flex items-center gap-3 p-3 rounded-lg glass-surface border border-gold/20">
-                    <MapPin className="w-4 h-4 text-jaune" />
+                    <Crosshair className="w-4 h-4 text-jaune" />
                     <span className="font-mono text-sm text-foreground">{selectedSOS.lat}, {selectedSOS.lng}</span>
                   </div>
                 )}
@@ -747,7 +1014,7 @@ export default function AdminPortal() {
         <DialogContent className="glass-card border-gold/30">
           <DialogHeader>
             <DialogTitle className="font-serif flex items-center gap-2">
-              <MessageSquare className="w-5 h-5 text-jaune" />Contacter {contactDialog.target}
+              <MessageSquare className="w-5 h-5 text-gold" />Contacter {contactDialog.target}
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
@@ -764,11 +1031,11 @@ export default function AdminPortal() {
         <DialogContent className="glass-card border-gold/30">
           <DialogHeader>
             <DialogTitle className="font-serif flex items-center gap-2">
-              <UserPlus className="w-5 h-5 text-jaune" />Inscrire un Administrateur
+              <UserPlus className="w-5 h-5 text-gold" />Inscrire un Administrateur
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
-            <p className="text-sm text-muted-foreground">Seul l'Ambassadeur peut effectuer cette action.</p>
+            <p className="text-sm text-muted-foreground">Seul Son Excellence l'Ambassadeur peut effectuer cette action.</p>
             <div className="space-y-3">
               <Input placeholder="Nom complet" value={newAdminName} onChange={(e) => setNewAdminName(e.target.value)} className="glass-surface border-gold/30" />
               <Input type="email" placeholder="Adresse email officielle" value={newAdminEmail} onChange={(e) => setNewAdminEmail(e.target.value)} className="glass-surface border-gold/30" />
