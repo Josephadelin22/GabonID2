@@ -25,8 +25,8 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/auth" element={<AuthPage />} />
+            <Route path="/" element={<EmbassyPortal />} />
+            <Route path="/citizen-app" element={<Index />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/vault" element={<VaultPage />} />
             <Route path="/payment" element={<PaymentPage />} />
