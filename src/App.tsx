@@ -27,6 +27,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<PortailPage />} />
             <Route path="/gabon-id" element={<Index />} />
+            <Route path="/auth" element={<AuthPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/vault" element={<VaultPage />} />
             <Route path="/payment" element={<PaymentPage />} />
