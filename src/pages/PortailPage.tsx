@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { GabonLogo } from "@/components/GabonLogo";
 import { Button } from "@/components/ui/button";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   GraduationCap,
@@ -9,7 +9,6 @@ import {
   FileCheck,
   Globe2,
   Users,
-  Newspaper,
   BookOpen,
   ChevronDown,
   Phone,
@@ -18,56 +17,37 @@ import {
   Shield,
   Handshake,
   Building2,
+  Sun,
+  Moon,
+  Plane,
+  TreePine,
+  Briefcase,
+  Download,
+  FileText,
+  Lightbulb,
+  Send,
+  CheckCircle,
+  Menu,
+  X,
+  MessageSquare,
+  Clock,
+  Newspaper,
+  ExternalLink,
 } from "lucide-react";
 import { PunuMaskIcon, KotaReliquaryIcon, IntoreShieldIcon, WisdomSpearIcon } from "@/components/icons";
-
-const navItems = [
-  { label: "L'Ambassade", href: "#ambassade" },
-  { label: "Coopération", href: "#cooperation" },
-  { label: "Actualités", href: "#actualites" },
-  { label: "Espace Étudiants", href: "#etudiants" },
-];
+import { useTheme } from "@/hooks/useTheme";
+import { useLanguage, Language } from "@/hooks/useLanguage";
 
 const services = [
-  {
-    icon: GraduationCap,
-    title: "Demande de Bourse",
-    description: "Accédez aux programmes de bourses d'études pour les étudiants gabonais au Rwanda.",
-    color: "emerald",
-  },
-  {
-    icon: CreditCard,
-    title: "Carte Consulaire",
-    description: "Demandez ou renouvelez votre carte consulaire biométrique sécurisée.",
-    color: "gold",
-  },
-  {
-    icon: FileCheck,
-    title: "Certification de Diplôme",
-    description: "Faites certifier vos diplômes par la blockchain de l'Ambassade.",
-    color: "jaune",
-  },
+  { icon: GraduationCap, titleKey: "Demande de Bourse", descKey: "Accédez aux programmes de bourses d'études pour les étudiants gabonais au Rwanda.", color: "emerald" },
+  { icon: CreditCard, titleKey: "Carte Consulaire", descKey: "Demandez ou renouvelez votre carte consulaire biométrique sécurisée.", color: "gold" },
+  { icon: FileCheck, titleKey: "Certification de Diplôme", descKey: "Faites certifier vos diplômes par la blockchain de l'Ambassade.", color: "jaune" },
 ];
 
 const newsItems = [
-  {
-    date: "08 Mars 2026",
-    title: "Journée de la Femme Gabonaise au Rwanda",
-    excerpt: "L'Ambassade organise une célébration spéciale en l'honneur des femmes de la diaspora.",
-    tag: "Événement",
-  },
-  {
-    date: "25 Fév. 2026",
-    title: "Nouveau programme de bourses CAMES 2026",
-    excerpt: "Le Ministère de l'Éducation annonce 50 nouvelles bourses pour le Rwanda.",
-    tag: "Éducation",
-  },
-  {
-    date: "15 Fév. 2026",
-    title: "Coopération Gabon-Rwanda : Signature d'un MoU",
-    excerpt: "Accord bilatéral sur la transformation digitale et l'identité numérique.",
-    tag: "Diplomatie",
-  },
+  { date: "08 Mars 2026", title: "Journée de la Femme Gabonaise au Rwanda", excerpt: "L'Ambassade organise une célébration spéciale en l'honneur des femmes de la diaspora.", tag: "Événement" },
+  { date: "25 Fév. 2026", title: "Nouveau programme de bourses CAMES 2026", excerpt: "Le Ministère de l'Éducation annonce 50 nouvelles bourses pour le Rwanda.", tag: "Éducation" },
+  { date: "15 Fév. 2026", title: "Coopération Gabon-Rwanda : Signature d'un MoU", excerpt: "Accord bilatéral sur la transformation digitale et l'identité numérique.", tag: "Diplomatie" },
 ];
 
 const cooperationAreas = [
@@ -77,22 +57,60 @@ const cooperationAreas = [
   { icon: Handshake, title: "Commerce & Investissement", desc: "Facilitation des échanges économiques" },
 ];
 
+const gabonSections = [
+  { icon: Plane, titleKey: "gabon.visa", descKey: "gabon.visa.desc", color: "gold" },
+  { icon: TreePine, titleKey: "gabon.tourisme", descKey: "gabon.tourisme.desc", color: "emerald" },
+  { icon: Briefcase, titleKey: "gabon.invest", descKey: "gabon.invest.desc", color: "jaune" },
+];
+
+const resources = [
+  { icon: FileText, title: "Formulaire de demande de visa", type: "PDF", size: "245 Ko" },
+  { icon: FileText, title: "Guide du citoyen gabonais au Rwanda", type: "PDF", size: "1.2 Mo" },
+  { icon: FileText, title: "Communiqué - Recensement 2026", type: "PDF", size: "180 Ko" },
+  { icon: FileText, title: "Procédure de certification blockchain", type: "PDF", size: "320 Ko" },
+];
+
+type NavSection = string;
+
+const navSections: { key: NavSection; href: string; translationKey: string }[] = [
+  { key: "ambassade", href: "#ambassade", translationKey: "nav.ambassade" },
+  { key: "gabon", href: "#aller-gabon", translationKey: "nav.gabon" },
+  { key: "services", href: "#services", translationKey: "nav.services" },
+  { key: "actualites", href: "#actualites", translationKey: "nav.actualites" },
+  { key: "ressources", href: "#ressources", translationKey: "nav.ressources" },
+  { key: "boite", href: "#boite-idees", translationKey: "nav.boite" },
+  { key: "contact", href: "#contact", translationKey: "nav.contact" },
+];
+
+const languages: Language[] = ["FR", "EN", "RW"];
+
 export default function PortailPage() {
   const navigate = useNavigate();
+  const { theme, toggleTheme } = useTheme();
+  const { lang, setLang, t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [ideaText, setIdeaText] = useState("");
+  const [ideaSent, setIdeaSent] = useState(false);
 
   const scrollTo = (id: string) => {
     document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
     setMenuOpen(false);
   };
 
+  const handleIdeaSubmit = () => {
+    if (!ideaText.trim()) return;
+    setIdeaSent(true);
+    setIdeaText("");
+    setTimeout(() => setIdeaSent(false), 4000);
+  };
+
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans">
+    <div className="min-h-screen bg-background text-foreground font-sans transition-colors duration-500">
       {/* ─── HEADER ─── */}
       <header className="sticky top-0 z-50 glass border-b border-gold/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 md:h-20">
-            {/* Left: Logo compact */}
+            {/* Logo */}
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-gold via-jaune to-gold-dark flex items-center justify-center shadow-md">
                 <PunuMaskIcon className="w-6 h-6 text-primary" strokeWidth={2} />
@@ -103,56 +121,101 @@ export default function PortailPage() {
               </div>
             </div>
 
-            {/* Center: Nav */}
-            <nav className="hidden md:flex items-center gap-1">
-              {navItems.map((item) => (
+            {/* Center Nav - desktop */}
+            <nav className="hidden lg:flex items-center gap-0.5">
+              {navSections.map((item) => (
                 <button
-                  key={item.label}
+                  key={item.key}
                   onClick={() => scrollTo(item.href)}
-                  className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors"
+                  className="px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors"
                 >
-                  {item.label}
+                  {t(item.translationKey)}
                 </button>
               ))}
             </nav>
 
-            {/* Right: CTA */}
+            {/* Right controls */}
             <div className="flex items-center gap-2">
-              <Button
-                variant="sovereign"
-                size="sm"
-                onClick={() => navigate("/gabon-id")}
-                className="gap-1.5"
+              {/* Language Switcher */}
+              <div className="hidden sm:flex items-center rounded-full glass-card p-0.5 gap-0.5">
+                {languages.map((l) => (
+                  <button
+                    key={l}
+                    onClick={() => setLang(l)}
+                    className={`px-2.5 py-1 text-[10px] font-bold rounded-full transition-all duration-300 ${
+                      lang === l
+                        ? "bg-gold text-primary shadow-sm"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {l}
+                  </button>
+                ))}
+              </div>
+
+              {/* Theme Toggle */}
+              <button
+                onClick={toggleTheme}
+                className="w-9 h-9 rounded-full glass-card flex items-center justify-center hover:bg-gold/10 transition-colors"
+                aria-label="Toggle theme"
               >
-                <span className="hidden sm:inline">Espace Gabon ID</span>
-                <span className="sm:hidden">Gabon ID</span>
-                <ArrowRight className="w-4 h-4" />
+                <AnimatePresence mode="wait">
+                  {theme === "light" ? (
+                    <motion.div key="sun" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                      <Sun className="w-4 h-4 text-gold" />
+                    </motion.div>
+                  ) : (
+                    <motion.div key="moon" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                      <Moon className="w-4 h-4 text-jaune" />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </button>
+
+              {/* Gabon ID CTA */}
+              <Button variant="sovereign" size="sm" onClick={() => navigate("/gabon-id")} className="gap-1.5 hidden sm:flex">
+                Gabon ID <ArrowRight className="w-4 h-4" />
               </Button>
 
-              {/* Mobile menu toggle */}
-              <button
-                onClick={() => setMenuOpen(!menuOpen)}
-                className="md:hidden p-2 text-muted-foreground hover:text-foreground"
-              >
-                <ChevronDown className={`w-5 h-5 transition-transform ${menuOpen ? "rotate-180" : ""}`} />
+              {/* Mobile toggle */}
+              <button onClick={() => setMenuOpen(!menuOpen)} className="lg:hidden p-2 text-muted-foreground hover:text-foreground">
+                {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
           </div>
 
           {/* Mobile nav */}
-          {menuOpen && (
-            <div className="md:hidden pb-4 border-t border-border/50 pt-2 animate-fade-in">
-              {navItems.map((item) => (
-                <button
-                  key={item.label}
-                  onClick={() => scrollTo(item.href)}
-                  className="block w-full text-left px-4 py-3 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/30 rounded-lg"
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          )}
+          <AnimatePresence>
+            {menuOpen && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                className="lg:hidden overflow-hidden border-t border-border/50"
+              >
+                <div className="py-3 space-y-1">
+                  {navSections.map((item) => (
+                    <button key={item.key} onClick={() => scrollTo(item.href)} className="block w-full text-left px-4 py-3 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/30 rounded-lg">
+                      {t(item.translationKey)}
+                    </button>
+                  ))}
+                  {/* Mobile language + CTA */}
+                  <div className="flex items-center gap-2 px-4 pt-3 border-t border-border/30">
+                    <div className="flex items-center rounded-full glass-card p-0.5 gap-0.5">
+                      {languages.map((l) => (
+                        <button key={l} onClick={() => setLang(l)} className={`px-2.5 py-1 text-[10px] font-bold rounded-full transition-all ${lang === l ? "bg-gold text-primary" : "text-muted-foreground"}`}>
+                          {l}
+                        </button>
+                      ))}
+                    </div>
+                    <Button variant="sovereign" size="sm" onClick={() => navigate("/gabon-id")} className="gap-1 ml-auto">
+                      Gabon ID <ArrowRight className="w-3 h-3" />
+                    </Button>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </header>
 
@@ -163,191 +226,197 @@ export default function PortailPage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Left: Content */}
-            <div className="space-y-8 animate-fade-in">
+            <motion.div className="space-y-8" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-card text-xs font-medium text-gold">
                 <Globe2 className="w-3.5 h-3.5" />
-                Représentation Diplomatique Officielle
+                {t("hero.badge")}
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold leading-tight text-foreground">
-                Ambassade de la
-                <span className="block text-gold-gradient">République Gabonaise</span>
+                {t("hero.title1")}
+                <span className="block text-gold-gradient">{t("hero.title2")}</span>
                 <span className="text-lg sm:text-xl font-sans font-normal text-muted-foreground mt-2 block">
-                  auprès de la République du Rwanda
+                  {t("hero.subtitle")}
                 </span>
               </h1>
 
-              <p className="text-muted-foreground leading-relaxed max-w-lg">
-                Au carrefour de l'Afrique Centrale et de l'Est, l'Ambassade du Gabon à Kigali œuvre pour le
-                renforcement des liens fraternels, la protection de ses ressortissants et la modernisation
-                des services consulaires grâce à la plateforme <strong className="text-foreground">Gabon ID</strong>.
-              </p>
+              <p className="text-muted-foreground leading-relaxed max-w-lg">{t("hero.desc")}</p>
 
               <div className="flex flex-wrap gap-3">
                 <Button variant="sovereign" size="lg" onClick={() => navigate("/gabon-id")} className="gap-2">
-                  Accéder à mon Espace Gabon ID
-                  <ArrowRight className="w-5 h-5" />
+                  {t("hero.cta")} <ArrowRight className="w-5 h-5" />
                 </Button>
                 <Button variant="outline" size="lg" onClick={() => scrollTo("#services")} className="gap-2">
-                  Nos Services
+                  {t("hero.services")}
                 </Button>
               </div>
 
-              {/* Trust badges */}
               <div className="flex items-center gap-6 pt-2 text-xs text-muted-foreground">
-                <div className="flex items-center gap-1.5">
-                  <Shield className="w-4 h-4 text-emerald" />
-                  Sécurisé Blockchain
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Users className="w-4 h-4 text-gold" />
-                  450+ Citoyens Enrôlés
-                </div>
+                <div className="flex items-center gap-1.5"><Shield className="w-4 h-4 text-emerald" />{t("hero.blockchain")}</div>
+                <div className="flex items-center gap-1.5"><Users className="w-4 h-4 text-gold" />450+ {t("hero.enrolled")}</div>
               </div>
-            </div>
+            </motion.div>
 
-            {/* Right: Visual */}
+            {/* Right: Flags visual */}
             <div className="hidden md:flex justify-center">
-              <div className="relative">
-                {/* Decorative rings */}
+              <motion.div className="relative" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }}>
                 <div className="absolute inset-0 -m-8 rounded-full border border-gold/10 animate-pulse" />
                 <div className="absolute inset-0 -m-16 rounded-full border border-emerald/5" />
-
-                {/* Flags composition */}
                 <div className="relative w-72 h-72 rounded-3xl glass-card p-8 flex flex-col items-center justify-center gap-6 overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-emerald/5" />
-
-                  {/* Gabon flag */}
                   <div className="relative z-10 w-48 h-12 rounded-lg overflow-hidden shadow-lg">
                     <div className="h-1/3 bg-[hsl(163,100%,30%)]" />
                     <div className="h-1/3 bg-[hsl(49,97%,54%)]" />
                     <div className="h-1/3 bg-[hsl(220,100%,20%)]" />
                   </div>
-
-                  {/* Handshake icon */}
                   <div className="relative z-10 w-14 h-14 rounded-full bg-gold/20 flex items-center justify-center">
                     <Handshake className="w-7 h-7 text-gold" />
                   </div>
-
-                  {/* Rwanda flag */}
                   <div className="relative z-10 w-48 h-12 rounded-lg overflow-hidden shadow-lg">
                     <div className="h-1/2 bg-[hsl(210,100%,40%)]" />
                     <div className="h-1/4 bg-[hsl(49,97%,54%)]" />
                     <div className="h-1/4 bg-[hsl(140,60%,40%)]" />
-                    {/* Sun symbol */}
                     <div className="absolute top-1 right-3 w-4 h-4 rounded-full bg-[hsl(49,97%,54%)]" />
                   </div>
-
                   <p className="relative z-10 text-xs font-serif text-gold/80 tracking-widest">FRATERNITÉ</p>
                 </div>
-
-                {/* Cultural icons floating */}
                 <div className="absolute -top-4 -left-4 w-12 h-12 rounded-xl glass-card flex items-center justify-center animate-float">
                   <KotaReliquaryIcon className="w-6 h-6 text-gold" strokeWidth={1.5} />
                 </div>
                 <div className="absolute -bottom-4 -right-4 w-12 h-12 rounded-xl glass-card flex items-center justify-center animate-float" style={{ animationDelay: "1s" }}>
                   <IntoreShieldIcon className="w-6 h-6 text-emerald" strokeWidth={1.5} />
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ─── SERVICES RAPIDES ─── */}
+      {/* ─── SERVICES AUX GABONAIS (Gabon ID) ─── */}
       <section id="services" className="py-16 md:py-24 bg-gradient-to-b from-background to-muted/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 space-y-3">
-            <p className="text-sm font-medium text-gold tracking-widest uppercase">Services Consulaires</p>
-            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">
-              Services Rapides
-            </h2>
-            <p className="text-muted-foreground max-w-lg mx-auto">
-              Accédez à l'ensemble des services consulaires de manière sécurisée et dématérialisée.
-            </p>
+            <p className="text-sm font-medium text-gold tracking-widest uppercase">{t("services.label")}</p>
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">{t("services.title")}</h2>
+            <p className="text-muted-foreground max-w-lg mx-auto">{t("services.desc")}</p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((service, i) => (
-              <div
-                key={service.title}
-                className="group relative glass-card rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer animate-fade-in"
-                style={{ animationDelay: `${i * 100}ms` }}
+              <motion.div
+                key={service.titleKey}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="group relative glass-card rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer"
                 onClick={() => navigate("/gabon-id")}
               >
                 <div className="absolute top-0 left-0 right-0 h-1 rounded-t-2xl bg-gradient-to-r from-gold via-jaune to-emerald opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-4 ${
-                  service.color === "emerald" ? "bg-emerald/10" :
-                  service.color === "gold" ? "bg-gold/10" : "bg-jaune/10"
-                }`}>
-                  <service.icon className={`w-7 h-7 ${
-                    service.color === "emerald" ? "text-emerald" :
-                    service.color === "gold" ? "text-gold" : "text-jaune"
-                  }`} />
+                <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-4 ${service.color === "emerald" ? "bg-emerald/10" : service.color === "gold" ? "bg-gold/10" : "bg-jaune/10"}`}>
+                  <service.icon className={`w-7 h-7 ${service.color === "emerald" ? "text-emerald" : service.color === "gold" ? "text-gold" : "text-jaune"}`} />
                 </div>
-
-                <h3 className="font-serif font-bold text-lg text-foreground mb-2">{service.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{service.description}</p>
-
+                <h3 className="font-serif font-bold text-lg text-foreground mb-2">{service.titleKey}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{service.descKey}</p>
                 <div className="mt-4 flex items-center gap-1 text-sm font-medium text-gold opacity-0 group-hover:opacity-100 transition-opacity">
-                  En savoir plus <ArrowRight className="w-4 h-4" />
+                  {t("services.more")} <ArrowRight className="w-4 h-4" />
                 </div>
-              </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Gabon ID secure zone */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-12 glass-card rounded-2xl p-8 relative overflow-hidden"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-emerald/5" />
+            <div className="absolute inset-0 imigongo-pattern opacity-20" />
+            <div className="relative z-10 grid md:grid-cols-3 gap-6 text-center">
+              {[
+                { icon: KotaReliquaryIcon, label: "Coffre-fort Numérique", sub: "Documents certifiés blockchain" },
+                { icon: IntoreShieldIcon, label: "Recensement Étudiant", sub: "Check-in semestriel sécurisé" },
+                { icon: PunuMaskIcon, label: "Bouton SOS Urgent", sub: "Géolocalisation & secours" },
+              ].map((feat, i) => (
+                <div key={i} className="flex flex-col items-center gap-3 p-4">
+                  <div className="w-16 h-16 rounded-2xl bg-gold/10 flex items-center justify-center glow-gold">
+                    <feat.icon className="w-8 h-8 text-gold" strokeWidth={1.5} />
+                  </div>
+                  <h4 className="font-serif font-bold text-foreground">{feat.label}</h4>
+                  <p className="text-xs text-muted-foreground">{feat.sub}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ─── ALLER AU GABON ─── */}
+      <section id="aller-gabon" className="py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12 space-y-3">
+            <p className="text-sm font-medium text-emerald tracking-widest uppercase">{t("gabon.label")}</p>
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">{t("gabon.title")}</h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {gabonSections.map((item, i) => (
+              <motion.div
+                key={item.titleKey}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="glass-card rounded-2xl p-8 text-center space-y-4 hover:shadow-lg transition-all hover:-translate-y-1 cursor-pointer group"
+              >
+                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto ${item.color === "emerald" ? "bg-emerald/10" : item.color === "gold" ? "bg-gold/10" : "bg-jaune/10"}`}>
+                  <item.icon className={`w-8 h-8 ${item.color === "emerald" ? "text-emerald" : item.color === "gold" ? "text-gold" : "text-jaune"}`} />
+                </div>
+                <h3 className="font-serif font-bold text-lg text-foreground">{t(item.titleKey)}</h3>
+                <p className="text-sm text-muted-foreground">{t(item.descKey)}</p>
+                <div className="flex items-center justify-center gap-1 text-sm font-medium text-gold opacity-0 group-hover:opacity-100 transition-opacity">
+                  {t("services.more")} <ExternalLink className="w-4 h-4" />
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
       {/* ─── L'AMBASSADE ─── */}
-      <section id="ambassade" className="py-16 md:py-24">
+      <section id="ambassade" className="py-16 md:py-24 bg-gradient-to-b from-muted/20 to-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6 animate-fade-in">
-              <p className="text-sm font-medium text-gold tracking-widest uppercase">L'Ambassade</p>
-              <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">
-                Une Représentation au Service de la Nation
-              </h2>
-              <p className="text-muted-foreground leading-relaxed">
-                L'Ambassade de la République Gabonaise à Kigali assure la représentation diplomatique
-                du Gabon au Rwanda et la protection de ses ressortissants. Elle œuvre au renforcement
-                de la coopération bilatérale dans les domaines économique, culturel et académique.
-              </p>
+            <motion.div className="space-y-6" initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+              <p className="text-sm font-medium text-gold tracking-widest uppercase">{t("ambassade.label")}</p>
+              <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">{t("ambassade.title")}</h2>
+              <p className="text-muted-foreground leading-relaxed">{t("ambassade.desc")}</p>
               <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-gold mt-0.5" />
-                  <div>
-                    <p className="font-medium text-foreground text-sm">Adresse</p>
-                    <p className="text-sm text-muted-foreground">KG 7 Ave, Kigali, Rwanda</p>
+                {[
+                  { icon: MapPin, label: t("ambassade.address"), value: "KG 7 Ave, Kigali, Rwanda" },
+                  { icon: Phone, label: t("ambassade.phone"), value: "+250 788 XXX XXX" },
+                  { icon: Mail, label: "Email", value: "ambassade.gabon@gov.ga" },
+                ].map((item) => (
+                  <div key={item.label} className="flex items-start gap-3">
+                    <item.icon className="w-5 h-5 text-gold mt-0.5" />
+                    <div>
+                      <p className="font-medium text-foreground text-sm">{item.label}</p>
+                      <p className="text-sm text-muted-foreground">{item.value}</p>
+                    </div>
                   </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-gold mt-0.5" />
-                  <div>
-                    <p className="font-medium text-foreground text-sm">Téléphone</p>
-                    <p className="text-sm text-muted-foreground">+250 788 XXX XXX</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-gold mt-0.5" />
-                  <div>
-                    <p className="font-medium text-foreground text-sm">Email</p>
-                    <p className="text-sm text-muted-foreground">ambassade.gabon@gov.ga</p>
-                  </div>
-                </div>
+                ))}
               </div>
-            </div>
+            </motion.div>
 
-            {/* Horaires */}
-            <div className="glass-card rounded-2xl p-6 md:p-8 space-y-4">
+            <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="glass-card rounded-2xl p-6 md:p-8 space-y-4">
               <div className="flex items-center gap-2 mb-2">
                 <Building2 className="w-5 h-5 text-gold" />
-                <h3 className="font-serif font-bold text-foreground">Horaires de Service</h3>
+                <h3 className="font-serif font-bold text-foreground">{t("ambassade.hours")}</h3>
               </div>
               {[
                 { day: "Lundi - Vendredi", hours: "08h00 - 16h00" },
-                { day: "Samedi", hours: "09h00 - 12h00 (sur rendez-vous)" },
+                { day: "Samedi", hours: "09h00 - 12h00" },
                 { day: "Dimanche & Jours Fériés", hours: "Fermé" },
               ].map((item) => (
                 <div key={item.day} className="flex justify-between items-center py-3 border-b border-border/50 last:border-0">
@@ -355,116 +424,185 @@ export default function PortailPage() {
                   <span className="text-sm font-medium text-gold">{item.hours}</span>
                 </div>
               ))}
-              <p className="text-xs text-muted-foreground pt-2">
-                ⚠️ En cas d'urgence consulaire en dehors des heures, utilisez le bouton SOS de votre espace Gabon ID.
-              </p>
-            </div>
+              <p className="text-xs text-muted-foreground pt-2">{t("ambassade.emergency")}</p>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* ─── COOPÉRATION ─── */}
-      <section id="cooperation" className="py-16 md:py-24 bg-gradient-to-b from-muted/30 to-background">
+      <section className="py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 space-y-3">
-            <p className="text-sm font-medium text-emerald tracking-widest uppercase">Coopération Bilatérale</p>
-            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">
-              Gabon – Rwanda : Axes de Coopération
-            </h2>
+            <p className="text-sm font-medium text-emerald tracking-widest uppercase">{t("coop.label")}</p>
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">{t("coop.title")}</h2>
           </div>
-
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {cooperationAreas.map((area, i) => (
-              <div
-                key={area.title}
-                className="glass-card rounded-2xl p-6 text-center space-y-3 hover:shadow-md transition-all animate-fade-in"
-                style={{ animationDelay: `${i * 100}ms` }}
-              >
+              <motion.div key={area.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="glass-card rounded-2xl p-6 text-center space-y-3 hover:shadow-md transition-all">
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
                   <area.icon className="w-6 h-6 text-primary" />
                 </div>
                 <h3 className="font-serif font-bold text-sm text-foreground">{area.title}</h3>
                 <p className="text-xs text-muted-foreground">{area.desc}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
       {/* ─── ACTUALITÉS ─── */}
-      <section id="actualites" className="py-16 md:py-24">
+      <section id="actualites" className="py-16 md:py-24 bg-gradient-to-b from-background to-muted/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 space-y-3">
-            <p className="text-sm font-medium text-gold tracking-widest uppercase">Actualités</p>
-            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">
-              Dernières Nouvelles
-            </h2>
+            <p className="text-sm font-medium text-gold tracking-widest uppercase">{t("news.label")}</p>
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">{t("news.title")}</h2>
           </div>
-
           <div className="grid md:grid-cols-3 gap-6">
             {newsItems.map((item, i) => (
-              <article
-                key={i}
-                className="glass-card rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer animate-fade-in"
-                style={{ animationDelay: `${i * 100}ms` }}
-              >
-                {/* Color bar top */}
-                <div className={`h-1 ${
-                  item.tag === "Événement" ? "bg-jaune" :
-                  item.tag === "Éducation" ? "bg-emerald" : "bg-gold"
-                }`} />
-
+              <motion.article key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="glass-card rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer">
+                <div className={`h-1 ${item.tag === "Événement" ? "bg-jaune" : item.tag === "Éducation" ? "bg-emerald" : "bg-gold"}`} />
                 <div className="p-6 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-muted-foreground">{item.date}</span>
-                    <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${
-                      item.tag === "Événement" ? "bg-jaune/10 text-jaune" :
-                      item.tag === "Éducation" ? "bg-emerald/10 text-emerald" : "bg-gold/10 text-gold"
-                    }`}>
-                      {item.tag}
-                    </span>
+                    <span className="text-xs text-muted-foreground flex items-center gap-1"><Clock className="w-3 h-3" />{item.date}</span>
+                    <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${item.tag === "Événement" ? "bg-jaune/10 text-jaune" : item.tag === "Éducation" ? "bg-emerald/10 text-emerald" : "bg-gold/10 text-gold"}`}>{item.tag}</span>
                   </div>
                   <h3 className="font-serif font-bold text-foreground leading-snug">{item.title}</h3>
                   <p className="text-sm text-muted-foreground">{item.excerpt}</p>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </div>
       </section>
 
+      {/* ─── RESSOURCES ─── */}
+      <section id="ressources" className="py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12 space-y-3">
+            <p className="text-sm font-medium text-gold tracking-widest uppercase">{t("ressources.label")}</p>
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">{t("ressources.title")}</h2>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+            {resources.map((res, i) => (
+              <motion.div key={i} initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="glass-card rounded-xl p-4 flex items-center gap-4 hover:shadow-md transition-all cursor-pointer group">
+                <div className="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center shrink-0">
+                  <res.icon className="w-6 h-6 text-gold" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium text-foreground truncate">{res.title}</p>
+                  <p className="text-xs text-muted-foreground">{res.type} • {res.size}</p>
+                </div>
+                <Download className="w-5 h-5 text-muted-foreground group-hover:text-gold transition-colors shrink-0" />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── BOÎTE À IDÉES ─── */}
+      <section id="boite-idees" className="py-16 md:py-24 bg-gradient-to-b from-muted/20 to-background">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10 space-y-3">
+            <p className="text-sm font-medium text-emerald tracking-widest uppercase">{t("boite.label")}</p>
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">{t("boite.title")}</h2>
+            <p className="text-muted-foreground">{t("boite.desc")}</p>
+          </div>
+
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass-card rounded-2xl p-6 md:p-8 space-y-4">
+            <div className="flex items-center gap-2 text-gold mb-2">
+              <Lightbulb className="w-5 h-5" />
+              <span className="font-serif font-bold text-sm text-foreground">{t("boite.title")}</span>
+            </div>
+            <textarea
+              value={ideaText}
+              onChange={(e) => setIdeaText(e.target.value)}
+              placeholder={t("boite.placeholder")}
+              rows={4}
+              className="w-full rounded-xl bg-muted/50 border border-border/50 p-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-gold/50 resize-none transition-colors"
+            />
+            <div className="flex items-center justify-between">
+              <AnimatePresence>
+                {ideaSent && (
+                  <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="flex items-center gap-2 text-emerald text-sm font-medium">
+                    <CheckCircle className="w-4 h-4" />
+                    {t("boite.success")}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              <Button variant="sovereign" size="sm" onClick={handleIdeaSubmit} disabled={!ideaText.trim()} className="gap-1.5 ml-auto">
+                <Send className="w-4 h-4" />
+                {t("boite.submit")}
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ─── CONTACT ─── */}
+      <section id="contact" className="py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12 space-y-3">
+            <p className="text-sm font-medium text-gold tracking-widest uppercase">{t("contact.label")}</p>
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">{t("contact.title")}</h2>
+          </div>
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {/* Contact form */}
+            <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="glass-card rounded-2xl p-6 space-y-4">
+              <input type="text" placeholder={lang === "FR" ? "Nom complet" : lang === "EN" ? "Full name" : "Amazina"} className="w-full rounded-xl bg-muted/50 border border-border/50 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-gold/50" />
+              <input type="email" placeholder="Email" className="w-full rounded-xl bg-muted/50 border border-border/50 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-gold/50" />
+              <textarea placeholder="Message" rows={4} className="w-full rounded-xl bg-muted/50 border border-border/50 p-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-gold/50 resize-none" />
+              <Button variant="sovereign" className="w-full gap-2">
+                <MessageSquare className="w-4 h-4" />
+                {lang === "FR" ? "Envoyer le message" : lang === "EN" ? "Send message" : "Ohereza ubutumwa"}
+              </Button>
+            </motion.div>
+
+            {/* Map / info */}
+            <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="glass-card rounded-2xl p-6 space-y-6">
+              <div className="w-full h-48 rounded-xl bg-muted/30 border border-border/30 flex items-center justify-center relative overflow-hidden">
+                <div className="absolute inset-0 imigongo-pattern opacity-30" />
+                <div className="relative z-10 text-center space-y-2">
+                  <MapPin className="w-8 h-8 text-gold mx-auto" />
+                  <p className="text-sm font-medium text-foreground">KG 7 Ave, Kigali</p>
+                  <p className="text-xs text-muted-foreground">Rwanda</p>
+                </div>
+              </div>
+              <div className="space-y-3">
+                {[
+                  { icon: Phone, value: "+250 788 XXX XXX" },
+                  { icon: Mail, value: "ambassade.gabon@gov.ga" },
+                  { icon: Clock, value: "Lun-Ven: 08h00 - 16h00" },
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
+                    <item.icon className="w-4 h-4 text-gold" />
+                    {item.value}
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* ─── ESPACE ÉTUDIANTS CTA ─── */}
-      <section id="etudiants" className="py-16 md:py-24 bg-gradient-to-b from-background to-muted/20">
+      <section className="py-16 md:py-24 bg-gradient-to-b from-background to-muted/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative glass-card rounded-3xl p-8 md:p-12 overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-emerald/10" />
             <div className="absolute inset-0 imigongo-pattern opacity-30" />
-
             <div className="relative z-10 grid md:grid-cols-2 gap-8 items-center">
               <div className="space-y-6">
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-jaune/10 text-jaune text-xs font-medium">
                   <BookOpen className="w-3.5 h-3.5" />
-                  Étudiants Gabonais au Rwanda
+                  {t("students.badge")}
                 </div>
-
-                <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">
-                  Votre Identité Numérique Souveraine
-                </h2>
-
-                <p className="text-muted-foreground leading-relaxed">
-                  Avec <strong className="text-foreground">Gabon ID</strong>, sécurisez vos documents académiques,
-                  effectuez votre recensement semestriel et accédez aux services consulaires depuis votre smartphone.
-                  Votre identité, protégée par la blockchain.
-                </p>
-
-                <div className="flex flex-wrap gap-3">
-                  <Button variant="sovereign" size="lg" onClick={() => navigate("/gabon-id")} className="gap-2">
-                    Accéder à mon Espace Gabon ID
-                    <ArrowRight className="w-5 h-5" />
-                  </Button>
-                </div>
+                <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">{t("students.title")}</h2>
+                <p className="text-muted-foreground leading-relaxed">{t("students.desc")}</p>
+                <Button variant="sovereign" size="lg" onClick={() => navigate("/gabon-id")} className="gap-2">
+                  {t("hero.cta")} <ArrowRight className="w-5 h-5" />
+                </Button>
               </div>
-
               <div className="hidden md:flex justify-center">
                 <div className="grid grid-cols-2 gap-4">
                   {[
@@ -492,7 +630,6 @@ export default function PortailPage() {
       <footer className="border-t border-border/50 bg-muted/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Brand */}
             <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center">
@@ -500,28 +637,18 @@ export default function PortailPage() {
                 </div>
                 <span className="font-serif font-bold text-sm text-foreground">GABON ID</span>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Plateforme souveraine de gestion de l'identité numérique des citoyens gabonais à l'étranger.
-              </p>
+              <p className="text-xs text-muted-foreground leading-relaxed">{t("footer.brand.desc")}</p>
             </div>
-
-            {/* Liens rapides */}
             <div>
-              <h4 className="font-serif font-bold text-sm text-foreground mb-3">Navigation</h4>
+              <h4 className="font-serif font-bold text-sm text-foreground mb-3">{t("footer.nav")}</h4>
               <div className="space-y-2">
-                {navItems.map((item) => (
-                  <button
-                    key={item.label}
-                    onClick={() => scrollTo(item.href)}
-                    className="block text-xs text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {item.label}
+                {navSections.map((item) => (
+                  <button key={item.key} onClick={() => scrollTo(item.href)} className="block text-xs text-muted-foreground hover:text-foreground transition-colors">
+                    {t(item.translationKey)}
                   </button>
                 ))}
               </div>
             </div>
-
-            {/* Contact */}
             <div>
               <h4 className="font-serif font-bold text-sm text-foreground mb-3">Contact</h4>
               <div className="space-y-2 text-xs text-muted-foreground">
@@ -530,31 +657,22 @@ export default function PortailPage() {
                 <p>ambassade.gabon@gov.ga</p>
               </div>
             </div>
-
-            {/* Urgence */}
             <div>
-              <h4 className="font-serif font-bold text-sm text-foreground mb-3">Urgence Consulaire</h4>
-              <p className="text-xs text-muted-foreground mb-3">
-                En cas d'urgence, accédez à votre espace Gabon ID et activez le bouton SOS.
-              </p>
+              <h4 className="font-serif font-bold text-sm text-foreground mb-3">{t("footer.emergency")}</h4>
+              <p className="text-xs text-muted-foreground mb-3">{t("footer.emergency.desc")}</p>
               <Button variant="sovereign" size="sm" onClick={() => navigate("/gabon-id")} className="gap-1">
-                Espace Gabon ID <ArrowRight className="w-3 h-3" />
+                Gabon ID <ArrowRight className="w-3 h-3" />
               </Button>
             </div>
           </div>
-
           <div className="mt-10 pt-6 border-t border-border/50 text-center space-y-2">
             <div className="flex items-center justify-center gap-2 text-gold/40">
               <div className="w-8 h-[1px] bg-gradient-to-r from-transparent to-gold/30" />
               <PunuMaskIcon className="w-4 h-4 text-gold/30" strokeWidth={1} />
               <div className="w-8 h-[1px] bg-gradient-to-l from-transparent to-gold/30" />
             </div>
-            <p className="text-xs text-muted-foreground">
-              © 2026 République Gabonaise • Ministère des Affaires Étrangères
-            </p>
-            <p className="text-[10px] text-gold/40">
-              Propriété de l'État Gabonais - Sécurisé par INOV E-TECH
-            </p>
+            <p className="text-xs text-muted-foreground">© 2026 {t("footer.copyright")}</p>
+            <p className="text-[10px] text-gold/40">{t("footer.secured")}</p>
           </div>
         </div>
       </footer>
