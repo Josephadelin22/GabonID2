@@ -25,7 +25,7 @@ const translations: Record<string, Record<Language, string>> = {
     EN: "At the crossroads of Central and East Africa, the Embassy of Gabon in Kigali works to strengthen fraternal ties and modernize consular services.",
     RW: "Ambasade ya Gabon i Kigali ikorera gukomeza ubucuti n'ubukungu hagati y'ibihugu byombi.",
   },
-  "hero.cta": { FR: "Accéder à mon Espace Gabon ID", EN: "Access my Gabon ID Space", RW: "Injira muri Gabon ID" },
+  "hero.cta": { FR: "Accéder à mon Espace", EN: "Access my Space", RW: "Injira" },
   "hero.services": { FR: "Nos Services", EN: "Our Services", RW: "Serivisi zacu" },
   "hero.blockchain": { FR: "Sécurisé Gabon ID", EN: "Gabon ID Secured", RW: "Ikintu cyizewe" },
   "hero.enrolled": { FR: "Citoyens Enrôlés", EN: "Enrolled Citizens", RW: "Abaturage banditswe" },
