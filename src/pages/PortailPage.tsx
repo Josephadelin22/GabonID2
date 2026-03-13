@@ -675,7 +675,7 @@ export default function PortailPage() {
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card hover:bg-gold/10 transition-colors text-sm font-medium text-foreground"
               >
                 <PunuMaskIcon className="w-4 h-4 text-gold" strokeWidth={1.5} />
-                Gabon ID
+                Espace Citoyen
               </button>
             </div>
           </div>
