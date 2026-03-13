@@ -77,7 +77,7 @@ const translations: Record<string, Record<Language, string>> = {
     EN: "Secure your academic documents, complete your semester check-in and access consular services from your phone.",
     RW: "Na, bika inyandiko zawe, ukore ibarura kandi ubone serivisi.",
   },
-  "footer.brand.desc": { FR: "Plateforme souveraine de gestion de l'identité numérique des citoyens gabonais à l'étranger.", EN: "Sovereign platform for Gabonese citizen digital identity management abroad.", RW: "Urubuga rw'indangamuntu z'Abagabonais mu mahanga." },
+  "footer.brand.desc": { FR: "Portail des services consulaires pour les citoyens gabonais à l'étranger.", EN: "Consular services portal for Gabonese citizens abroad.", RW: "Urubuga rw'indangamuntu z'Abagabonais mu mahanga." },
   "footer.nav": { FR: "Navigation", EN: "Navigation", RW: "Uburyo" },
   "footer.emergency": { FR: "Urgence Consulaire", EN: "Consular Emergency", RW: "Ihutirwa" },
   "footer.emergency.desc": { FR: "En cas d'urgence, accédez à votre espace Gabon ID et activez le bouton SOS.", EN: "In case of emergency, access your Gabon ID space and activate the SOS button.", RW: "Mu gihe cy'ihutirwa, injira muri Gabon ID ukande SOS." },
