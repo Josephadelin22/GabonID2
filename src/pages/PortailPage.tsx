@@ -260,7 +260,6 @@ export default function PortailPage() {
               </div>
 
               <div className="flex items-center gap-6 pt-2 text-xs text-muted-foreground">
-                <div className="flex items-center gap-1.5"><Shield className="w-4 h-4 text-emerald" />{t("hero.blockchain")}</div>
                 <div className="flex items-center gap-1.5"><Users className="w-4 h-4 text-gold" />450+ {t("hero.enrolled")}</div>
               </div>
             </motion.div>
