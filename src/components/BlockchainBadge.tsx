@@ -15,7 +15,7 @@ export function BlockchainBadge({ className, showText = true }: BlockchainBadgeP
       className
     )}>
       <Link2 className="w-3 h-3" />
-      {showText && <span>Certifié Blockchain</span>}
+      {showText && <span>Certifié Ambassade</span>}
     </div>
   );
 }
