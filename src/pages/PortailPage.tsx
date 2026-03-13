@@ -600,49 +600,6 @@ export default function PortailPage() {
         </div>
       </section>
 
-      {/* ─── ESPACE ÉTUDIANTS CTA ─── */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-background to-muted/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative glass-card rounded-3xl p-8 md:p-12 overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-emerald/10" />
-            <div className="absolute inset-0 imigongo-pattern opacity-30" />
-            <div className="relative z-10 grid md:grid-cols-2 gap-8 items-center">
-              <div className="space-y-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-jaune/10 text-jaune text-xs font-medium">
-                  <BookOpen className="w-3.5 h-3.5" />
-                  {t("students.badge")}
-                </div>
-                <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">{t("students.title")}</h2>
-                <p className="text-muted-foreground leading-relaxed">{t("students.desc")}</p>
-                <Button variant="sovereign" size="lg" onClick={() => navigate("/gabon-id")} className="gap-2">
-                  {t("hero.cta")} <ArrowRight className="w-5 h-5" />
-                </Button>
-              </div>
-              <div className="hidden md:flex justify-center">
-                <div className="grid grid-cols-2 gap-4">
-                  {[
-                    { icon: KotaReliquaryIcon, label: "Coffre-fort Numérique", sub: "Documents sécurisés" },
-                    { icon: IntoreShieldIcon, label: "Recensement", sub: "Check-in semestriel" },
-                    { icon: PunuMaskIcon, label: "Identité Biométrique", sub: "Reconnaissance faciale" },
-                    { icon: WisdomSpearIcon, label: "Bourses & Aides", sub: "Programmes d'études" },
-                  ].map((feat, i) => (
-                    <div key={i} className="glass-card rounded-xl p-4 text-center space-y-2 hover:bg-gold/5 transition-colors cursor-pointer hover:scale-105 transition-transform"
-                      onClick={() => navigate("/gabon-id")}
-                    >
-                      <div className="w-10 h-10 mx-auto rounded-lg bg-gold/10 flex items-center justify-center">
-                        <feat.icon className="w-5 h-5 text-gold" strokeWidth={1.5} />
-                      </div>
-                      <p className="text-xs font-bold text-foreground">{feat.label}</p>
-                      <p className="text-[10px] text-muted-foreground">{feat.sub}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ─── FOOTER ─── */}
       <footer className="border-t border-border/50 bg-muted/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
