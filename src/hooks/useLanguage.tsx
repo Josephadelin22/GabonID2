@@ -27,7 +27,6 @@ const translations: Record<string, Record<Language, string>> = {
   },
   "hero.cta": { FR: "Accéder à mon Espace", EN: "Access my Space", RW: "Injira" },
   "hero.services": { FR: "Nos Services", EN: "Our Services", RW: "Serivisi zacu" },
-  "hero.blockchain": { FR: "Sécurisé Gabon ID", EN: "Gabon ID Secured", RW: "Ikintu cyizewe" },
   "hero.enrolled": { FR: "Citoyens Enrôlés", EN: "Enrolled Citizens", RW: "Abaturage banditswe" },
   "services.label": { FR: "Services Consulaires", EN: "Consular Services", RW: "Serivisi z'Ambasade" },
   "services.title": { FR: "Services Rapides", EN: "Quick Services", RW: "Serivisi Zihuse" },
