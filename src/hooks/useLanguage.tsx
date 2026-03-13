@@ -80,7 +80,7 @@ const translations: Record<string, Record<Language, string>> = {
   "footer.brand.desc": { FR: "Portail des services consulaires pour les citoyens gabonais à l'étranger.", EN: "Consular services portal for Gabonese citizens abroad.", RW: "Urubuga rw'indangamuntu z'Abagabonais mu mahanga." },
   "footer.nav": { FR: "Navigation", EN: "Navigation", RW: "Uburyo" },
   "footer.emergency": { FR: "Urgence Consulaire", EN: "Consular Emergency", RW: "Ihutirwa" },
-  "footer.emergency.desc": { FR: "En cas d'urgence, accédez à votre espace Gabon ID et activez le bouton SOS.", EN: "In case of emergency, access your Gabon ID space and activate the SOS button.", RW: "Mu gihe cy'ihutirwa, injira muri Gabon ID ukande SOS." },
+  "footer.emergency.desc": { FR: "En cas d'urgence, accédez au portail des services et contactez l'Ambassade.", EN: "In case of emergency, access the services portal and contact the Embassy.", RW: "Mu gihe cy'ihutirwa, injira mu rubuga ukande SOS." },
   "footer.copyright": { FR: "République Gabonaise • Ministère des Affaires Étrangères", EN: "Gabonese Republic • Ministry of Foreign Affairs", RW: "Repubulika ya Gabon • Minisiteri y'Ububanyi n'Amahanga" },
   "footer.secured": { FR: "Propriété de l'État Gabonais - Sécurisé par INOV E-TECH", EN: "Property of the Gabonese State - Secured by INOV E-TECH", RW: "Umutungo wa Leta ya Gabon - Ifashwe na INOV E-TECH" },
 };
