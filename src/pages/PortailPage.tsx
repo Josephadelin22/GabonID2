@@ -246,9 +246,14 @@ export default function PortailPage() {
               <p className="text-muted-foreground leading-relaxed max-w-lg">{t("hero.desc")}</p>
 
               <div className="flex flex-wrap gap-3">
-                <Button variant="sovereign" size="lg" onClick={() => navigate("/gabon-id")} className="gap-2">
-                  {t("hero.cta")} <ArrowRight className="w-5 h-5" />
-                </Button>
+                <button 
+                  onClick={() => navigate("/gabon-id")}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-gold via-jaune to-gold-dark text-primary font-medium shadow-lg shadow-gold/25 hover:shadow-xl hover:shadow-gold/40 transition-all duration-300 hover:-translate-y-0.5"
+                >
+                  <PunuMaskIcon className="w-5 h-5" strokeWidth={1.5} />
+                  {t("hero.cta")}
+                  <ArrowRight className="w-4 h-4" />
+                </button>
                 <Button variant="outline" size="lg" onClick={() => scrollTo("#services")} className="gap-2">
                   {t("hero.services")}
                 </Button>
@@ -283,10 +288,15 @@ export default function PortailPage() {
                   </div>
                   <p className="relative z-10 text-xs font-serif text-gold/80 tracking-widest">FRATERNITÉ</p>
                 </div>
-                <div className="absolute -top-4 -left-4 w-12 h-12 rounded-xl glass-card flex items-center justify-center animate-float">
+                <div className="absolute -top-4 -left-4 w-12 h-12 rounded-xl glass-card flex items-center justify-center animate-float cursor-pointer hover:scale-110 transition-transform"
+                  onClick={() => navigate("/gabon-id")}
+                >
                   <KotaReliquaryIcon className="w-6 h-6 text-gold" strokeWidth={1.5} />
                 </div>
-                <div className="absolute -bottom-4 -right-4 w-12 h-12 rounded-xl glass-card flex items-center justify-center animate-float" style={{ animationDelay: "1s" }}>
+                <div className="absolute -bottom-4 -right-4 w-12 h-12 rounded-xl glass-card flex items-center justify-center animate-float cursor-pointer hover:scale-110 transition-transform" 
+                  style={{ animationDelay: "1s" }}
+                  onClick={() => navigate("/gabon-id")}
+                >
                   <IntoreShieldIcon className="w-6 h-6 text-emerald" strokeWidth={1.5} />
                 </div>
               </motion.div>
@@ -343,7 +353,9 @@ export default function PortailPage() {
                 { icon: IntoreShieldIcon, label: "Recensement Étudiant", sub: "Check-in semestriel sécurisé" },
                 { icon: PunuMaskIcon, label: "Bouton SOS Urgent", sub: "Géolocalisation & secours" },
               ].map((feat, i) => (
-                <div key={i} className="flex flex-col items-center gap-3 p-4">
+                <div key={i} className="flex flex-col items-center gap-3 p-4 cursor-pointer hover:scale-105 transition-transform"
+                  onClick={() => navigate("/gabon-id")}
+                >
                   <div className="w-16 h-16 rounded-2xl bg-gold/10 flex items-center justify-center glow-gold">
                     <feat.icon className="w-8 h-8 text-gold" strokeWidth={1.5} />
                   </div>
@@ -614,7 +626,9 @@ export default function PortailPage() {
                     { icon: PunuMaskIcon, label: "Identité Biométrique", sub: "Reconnaissance faciale" },
                     { icon: WisdomSpearIcon, label: "Bourses & Aides", sub: "Programmes d'études" },
                   ].map((feat, i) => (
-                    <div key={i} className="glass-card rounded-xl p-4 text-center space-y-2 hover:bg-gold/5 transition-colors">
+                    <div key={i} className="glass-card rounded-xl p-4 text-center space-y-2 hover:bg-gold/5 transition-colors cursor-pointer hover:scale-105 transition-transform"
+                      onClick={() => navigate("/gabon-id")}
+                    >
                       <div className="w-10 h-10 mx-auto rounded-lg bg-gold/10 flex items-center justify-center">
                         <feat.icon className="w-5 h-5 text-gold" strokeWidth={1.5} />
                       </div>
@@ -635,10 +649,12 @@ export default function PortailPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center cursor-pointer hover:scale-105 transition-transform"
+                  onClick={() => navigate("/gabon-id")}
+                >
                   <PunuMaskIcon className="w-4 h-4 text-primary" strokeWidth={2} />
                 </div>
-                <span className="font-serif font-bold text-sm text-foreground">GABON ID</span>
+                <span className="font-serif font-bold text-sm text-foreground">Ambassade du Gabon</span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">{t("footer.brand.desc")}</p>
             </div>
@@ -668,7 +684,7 @@ export default function PortailPage() {
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card hover:bg-gold/10 transition-colors text-sm font-medium text-foreground"
               >
                 <PunuMaskIcon className="w-4 h-4 text-gold" strokeWidth={1.5} />
-                Gabon ID
+                Espace Citoyen
               </button>
             </div>
           </div>
