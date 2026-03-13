@@ -70,8 +70,6 @@ const translations: Record<string, Record<Language, string>> = {
   "boite.success": { FR: "✅ Merci ! Votre suggestion a été transmise à l'Ambassade.", EN: "✅ Thank you! Your suggestion has been sent.", RW: "✅ Murakoze! Igitekerezo cyanyu cyoherejwe." },
   "contact.label": { FR: "Nous Contacter", EN: "Contact Us", RW: "Twandikire" },
   "contact.title": { FR: "Contactez l'Ambassade", EN: "Contact the Embassy", RW: "Twandikire Ambasade" },
-  "contact.label": { FR: "Nous Contacter", EN: "Contact Us", RW: "Twandikire" },
-  "contact.title": { FR: "Contactez l'Ambassade", EN: "Contact the Embassy", RW: "Twandikire Ambasade" },
   "footer.brand.desc": { FR: "Portail des services consulaires pour les citoyens gabonais à l'étranger.", EN: "Consular services portal for Gabonese citizens abroad.", RW: "Urubuga rw'indangamuntu z'Abagabonais mu mahanga." },
   "footer.nav": { FR: "Navigation", EN: "Navigation", RW: "Uburyo" },
   "footer.emergency": { FR: "Urgence Consulaire", EN: "Consular Emergency", RW: "Ihutirwa" },
