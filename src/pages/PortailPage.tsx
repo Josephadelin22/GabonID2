@@ -41,7 +41,7 @@ import { useLanguage, Language } from "@/hooks/useLanguage";
 const services = [
   { icon: GraduationCap, titleKey: "Demande de Bourse", descKey: "Accédez aux programmes de bourses d'études pour les étudiants gabonais au Rwanda.", color: "emerald" },
   { icon: CreditCard, titleKey: "Carte Consulaire", descKey: "Demandez ou renouvelez votre carte consulaire biométrique sécurisée.", color: "gold" },
-  { icon: FileCheck, titleKey: "Certification de Diplôme", descKey: "Faites certifier vos diplômes par la blockchain de l'Ambassade.", color: "jaune" },
+  { icon: FileCheck, titleKey: "Certification de Diplôme", descKey: "Faites certifier vos diplômes par l'Ambassade.", color: "jaune" },
 ];
 
 const newsItems = [
@@ -67,7 +67,6 @@ const resources = [
   { icon: FileText, title: "Formulaire de demande de visa", type: "PDF", size: "245 Ko" },
   { icon: FileText, title: "Guide du citoyen gabonais au Rwanda", type: "PDF", size: "1.2 Mo" },
   { icon: FileText, title: "Communiqué - Recensement 2026", type: "PDF", size: "180 Ko" },
-  { icon: FileText, title: "Procédure de certification blockchain", type: "PDF", size: "320 Ko" },
 ];
 
 type NavSection = string;
@@ -173,9 +172,13 @@ export default function PortailPage() {
               </button>
 
               {/* Gabon ID CTA */}
-              <Button variant="sovereign" size="sm" onClick={() => navigate("/gabon-id")} className="gap-1.5 hidden sm:flex">
-                Gabon ID <ArrowRight className="w-4 h-4" />
-              </Button>
+              <button 
+                onClick={() => navigate("/gabon-id")}
+                className="hidden sm:flex items-center justify-center w-10 h-10 rounded-full glass-card hover:bg-gold/10 transition-colors"
+                aria-label="Accéder à Gabon ID"
+              >
+                <PunuMaskIcon className="w-5 h-5 text-gold" strokeWidth={1.5} />
+              </button>
 
               {/* Mobile toggle */}
               <button onClick={() => setMenuOpen(!menuOpen)} className="lg:hidden p-2 text-muted-foreground hover:text-foreground">
@@ -208,9 +211,9 @@ export default function PortailPage() {
                         </button>
                       ))}
                     </div>
-                    <Button variant="sovereign" size="sm" onClick={() => navigate("/gabon-id")} className="gap-1 ml-auto">
-                      Gabon ID <ArrowRight className="w-3 h-3" />
-                    </Button>
+                    <button onClick={() => navigate("/gabon-id")} className="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:bg-gold/10 transition-colors ml-auto">
+                      <PunuMaskIcon className="w-5 h-5 text-gold" strokeWidth={1.5} />
+                    </button>
                   </div>
                 </div>
               </motion.div>
@@ -336,7 +339,7 @@ export default function PortailPage() {
             <div className="absolute inset-0 imigongo-pattern opacity-20" />
             <div className="relative z-10 grid md:grid-cols-3 gap-6 text-center">
               {[
-                { icon: KotaReliquaryIcon, label: "Coffre-fort Numérique", sub: "Documents certifiés blockchain" },
+                { icon: KotaReliquaryIcon, label: "Coffre-fort Numérique", sub: "Documents sécurisés" },
                 { icon: IntoreShieldIcon, label: "Recensement Étudiant", sub: "Check-in semestriel sécurisé" },
                 { icon: PunuMaskIcon, label: "Bouton SOS Urgent", sub: "Géolocalisation & secours" },
               ].map((feat, i) => (
@@ -606,7 +609,7 @@ export default function PortailPage() {
               <div className="hidden md:flex justify-center">
                 <div className="grid grid-cols-2 gap-4">
                   {[
-                    { icon: KotaReliquaryIcon, label: "Coffre-fort Numérique", sub: "Documents certifiés" },
+                    { icon: KotaReliquaryIcon, label: "Coffre-fort Numérique", sub: "Documents sécurisés" },
                     { icon: IntoreShieldIcon, label: "Recensement", sub: "Check-in semestriel" },
                     { icon: PunuMaskIcon, label: "Identité Biométrique", sub: "Reconnaissance faciale" },
                     { icon: WisdomSpearIcon, label: "Bourses & Aides", sub: "Programmes d'études" },
@@ -660,9 +663,13 @@ export default function PortailPage() {
             <div>
               <h4 className="font-serif font-bold text-sm text-foreground mb-3">{t("footer.emergency")}</h4>
               <p className="text-xs text-muted-foreground mb-3">{t("footer.emergency.desc")}</p>
-              <Button variant="sovereign" size="sm" onClick={() => navigate("/gabon-id")} className="gap-1">
-                Gabon ID <ArrowRight className="w-3 h-3" />
-              </Button>
+              <button 
+                onClick={() => navigate("/gabon-id")}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card hover:bg-gold/10 transition-colors text-sm font-medium text-foreground"
+              >
+                <PunuMaskIcon className="w-4 h-4 text-gold" strokeWidth={1.5} />
+                Gabon ID
+              </button>
             </div>
           </div>
           <div className="mt-10 pt-6 border-t border-border/50 text-center space-y-2">

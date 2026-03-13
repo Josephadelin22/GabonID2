@@ -33,7 +33,7 @@ export function DocumentCard({
       {verified && (
         <div className="absolute -top-2 -right-2 flex items-center gap-1 px-2 py-1 rounded-full bg-emerald text-xs font-medium text-navy-deep">
           <Link2 className="w-3 h-3" />
-          <span>Certifié Blockchain</span>
+          <span>Certifié Ambassade</span>
         </div>
       )}
 
