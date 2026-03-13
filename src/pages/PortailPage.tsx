@@ -173,9 +173,13 @@ export default function PortailPage() {
               </button>
 
               {/* Gabon ID CTA */}
-              <Button variant="sovereign" size="sm" onClick={() => navigate("/gabon-id")} className="gap-1.5 hidden sm:flex">
-                Gabon ID <ArrowRight className="w-4 h-4" />
-              </Button>
+              <button 
+                onClick={() => navigate("/gabon-id")}
+                className="hidden sm:flex items-center justify-center w-10 h-10 rounded-full glass-card hover:bg-gold/10 transition-colors"
+                aria-label="Accéder à Gabon ID"
+              >
+                <PunuMaskIcon className="w-5 h-5 text-gold" strokeWidth={1.5} />
+              </button>
 
               {/* Mobile toggle */}
               <button onClick={() => setMenuOpen(!menuOpen)} className="lg:hidden p-2 text-muted-foreground hover:text-foreground">
