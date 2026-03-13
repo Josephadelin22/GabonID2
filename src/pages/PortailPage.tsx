@@ -609,7 +609,7 @@ export default function PortailPage() {
               <div className="hidden md:flex justify-center">
                 <div className="grid grid-cols-2 gap-4">
                   {[
-                    { icon: KotaReliquaryIcon, label: "Coffre-fort Numérique", sub: "Documents certifiés" },
+                    { icon: KotaReliquaryIcon, label: "Coffre-fort Numérique", sub: "Documents sécurisés" },
                     { icon: IntoreShieldIcon, label: "Recensement", sub: "Check-in semestriel" },
                     { icon: PunuMaskIcon, label: "Identité Biométrique", sub: "Reconnaissance faciale" },
                     { icon: WisdomSpearIcon, label: "Bourses & Aides", sub: "Programmes d'études" },
