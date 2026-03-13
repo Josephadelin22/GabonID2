@@ -21,8 +21,8 @@ const translations: Record<string, Record<Language, string>> = {
   "hero.title2": { FR: "République Gabonaise", EN: "Gabonese Republic", RW: "Repubulika ya Gabon" },
   "hero.subtitle": { FR: "auprès de la République du Rwanda", EN: "to the Republic of Rwanda", RW: "mu Rwanda" },
   "hero.desc": {
-    FR: "Au carrefour de l'Afrique Centrale et de l'Est, l'Ambassade du Gabon à Kigali œuvre pour le renforcement des liens fraternels et la modernisation des services consulaires grâce à la plateforme Gabon ID.",
-    EN: "At the crossroads of Central and East Africa, the Embassy of Gabon in Kigali works to strengthen fraternal ties and modernize consular services through the Gabon ID platform.",
+    FR: "Au carrefour de l'Afrique Centrale et de l'Est, l'Ambassade du Gabon à Kigali œuvre pour le renforcement des liens fraternels et la modernisation des services consulaires.",
+    EN: "At the crossroads of Central and East Africa, the Embassy of Gabon in Kigali works to strengthen fraternal ties and modernize consular services.",
     RW: "Ambasade ya Gabon i Kigali ikorera gukomeza ubucuti n'ubukungu hagati y'ibihugu byombi.",
   },
   "hero.cta": { FR: "Accéder à mon Espace Gabon ID", EN: "Access my Gabon ID Space", RW: "Injira muri Gabon ID" },
