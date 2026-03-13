@@ -67,7 +67,6 @@ const resources = [
   { icon: FileText, title: "Formulaire de demande de visa", type: "PDF", size: "245 Ko" },
   { icon: FileText, title: "Guide du citoyen gabonais au Rwanda", type: "PDF", size: "1.2 Mo" },
   { icon: FileText, title: "Communiqué - Recensement 2026", type: "PDF", size: "180 Ko" },
-  { icon: FileText, title: "Procédure de certification blockchain", type: "PDF", size: "320 Ko" },
 ];
 
 type NavSection = string;
