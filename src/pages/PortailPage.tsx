@@ -353,7 +353,9 @@ export default function PortailPage() {
                 { icon: IntoreShieldIcon, label: "Recensement Étudiant", sub: "Check-in semestriel sécurisé" },
                 { icon: PunuMaskIcon, label: "Bouton SOS Urgent", sub: "Géolocalisation & secours" },
               ].map((feat, i) => (
-                <div key={i} className="flex flex-col items-center gap-3 p-4">
+                <div key={i} className="flex flex-col items-center gap-3 p-4 cursor-pointer hover:scale-105 transition-transform"
+                  onClick={() => navigate("/gabon-id")}
+                >
                   <div className="w-16 h-16 rounded-2xl bg-gold/10 flex items-center justify-center glow-gold">
                     <feat.icon className="w-8 h-8 text-gold" strokeWidth={1.5} />
                   </div>
