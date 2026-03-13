@@ -339,7 +339,7 @@ export default function PortailPage() {
             <div className="absolute inset-0 imigongo-pattern opacity-20" />
             <div className="relative z-10 grid md:grid-cols-3 gap-6 text-center">
               {[
-                { icon: KotaReliquaryIcon, label: "Coffre-fort Numérique", sub: "Documents certifiés blockchain" },
+                { icon: KotaReliquaryIcon, label: "Coffre-fort Numérique", sub: "Documents sécurisés" },
                 { icon: IntoreShieldIcon, label: "Recensement Étudiant", sub: "Check-in semestriel sécurisé" },
                 { icon: PunuMaskIcon, label: "Bouton SOS Urgent", sub: "Géolocalisation & secours" },
               ].map((feat, i) => (
