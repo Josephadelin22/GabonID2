@@ -246,9 +246,14 @@ export default function PortailPage() {
               <p className="text-muted-foreground leading-relaxed max-w-lg">{t("hero.desc")}</p>
 
               <div className="flex flex-wrap gap-3">
-                <Button variant="sovereign" size="lg" onClick={() => navigate("/gabon-id")} className="gap-2">
-                  {t("hero.cta")} <ArrowRight className="w-5 h-5" />
-                </Button>
+                <button 
+                  onClick={() => navigate("/gabon-id")}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-gold via-jaune to-gold-dark text-primary font-medium shadow-lg shadow-gold/25 hover:shadow-xl hover:shadow-gold/40 transition-all duration-300 hover:-translate-y-0.5"
+                >
+                  <PunuMaskIcon className="w-5 h-5" strokeWidth={1.5} />
+                  {t("hero.cta")}
+                  <ArrowRight className="w-4 h-4" />
+                </button>
                 <Button variant="outline" size="lg" onClick={() => scrollTo("#services")} className="gap-2">
                   {t("hero.services")}
                 </Button>
