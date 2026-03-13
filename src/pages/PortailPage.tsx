@@ -260,7 +260,6 @@ export default function PortailPage() {
               </div>
 
               <div className="flex items-center gap-6 pt-2 text-xs text-muted-foreground">
-                <div className="flex items-center gap-1.5"><Shield className="w-4 h-4 text-emerald" />{t("hero.blockchain")}</div>
                 <div className="flex items-center gap-1.5"><Users className="w-4 h-4 text-gold" />450+ {t("hero.enrolled")}</div>
               </div>
             </motion.div>
@@ -338,33 +337,6 @@ export default function PortailPage() {
             ))}
           </div>
 
-          {/* Gabon ID secure zone */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mt-12 glass-card rounded-2xl p-8 relative overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-emerald/5" />
-            <div className="absolute inset-0 imigongo-pattern opacity-20" />
-            <div className="relative z-10 grid md:grid-cols-3 gap-6 text-center">
-              {[
-                { icon: KotaReliquaryIcon, label: "Coffre-fort Numérique", sub: "Documents sécurisés" },
-                { icon: IntoreShieldIcon, label: "Recensement Étudiant", sub: "Check-in semestriel sécurisé" },
-                { icon: PunuMaskIcon, label: "Bouton SOS Urgent", sub: "Géolocalisation & secours" },
-              ].map((feat, i) => (
-                <div key={i} className="flex flex-col items-center gap-3 p-4 cursor-pointer hover:scale-105 transition-transform"
-                  onClick={() => navigate("/gabon-id")}
-                >
-                  <div className="w-16 h-16 rounded-2xl bg-gold/10 flex items-center justify-center glow-gold">
-                    <feat.icon className="w-8 h-8 text-gold" strokeWidth={1.5} />
-                  </div>
-                  <h4 className="font-serif font-bold text-foreground">{feat.label}</h4>
-                  <p className="text-xs text-muted-foreground">{feat.sub}</p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
         </div>
       </section>
 
