@@ -41,7 +41,7 @@ import { useLanguage, Language } from "@/hooks/useLanguage";
 const services = [
   { icon: GraduationCap, titleKey: "Demande de Bourse", descKey: "Accédez aux programmes de bourses d'études pour les étudiants gabonais au Rwanda.", color: "emerald" },
   { icon: CreditCard, titleKey: "Carte Consulaire", descKey: "Demandez ou renouvelez votre carte consulaire biométrique sécurisée.", color: "gold" },
-  { icon: FileCheck, titleKey: "Certification de Diplôme", descKey: "Faites certifier vos diplômes par la blockchain de l'Ambassade.", color: "jaune" },
+  { icon: FileCheck, titleKey: "Certification de Diplôme", descKey: "Faites certifier vos diplômes par l'Ambassade.", color: "jaune" },
 ];
 
 const newsItems = [
