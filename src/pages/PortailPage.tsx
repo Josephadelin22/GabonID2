@@ -288,10 +288,15 @@ export default function PortailPage() {
                   </div>
                   <p className="relative z-10 text-xs font-serif text-gold/80 tracking-widest">FRATERNITÉ</p>
                 </div>
-                <div className="absolute -top-4 -left-4 w-12 h-12 rounded-xl glass-card flex items-center justify-center animate-float">
+                <div className="absolute -top-4 -left-4 w-12 h-12 rounded-xl glass-card flex items-center justify-center animate-float cursor-pointer hover:scale-110 transition-transform"
+                  onClick={() => navigate("/gabon-id")}
+                >
                   <KotaReliquaryIcon className="w-6 h-6 text-gold" strokeWidth={1.5} />
                 </div>
-                <div className="absolute -bottom-4 -right-4 w-12 h-12 rounded-xl glass-card flex items-center justify-center animate-float" style={{ animationDelay: "1s" }}>
+                <div className="absolute -bottom-4 -right-4 w-12 h-12 rounded-xl glass-card flex items-center justify-center animate-float cursor-pointer hover:scale-110 transition-transform" 
+                  style={{ animationDelay: "1s" }}
+                  onClick={() => navigate("/gabon-id")}
+                >
                   <IntoreShieldIcon className="w-6 h-6 text-emerald" strokeWidth={1.5} />
                 </div>
               </motion.div>
