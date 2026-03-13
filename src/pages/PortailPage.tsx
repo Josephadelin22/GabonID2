@@ -212,9 +212,9 @@ export default function PortailPage() {
                         </button>
                       ))}
                     </div>
-                    <Button variant="sovereign" size="sm" onClick={() => navigate("/gabon-id")} className="gap-1 ml-auto">
-                      Gabon ID <ArrowRight className="w-3 h-3" />
-                    </Button>
+                    <button onClick={() => navigate("/gabon-id")} className="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:bg-gold/10 transition-colors ml-auto">
+                      <PunuMaskIcon className="w-5 h-5 text-gold" strokeWidth={1.5} />
+                    </button>
                   </div>
                 </div>
               </motion.div>
