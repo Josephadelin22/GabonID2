@@ -626,7 +626,9 @@ export default function PortailPage() {
                     { icon: PunuMaskIcon, label: "Identité Biométrique", sub: "Reconnaissance faciale" },
                     { icon: WisdomSpearIcon, label: "Bourses & Aides", sub: "Programmes d'études" },
                   ].map((feat, i) => (
-                    <div key={i} className="glass-card rounded-xl p-4 text-center space-y-2 hover:bg-gold/5 transition-colors">
+                    <div key={i} className="glass-card rounded-xl p-4 text-center space-y-2 hover:bg-gold/5 transition-colors cursor-pointer hover:scale-105 transition-transform"
+                      onClick={() => navigate("/gabon-id")}
+                    >
                       <div className="w-10 h-10 mx-auto rounded-lg bg-gold/10 flex items-center justify-center">
                         <feat.icon className="w-5 h-5 text-gold" strokeWidth={1.5} />
                       </div>
