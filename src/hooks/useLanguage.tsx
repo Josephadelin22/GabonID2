@@ -52,9 +52,9 @@ const translations: Record<string, Record<Language, string>> = {
   "ambassade.phone": { FR: "Téléphone", EN: "Phone", RW: "Telefone" },
   "ambassade.hours": { FR: "Horaires de Service", EN: "Service Hours", RW: "Amasaha y'akazi" },
   "ambassade.emergency": {
-    FR: "⚠️ En cas d'urgence consulaire en dehors des heures, utilisez le bouton SOS de votre espace Gabon ID.",
-    EN: "⚠️ For consular emergencies outside hours, use the SOS button in your Gabon ID space.",
-    RW: "⚠️ Mu gihe cy'ihutirwa, koresha buto ya SOS muri Gabon ID.",
+    FR: "⚠️ En cas d'urgence consulaire en dehors des heures, contactez le service d'urgence de l'Ambassade.",
+    EN: "⚠️ For consular emergencies outside hours, contact the Embassy emergency service.",
+    RW: "⚠️ Mu gihe cy'ihutirwa, hamagara serivisi y'Ambasade.",
   },
   "coop.label": { FR: "Coopération Bilatérale", EN: "Bilateral Cooperation", RW: "Ubufatanye" },
   "coop.title": { FR: "Gabon – Rwanda : Axes de Coopération", EN: "Gabon – Rwanda: Cooperation Areas", RW: "Gabon – Rwanda: Ubufatanye" },
