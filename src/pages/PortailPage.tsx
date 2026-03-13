@@ -663,9 +663,13 @@ export default function PortailPage() {
             <div>
               <h4 className="font-serif font-bold text-sm text-foreground mb-3">{t("footer.emergency")}</h4>
               <p className="text-xs text-muted-foreground mb-3">{t("footer.emergency.desc")}</p>
-              <Button variant="sovereign" size="sm" onClick={() => navigate("/gabon-id")} className="gap-1">
-                Gabon ID <ArrowRight className="w-3 h-3" />
-              </Button>
+              <button 
+                onClick={() => navigate("/gabon-id")}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card hover:bg-gold/10 transition-colors text-sm font-medium text-foreground"
+              >
+                <PunuMaskIcon className="w-4 h-4 text-gold" strokeWidth={1.5} />
+                Gabon ID
+              </button>
             </div>
           </div>
           <div className="mt-10 pt-6 border-t border-border/50 text-center space-y-2">
