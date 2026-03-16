@@ -161,7 +161,9 @@ export default function PortailPage() {
                             <button
                               key={sub.key}
                               onClick={() => {
-                                if (sub.isRoute) {
+                                if ((sub as any).isExternal) {
+                                  window.open(sub.href, "_blank", "noopener,noreferrer");
+                                } else if (sub.isRoute) {
                                   navigate(sub.href);
                                 } else {
                                   scrollTo(sub.href);
