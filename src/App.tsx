@@ -20,6 +20,7 @@ import AmbassadePage from "./pages/AmbassadePage";
 import ServicesPage from "./pages/ServicesPage";
 import GabonPage from "./pages/GabonPage";
 import SymbolesPage from "./pages/SymbolesPage";
+import OpportunitesPage from "./pages/OpportunitesPage";
 import NotFound from "./pages/NotFound";
 
 
@@ -49,6 +50,7 @@ const App = () => (
                 <Route path="/services-ambassade" element={<ServicesPage />} />
                 <Route path="/gabon" element={<GabonPage />} />
                 <Route path="/symboles-nationaux" element={<SymbolesPage />} />
+                <Route path="/opportunites-affaires" element={<OpportunitesPage />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
