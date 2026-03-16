@@ -4,6 +4,7 @@ import { ArrowLeft, Flag, Stamp, Music, Scale, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import gabonCoatOfArms from "@/assets/gabon-coat-of-arms.png";
 import gabonSceau from "@/assets/gabon-sceau.png";
+import gabonArmoiries from "@/assets/gabon-armoiries.png";
 
 const drapeauColors = [
   {
