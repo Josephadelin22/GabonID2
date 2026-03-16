@@ -113,9 +113,7 @@ export default function PortailPage() {
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-gold via-jaune to-gold-dark flex items-center justify-center shadow-md">
-                <PunuMaskIcon className="w-6 h-6 text-primary" strokeWidth={2} />
-              </div>
+              <img src={gabonCoatOfArms} alt="Armoiries du Gabon" className="w-12 h-12 object-contain" />
               <div className="hidden sm:block">
                 <p className="font-serif font-bold text-sm text-foreground tracking-wide">AMBASSADE DU GABON</p>
                 <p className="text-[10px] text-muted-foreground tracking-widest uppercase">République du Rwanda</p>
