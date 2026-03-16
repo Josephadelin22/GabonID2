@@ -4,6 +4,7 @@ import { ArrowLeft, MapPin, TreePine, Shield, Briefcase, Globe2, Landmark } from
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/hooks/useTheme";
 import gabonCoatOfArms from "@/assets/gabon-coat-of-arms.png";
+import gabonHero from "@/assets/gabon-hero.png";
 
 const facts = [
   {
