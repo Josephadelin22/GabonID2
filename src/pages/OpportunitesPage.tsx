@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Building2, Cpu, Zap, Truck, Palmtree, Fuel, Droplets, Wheat, Mountain, TreePine, TrendingUp, Landmark, Award, Factory } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/hooks/useTheme";
+import gabonInvestissement from "@/assets/gabon-investissement.png";
 
 const sectors = [
   { icon: Building2, label: "Infrastructures et BTP" },
