@@ -132,15 +132,53 @@ export default function PortailPage() {
 
             {/* Center Nav - desktop */}
             <nav className="hidden lg:flex items-center gap-0.5">
-              {navSections.map((item) => (
-                <button
-                  key={item.key}
-                  onClick={() => scrollTo(item.href)}
-                  className="px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors"
-                >
-                  {t(item.translationKey)}
-                </button>
-              ))}
+              {navSections.map((item) =>
+                item.hasDropdown ? (
+                  <div
+                    key={item.key}
+                    className="relative"
+                    onMouseEnter={() => setAmbassadeDropdown(true)}
+                    onMouseLeave={() => setAmbassadeDropdown(false)}
+                  >
+                    <button
+                      onClick={() => scrollTo(item.href)}
+                      className="flex items-center gap-1 px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors"
+                    >
+                      {t(item.translationKey)}
+                      <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${ambassadeDropdown ? "rotate-180" : ""}`} />
+                    </button>
+                    <AnimatePresence>
+                      {ambassadeDropdown && (
+                        <motion.div
+                          initial={{ opacity: 0, y: -4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.15 }}
+                          className="absolute top-full left-0 mt-1 w-56 bg-background border border-border/60 rounded-lg shadow-xl overflow-hidden z-50"
+                        >
+                          {ambassadeSubSections.map((sub) => (
+                            <button
+                              key={sub.key}
+                              onClick={() => { scrollTo(sub.href); setAmbassadeDropdown(false); }}
+                              className="block w-full text-left px-5 py-3 text-xs font-semibold tracking-wide text-muted-foreground hover:text-foreground hover:bg-gold/10 transition-colors border-b border-border/20 last:border-b-0"
+                            >
+                              {sub.label}
+                            </button>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ) : (
+                  <button
+                    key={item.key}
+                    onClick={() => scrollTo(item.href)}
+                    className="px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors"
+                  >
+                    {t(item.translationKey)}
+                  </button>
+                )
+              )}
             </nav>
 
             {/* Right controls */}
