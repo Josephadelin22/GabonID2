@@ -80,6 +80,7 @@ const ambassadeSubSections = [
   { key: "services-amb", href: "/services-ambassade", label: "LES SERVICES", isRoute: true },
   { key: "anciens", href: "#ambassade", label: "LES ANCIENS AMBASSADEURS", isRoute: false },
   { key: "audience", href: "#audience", label: "DEMANDE D'AUDIENCE", isRoute: false },
+  { key: "visa", href: "https://evisa.dgdi.ga/", label: "DEMANDE DE VISA", isRoute: false, isExternal: true },
 ];
 
 const navSections: { key: NavSection; href: string; translationKey: string; hasDropdown?: boolean }[] = [
@@ -160,7 +161,9 @@ export default function PortailPage() {
                             <button
                               key={sub.key}
                               onClick={() => {
-                                if (sub.isRoute) {
+                                if ((sub as any).isExternal) {
+                                  window.open(sub.href, "_blank", "noopener,noreferrer");
+                                } else if (sub.isRoute) {
                                   navigate(sub.href);
                                 } else {
                                   scrollTo(sub.href);
@@ -261,7 +264,7 @@ export default function PortailPage() {
                       {item.hasDropdown && ambassadeDropdown && (
                         <div className="ml-4 border-l-2 border-gold/30 pl-2 space-y-0.5">
                           {ambassadeSubSections.map((sub) => (
-                            <button key={sub.key} onClick={() => { if (sub.isRoute) { navigate(sub.href); } else { scrollTo(sub.href); } setMenuOpen(false); }} className="block w-full text-left px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-gold/10 rounded-lg">
+                            <button key={sub.key} onClick={() => { if ((sub as any).isExternal) { window.open(sub.href, "_blank", "noopener,noreferrer"); } else if (sub.isRoute) { navigate(sub.href); } else { scrollTo(sub.href); } setMenuOpen(false); }} className="block w-full text-left px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-gold/10 rounded-lg">
                               {sub.label}
                             </button>
                           ))}
