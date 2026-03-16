@@ -680,11 +680,7 @@ export default function PortailPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center cursor-pointer hover:scale-105 transition-transform"
-                  onClick={() => navigate("/gabon-id")}
-                >
-                  <PunuMaskIcon className="w-4 h-4 text-primary" strokeWidth={2} />
-                </div>
+                <img src={gabonCoatOfArms} alt="Armoiries du Gabon" className="w-10 h-10 object-contain" />
                 <span className="font-serif font-bold text-sm text-foreground">Ambassade du Gabon</span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">{t("footer.brand.desc")}</p>
