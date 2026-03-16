@@ -20,6 +20,7 @@ import AmbassadePage from "./pages/AmbassadePage";
 import ServicesPage from "./pages/ServicesPage";
 import NotFound from "./pages/NotFound";
 
+
 const queryClient = new QueryClient();
 
 const App = () => (
