@@ -4,6 +4,7 @@ import { ArrowLeft, MapPin, TreePine, Shield, Briefcase, Globe2, Landmark } from
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/hooks/useTheme";
 import gabonCoatOfArms from "@/assets/gabon-coat-of-arms.png";
+import gabonHero from "@/assets/gabon-hero.png";
 
 const facts = [
   {
@@ -45,49 +46,45 @@ export default function GabonPage() {
 
   return (
     <div className={`min-h-screen ${isDark ? "sovereign-dark bg-background" : "bg-background"}`}>
-      {/* Hero */}
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/90 to-accent/80" />
-        <div className="absolute inset-0 imigongo-pattern opacity-30" />
+      {/* Hero with uploaded image */}
+      <div className="relative overflow-hidden h-[340px] sm:h-[420px]">
+        <img
+          src={gabonHero}
+          alt="Libreville - Bienvenue au Gabon"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 h-full flex flex-col justify-between py-6 sm:py-10">
           <Button
             variant="ghost"
             onClick={() => navigate("/")}
-            className="mb-8 text-primary-foreground/80 hover:text-primary-foreground hover:bg-white/10"
+            className="self-start text-white/80 hover:text-white hover:bg-white/10"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Retour au Portail
           </Button>
 
-          <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-10">
-            <motion.img
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6 }}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="flex items-center gap-5"
+          >
+            <img
               src={gabonCoatOfArms}
               alt="Armoiries du Gabon"
-              className="w-24 h-24 sm:w-32 sm:h-32 object-contain drop-shadow-lg"
+              className="w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-lg"
             />
-            <div className="text-center sm:text-left">
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.5 }}
-                className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-primary-foreground leading-tight"
-              >
+            <div>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white leading-tight drop-shadow-md">
                 Bienvenue au Gabon
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.5 }}
-                className="mt-3 text-base sm:text-lg text-primary-foreground/80 max-w-2xl font-sans"
-              >
-                République souveraine d'Afrique centrale
-              </motion.p>
+              </h1>
+              <p className="mt-1 text-base sm:text-lg text-white/80 font-sans drop-shadow">
+                Terre d'accueil pour tous !
+              </p>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 
