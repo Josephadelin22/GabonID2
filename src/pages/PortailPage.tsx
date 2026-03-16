@@ -83,9 +83,16 @@ const ambassadeSubSections = [
   { key: "visa", href: "https://evisa.dgdi.ga/", label: "DEMANDE DE VISA", isRoute: false, isExternal: true },
 ];
 
+const gabonSubSections = [
+  { key: "demande-visa", href: "https://evisa.dgdi.ga/", label: "DEMANDE DE VISA", isRoute: false, isExternal: true },
+  { key: "bienvenue", href: "#aller-gabon", label: "BIENVENUE AU GABON", isRoute: false },
+  { key: "symboles", href: "#aller-gabon", label: "SYMBOLES NATIONAUX", isRoute: false },
+  { key: "opportunites", href: "#aller-gabon", label: "OPPORTUNITÉS ET AFFAIRES", isRoute: false },
+];
+
 const navSections: { key: NavSection; href: string; translationKey: string; hasDropdown?: boolean }[] = [
   { key: "ambassade", href: "#ambassade", translationKey: "nav.ambassade", hasDropdown: true },
-  { key: "gabon", href: "#aller-gabon", translationKey: "nav.gabon" },
+  { key: "gabon", href: "#aller-gabon", translationKey: "nav.gabon", hasDropdown: true },
   { key: "services", href: "#services", translationKey: "nav.services" },
   { key: "actualites", href: "#actualites", translationKey: "nav.actualites" },
   { key: "ressources", href: "#ressources", translationKey: "nav.ressources" },
