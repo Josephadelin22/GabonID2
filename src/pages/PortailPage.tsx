@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import gabonCoatOfArms from "@/assets/gabon-coat-of-arms.png";
+import ambassadorPortrait from "@/assets/ambassador-portrait.jpg";
 import {
   ArrowRight,
   GraduationCap,
@@ -33,6 +35,7 @@ import {
   Clock,
   Newspaper,
   ExternalLink,
+  Calendar,
 } from "lucide-react";
 import { PunuMaskIcon, KotaReliquaryIcon, IntoreShieldIcon, WisdomSpearIcon } from "@/components/icons";
 import { useTheme } from "@/hooks/useTheme";
@@ -111,9 +114,7 @@ export default function PortailPage() {
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-gold via-jaune to-gold-dark flex items-center justify-center shadow-md">
-                <PunuMaskIcon className="w-6 h-6 text-primary" strokeWidth={2} />
-              </div>
+              <img src={gabonCoatOfArms} alt="Armoiries du Gabon" className="w-12 h-12 object-contain" />
               <div className="hidden sm:block">
                 <p className="font-serif font-bold text-sm text-foreground tracking-wide">AMBASSADE DU GABON</p>
                 <p className="text-[10px] text-muted-foreground tracking-widest uppercase">République du Rwanda</p>
@@ -251,9 +252,6 @@ export default function PortailPage() {
                 </Button>
               </div>
 
-              <div className="flex items-center gap-6 pt-2 text-xs text-muted-foreground">
-                <div className="flex items-center gap-1.5"><Users className="w-4 h-4 text-gold" />450+ {t("hero.enrolled")}</div>
-              </div>
             </motion.div>
 
             {/* Right: Flags visual */}
@@ -366,11 +364,85 @@ export default function PortailPage() {
       {/* ─── L'AMBASSADE ─── */}
       <section id="ambassade" className="py-16 md:py-24 bg-gradient-to-b from-muted/20 to-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          {/* Section title */}
+          <div className="text-center mb-16 space-y-3">
+            <p className="text-sm font-medium text-gold tracking-widest uppercase">{t("ambassade.label")}</p>
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">{t("ambassade.title")}</h2>
+          </div>
+
+          {/* Ambassador Presentation */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-16"
+          >
+            <div className="glass-card rounded-2xl overflow-hidden">
+              <div className="h-2 bg-gradient-to-r from-[hsl(163,100%,30%)] via-[hsl(49,97%,54%)] to-[hsl(220,100%,20%)]" />
+              <div className="grid md:grid-cols-3 gap-0">
+                {/* Portrait */}
+                <div className="md:col-span-1 flex items-center justify-center p-8 bg-gradient-to-br from-primary/5 to-gold/5">
+                  <div className="relative">
+                    <div className="w-48 h-48 md:w-56 md:h-56 rounded-2xl overflow-hidden shadow-xl border-4 border-gold/20">
+                      <img src={ambassadorPortrait} alt="Son Excellence l'Ambassadeur" className="w-full h-full object-cover" />
+                    </div>
+                    <div className="absolute -bottom-3 -right-3 w-14 h-14 rounded-xl bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center shadow-lg">
+                      <img src={gabonCoatOfArms} alt="" className="w-10 h-10 object-contain" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bio */}
+                <div className="md:col-span-2 p-8 md:p-10 space-y-5">
+                  <div className="space-y-1">
+                    <p className="text-xs font-medium text-gold tracking-widest uppercase">Le Mot de l'Ambassadeur</p>
+                    <h3 className="text-xl md:text-2xl font-serif font-bold text-gold-gradient">
+                      Son Excellence Monsieur Joseph BOUSSAMBA
+                    </h3>
+                    <p className="text-sm text-muted-foreground font-medium">
+                      Ambassadeur Haut Représentant de la République Gabonaise auprès de la République du Rwanda
+                    </p>
+                  </div>
+
+                  <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
+                    <p>
+                      L'Ambassade de la République Gabonaise à Kigali a l'honneur de vous accueillir sur son portail officiel. 
+                      Notre mission est de renforcer les liens fraternels entre le Gabon et le Rwanda, tout en offrant 
+                      des services consulaires modernes et efficaces à nos compatriotes.
+                    </p>
+                    <p>
+                      Au carrefour de l'Afrique Centrale et de l'Est, nos deux nations partagent une vision commune 
+                      de progrès, d'innovation et de solidarité africaine. Cette représentation diplomatique œuvre 
+                      quotidiennement pour la protection des intérêts gabonais et le rayonnement de notre pays.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald/10 text-emerald text-xs font-medium">
+                      <Handshake className="w-3.5 h-3.5" /> Diplomatie
+                    </div>
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold/10 text-gold text-xs font-medium">
+                      <Shield className="w-3.5 h-3.5" /> Protection Consulaire
+                    </div>
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-jaune/10 text-jaune text-xs font-medium">
+                      <Globe2 className="w-3.5 h-3.5" /> Coopération
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Présentation + Infos pratiques */}
+          <div className="grid md:grid-cols-2 gap-12 items-start mb-16">
             <motion.div className="space-y-6" initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <p className="text-sm font-medium text-gold tracking-widest uppercase">{t("ambassade.label")}</p>
-              <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">{t("ambassade.title")}</h2>
+              <h3 className="text-xl font-serif font-bold text-gold-gradient">Présentation de l'Ambassade</h3>
               <p className="text-muted-foreground leading-relaxed">{t("ambassade.desc")}</p>
+              <p className="text-muted-foreground leading-relaxed text-sm">
+                La vocation de nos diplomates à Kigali est d'accompagner l'Ambassadeur dans son rôle d'action 
+                pour le compte des autorités gabonaises au renforcement des relations diplomatiques avec le Rwanda 
+                et une relation de confiance avec les citoyens gabonais résidant dans ce pays.
+              </p>
               <div className="space-y-4">
                 {[
                   { icon: MapPin, label: t("ambassade.address"), value: "KG 7 Ave, Kigali, Rwanda" },
@@ -406,6 +478,44 @@ export default function PortailPage() {
               <p className="text-xs text-muted-foreground pt-2">{t("ambassade.emergency")}</p>
             </motion.div>
           </div>
+
+          {/* Demande d'Audience */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className="glass-card rounded-2xl p-8 md:p-10">
+              <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div className="space-y-4">
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold/10 text-gold text-xs font-medium">
+                    <Calendar className="w-3.5 h-3.5" /> Rendez-vous Diplomatique
+                  </div>
+                  <h3 className="text-xl md:text-2xl font-serif font-bold text-foreground">Demande d'Audience</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    Vous souhaitez rencontrer l'Ambassadeur ou un membre du personnel diplomatique ? 
+                    Remplissez le formulaire de demande d'audience. Toute demande sera traitée dans les meilleurs délais.
+                  </p>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-emerald" /> Audiences diplomatiques et protocolaires</li>
+                    <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-emerald" /> Entretiens consulaires</li>
+                    <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-emerald" /> Demandes de coopération et partenariat</li>
+                  </ul>
+                </div>
+
+                <div className="space-y-4">
+                  <input type="text" placeholder="Nom complet" className="w-full rounded-xl bg-muted/50 border border-border/50 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-gold/50" />
+                  <input type="email" placeholder="Email" className="w-full rounded-xl bg-muted/50 border border-border/50 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-gold/50" />
+                  <input type="text" placeholder="Objet de la demande" className="w-full rounded-xl bg-muted/50 border border-border/50 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-gold/50" />
+                  <textarea placeholder="Précisez votre demande..." rows={3} className="w-full rounded-xl bg-muted/50 border border-border/50 p-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-gold/50 resize-none" />
+                  <Button variant="sovereign" className="w-full gap-2">
+                    <Send className="w-4 h-4" />
+                    Soumettre la demande
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -570,11 +680,7 @@ export default function PortailPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center cursor-pointer hover:scale-105 transition-transform"
-                  onClick={() => navigate("/gabon-id")}
-                >
-                  <PunuMaskIcon className="w-4 h-4 text-primary" strokeWidth={2} />
-                </div>
+                <img src={gabonCoatOfArms} alt="Armoiries du Gabon" className="w-10 h-10 object-contain" />
                 <span className="font-serif font-bold text-sm text-foreground">Ambassade du Gabon</span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">{t("footer.brand.desc")}</p>
