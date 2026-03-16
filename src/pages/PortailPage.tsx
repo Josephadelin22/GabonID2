@@ -74,8 +74,16 @@ const resources = [
 
 type NavSection = string;
 
-const navSections: { key: NavSection; href: string; translationKey: string }[] = [
-  { key: "ambassade", href: "#ambassade", translationKey: "nav.ambassade" },
+const ambassadeSubSections = [
+  { key: "nomination", href: "#ambassade", label: "NOMINATION" },
+  { key: "ambassade-detail", href: "#ambassade", label: "L'AMBASSADE" },
+  { key: "services-amb", href: "#services", label: "LES SERVICES" },
+  { key: "anciens", href: "#ambassade", label: "LES ANCIENS AMBASSADEURS" },
+  { key: "audience", href: "#audience", label: "DEMANDE D'AUDIENCE" },
+];
+
+const navSections: { key: NavSection; href: string; translationKey: string; hasDropdown?: boolean }[] = [
+  { key: "ambassade", href: "#ambassade", translationKey: "nav.ambassade", hasDropdown: true },
   { key: "gabon", href: "#aller-gabon", translationKey: "nav.gabon" },
   { key: "services", href: "#services", translationKey: "nav.services" },
   { key: "actualites", href: "#actualites", translationKey: "nav.actualites" },
