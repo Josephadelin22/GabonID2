@@ -157,12 +157,35 @@ export default function AmbassadePage() {
             <MapPin className="w-6 h-6 text-gold" />
             Informations Pratiques
           </h2>
-          <div className="p-6 rounded-xl bg-card border border-border/50 space-y-4">
+          <div className="p-6 rounded-xl bg-card border border-border/50 space-y-5">
             <div className="flex items-start gap-3">
               <MapPin className="w-5 h-5 text-gold mt-0.5 shrink-0" />
               <div>
                 <p className="text-sm font-semibold text-foreground">Adresse</p>
-                <p className="text-xs text-muted-foreground">Kigali, République du Rwanda</p>
+                <p className="text-xs text-muted-foreground">KG 617 St N°6, Kigali, République du Rwanda</p>
+                <a
+                  href="https://maps.app.goo.gl/rM6UP71cYsxi2o4K9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-gold hover:underline inline-flex items-center gap-1 mt-1"
+                >
+                  <Globe2 className="w-3.5 h-3.5" />
+                  Voir sur Google Maps
+                </a>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Phone className="w-5 h-5 text-gold mt-0.5 shrink-0" />
+              <div>
+                <p className="text-sm font-semibold text-foreground">Téléphone</p>
+                <a href="tel:+250796699240" className="text-xs text-muted-foreground hover:text-gold transition-colors">+250 796 699 240</a>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Mail className="w-5 h-5 text-gold mt-0.5 shrink-0" />
+              <div>
+                <p className="text-sm font-semibold text-foreground">Email</p>
+                <a href="mailto:ambagabonrwanda@gmail.com" className="text-xs text-muted-foreground hover:text-gold transition-colors">ambagabonrwanda@gmail.com</a>
               </div>
             </div>
             <div className="flex items-start gap-3">
@@ -172,14 +195,34 @@ export default function AmbassadePage() {
                 <p className="text-xs text-muted-foreground">Lundi – Vendredi : 09h00 – 16h00</p>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <Mail className="w-5 h-5 text-gold mt-0.5 shrink-0" />
-              <div>
-                <p className="text-sm font-semibold text-foreground">Contact</p>
-                <p className="text-xs text-muted-foreground">ambassade.gabonrwanda@gmail.com</p>
-              </div>
-            </div>
           </div>
+
+          {/* Services disponibles */}
+          <div className="p-6 rounded-xl bg-card border border-border/50 space-y-4">
+            <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+              <Shield className="w-4 h-4 text-gold" />
+              Services disponibles
+            </h3>
+            <ul className="grid sm:grid-cols-2 gap-2">
+              {[
+                "Authentification & légalisation de documents",
+                "Actes : naissance, mariage (transcription), décès",
+                "Laissez-passer",
+                "Attestations : nationalité, célibat, vie/existence",
+                "Enregistrement et carte consulaire",
+                "Délivrance de visas (entrée unique ou multiple)",
+              ].map((s, i) => (
+                <li key={i} className="text-xs text-muted-foreground flex items-start gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="text-xs text-muted-foreground italic text-center">
+            N'hésitez pas à nous contacter ou à passer à l'Ambassade pour toute assistance administrative.
+          </p>
         </motion.section>
       </main>
     </div>
