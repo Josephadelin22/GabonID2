@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Flag, Stamp, Music, Scale, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import gabonCoatOfArms from "@/assets/gabon-coat-of-arms.png";
+import gabonSceau from "@/assets/gabon-sceau.png";
 
 const drapeauColors = [
   {
