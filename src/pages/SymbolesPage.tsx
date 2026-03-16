@@ -4,6 +4,7 @@ import { ArrowLeft, Flag, Stamp, Music, Scale, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import gabonCoatOfArms from "@/assets/gabon-coat-of-arms.png";
 import gabonSceau from "@/assets/gabon-sceau.png";
+import gabonArmoiries from "@/assets/gabon-armoiries.png";
 
 const drapeauColors = [
   {
@@ -303,6 +304,13 @@ Saluons la Patrie et chantons sans arrêt.`}
             <div className="relative rounded-2xl overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-primary/5" />
               <div className="relative p-6 sm:p-8 border border-border/50 rounded-2xl space-y-5">
+                <div className="flex justify-center mb-2">
+                  <img
+                    src={gabonArmoiries}
+                    alt="Armoiries de la République Gabonaise"
+                    className="w-48 h-48 sm:w-56 sm:h-56 object-contain"
+                  />
+                </div>
                 <p className="text-sm sm:text-base leading-relaxed text-foreground/90">
                   Adoptées le <span className="font-semibold text-foreground">15 juillet 1963</span>, les armoiries du Gabon furent dessinées par l'héraldiste et vexilologue suisse <span className="font-semibold text-foreground">Louis Mühlemann</span>, un des membres fondateurs de la Fédération internationale des associations vexillologiques (FIAV) et également dessinateur des armoiries de la République du Congo.
                 </p>
