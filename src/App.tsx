@@ -41,6 +41,9 @@ const App = () => (
                 <Route path="/sos" element={<SOSPage />} />
                 <Route path="/admin-auth" element={<AdminAuthPage />} />
                 <Route path="/admin-portal" element={<AdminPortal />} />
+                <Route path="/nomination" element={<NominationPage />} />
+                <Route path="/ambassade" element={<AmbassadePage />} />
+                <Route path="/services-ambassade" element={<ServicesPage />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>

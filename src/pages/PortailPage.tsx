@@ -75,11 +75,11 @@ const resources = [
 type NavSection = string;
 
 const ambassadeSubSections = [
-  { key: "nomination", href: "#nomination", label: "NOMINATION" },
-  { key: "ambassade-detail", href: "#ambassade", label: "L'AMBASSADE" },
-  { key: "services-amb", href: "#services", label: "LES SERVICES" },
-  { key: "anciens", href: "#ambassade", label: "LES ANCIENS AMBASSADEURS" },
-  { key: "audience", href: "#audience", label: "DEMANDE D'AUDIENCE" },
+  { key: "nomination", href: "/nomination", label: "NOMINATION", isRoute: true },
+  { key: "ambassade-detail", href: "/ambassade", label: "L'AMBASSADE", isRoute: true },
+  { key: "services-amb", href: "/services-ambassade", label: "LES SERVICES", isRoute: true },
+  { key: "anciens", href: "#ambassade", label: "LES ANCIENS AMBASSADEURS", isRoute: false },
+  { key: "audience", href: "#audience", label: "DEMANDE D'AUDIENCE", isRoute: false },
 ];
 
 const navSections: { key: NavSection; href: string; translationKey: string; hasDropdown?: boolean }[] = [
