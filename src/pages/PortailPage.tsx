@@ -83,9 +83,16 @@ const ambassadeSubSections = [
   { key: "visa", href: "https://evisa.dgdi.ga/", label: "DEMANDE DE VISA", isRoute: false, isExternal: true },
 ];
 
+const gabonSubSections = [
+  { key: "demande-visa", href: "https://evisa.dgdi.ga/", label: "DEMANDE DE VISA", isRoute: false, isExternal: true },
+  { key: "bienvenue", href: "#aller-gabon", label: "BIENVENUE AU GABON", isRoute: false },
+  { key: "symboles", href: "#aller-gabon", label: "SYMBOLES NATIONAUX", isRoute: false },
+  { key: "opportunites", href: "#aller-gabon", label: "OPPORTUNITÉS ET AFFAIRES", isRoute: false },
+];
+
 const navSections: { key: NavSection; href: string; translationKey: string; hasDropdown?: boolean }[] = [
   { key: "ambassade", href: "#ambassade", translationKey: "nav.ambassade", hasDropdown: true },
-  { key: "gabon", href: "#aller-gabon", translationKey: "nav.gabon" },
+  { key: "gabon", href: "#aller-gabon", translationKey: "nav.gabon", hasDropdown: true },
   { key: "services", href: "#services", translationKey: "nav.services" },
   { key: "actualites", href: "#actualites", translationKey: "nav.actualites" },
   { key: "ressources", href: "#ressources", translationKey: "nav.ressources" },
@@ -101,6 +108,7 @@ export default function PortailPage() {
   const { lang, setLang, t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [ambassadeDropdown, setAmbassadeDropdown] = useState(false);
+  const [gabonDropdown, setGabonDropdown] = useState(false);
   const [ideaText, setIdeaText] = useState("");
   const [ideaSent, setIdeaSent] = useState(false);
 
@@ -133,23 +141,29 @@ export default function PortailPage() {
 
             {/* Center Nav - desktop */}
             <nav className="hidden lg:flex items-center gap-0.5">
-              {navSections.map((item) =>
-                item.hasDropdown ? (
+              {navSections.map((item) => {
+                const isAmbassade = item.key === "ambassade";
+                const isGabon = item.key === "gabon";
+                const dropdownOpen = isAmbassade ? ambassadeDropdown : isGabon ? gabonDropdown : false;
+                const setDropdown = isAmbassade ? setAmbassadeDropdown : isGabon ? setGabonDropdown : () => {};
+                const subItems = isAmbassade ? ambassadeSubSections : isGabon ? gabonSubSections : [];
+
+                return item.hasDropdown ? (
                   <div
                     key={item.key}
                     className="relative"
-                    onMouseEnter={() => setAmbassadeDropdown(true)}
-                    onMouseLeave={() => setAmbassadeDropdown(false)}
+                    onMouseEnter={() => setDropdown(true)}
+                    onMouseLeave={() => setDropdown(false)}
                   >
                     <button
                       onClick={() => scrollTo(item.href)}
                       className="flex items-center gap-1 px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors"
                     >
                       {t(item.translationKey)}
-                      <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${ambassadeDropdown ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${dropdownOpen ? "rotate-180" : ""}`} />
                     </button>
                     <AnimatePresence>
-                      {ambassadeDropdown && (
+                      {dropdownOpen && (
                         <motion.div
                           initial={{ opacity: 0, y: -4 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -157,7 +171,7 @@ export default function PortailPage() {
                           transition={{ duration: 0.15 }}
                           className="absolute top-full left-0 mt-1 w-56 bg-background border border-border/60 rounded-lg shadow-xl overflow-hidden z-50"
                         >
-                          {ambassadeSubSections.map((sub) => (
+                          {subItems.map((sub) => (
                             <button
                               key={sub.key}
                               onClick={() => {
@@ -168,7 +182,7 @@ export default function PortailPage() {
                                 } else {
                                   scrollTo(sub.href);
                                 }
-                                setAmbassadeDropdown(false);
+                                setDropdown(false);
                               }}
                               className="block w-full text-left px-5 py-3 text-xs font-semibold tracking-wide text-muted-foreground hover:text-foreground hover:bg-gold/10 transition-colors border-b border-border/20 last:border-b-0"
                             >
@@ -187,8 +201,8 @@ export default function PortailPage() {
                   >
                     {t(item.translationKey)}
                   </button>
-                )
-              )}
+                );
+              })}
             </nav>
 
             {/* Right controls */}
@@ -255,15 +269,22 @@ export default function PortailPage() {
                 className="lg:hidden overflow-hidden border-t border-border/50"
               >
                 <div className="py-3 space-y-1">
-                  {navSections.map((item) => (
+                  {navSections.map((item) => {
+                    const isAmbassade = item.key === "ambassade";
+                    const isGabon = item.key === "gabon";
+                    const dropdownOpen = isAmbassade ? ambassadeDropdown : isGabon ? gabonDropdown : false;
+                    const toggleDropdown = isAmbassade ? () => setAmbassadeDropdown(!ambassadeDropdown) : isGabon ? () => setGabonDropdown(!gabonDropdown) : () => scrollTo(item.href);
+                    const subItems = isAmbassade ? ambassadeSubSections : isGabon ? gabonSubSections : [];
+
+                    return (
                     <div key={item.key}>
-                      <button onClick={() => item.hasDropdown ? setAmbassadeDropdown(!ambassadeDropdown) : scrollTo(item.href)} className="flex items-center justify-between w-full text-left px-4 py-3 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/30 rounded-lg">
+                      <button onClick={() => item.hasDropdown ? toggleDropdown() : scrollTo(item.href)} className="flex items-center justify-between w-full text-left px-4 py-3 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/30 rounded-lg">
                         {t(item.translationKey)}
-                        {item.hasDropdown && <ChevronDown className={`w-4 h-4 transition-transform ${ambassadeDropdown ? "rotate-180" : ""}`} />}
+                        {item.hasDropdown && <ChevronDown className={`w-4 h-4 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />}
                       </button>
-                      {item.hasDropdown && ambassadeDropdown && (
+                      {item.hasDropdown && dropdownOpen && (
                         <div className="ml-4 border-l-2 border-gold/30 pl-2 space-y-0.5">
-                          {ambassadeSubSections.map((sub) => (
+                          {subItems.map((sub) => (
                             <button key={sub.key} onClick={() => { if ((sub as any).isExternal) { window.open(sub.href, "_blank", "noopener,noreferrer"); } else if (sub.isRoute) { navigate(sub.href); } else { scrollTo(sub.href); } setMenuOpen(false); }} className="block w-full text-left px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-gold/10 rounded-lg">
                               {sub.label}
                             </button>
@@ -271,7 +292,8 @@ export default function PortailPage() {
                         </div>
                       )}
                     </div>
-                  ))}
+                    );
+                  })}
                   {/* Mobile language + CTA */}
                   <div className="flex items-center gap-2 px-4 pt-3 border-t border-border/30">
                     <div className="flex items-center rounded-full glass-card p-0.5 gap-0.5">
