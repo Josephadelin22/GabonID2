@@ -429,7 +429,7 @@ export default function PortailPage() {
             <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">{t("ambassade.title")}</h2>
           </div>
 
-          {/* Ambassador Presentation */}
+          {/* Représentation au service de la Nation */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -442,8 +442,8 @@ export default function PortailPage() {
                 {/* Portrait */}
                 <div className="md:col-span-1 flex items-center justify-center p-8 bg-gradient-to-br from-primary/5 to-gold/5">
                   <div className="relative">
-                    <div className="w-48 h-48 md:w-56 md:h-56 rounded-2xl overflow-hidden shadow-xl border-4 border-gold/20">
-                      <img src={ambassadorPortrait} alt="Son Excellence l'Ambassadeur" className="w-full h-full object-cover" />
+                    <div className="w-48 h-48 md:w-56 md:h-64 rounded-2xl overflow-hidden shadow-xl border-4 border-gold/20">
+                      <img src={ambassadorPortrait} alt="Son Excellence Dr. Sylver Aboubakar MINKO MI-NSEME" className="w-full h-full object-cover" />
                     </div>
                     <div className="absolute -bottom-3 -right-3 w-14 h-14 rounded-xl bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center shadow-lg">
                       <img src={gabonCoatOfArms} alt="" className="w-10 h-10 object-contain" />
@@ -451,12 +451,12 @@ export default function PortailPage() {
                   </div>
                 </div>
 
-                {/* Bio */}
+                {/* Bio courte */}
                 <div className="md:col-span-2 p-8 md:p-10 space-y-5">
                   <div className="space-y-1">
-                    <p className="text-xs font-medium text-gold tracking-widest uppercase">Le Mot de l'Ambassadeur</p>
+                    <p className="text-xs font-medium text-gold tracking-widest uppercase">Représentation au service de la Nation</p>
                     <h3 className="text-xl md:text-2xl font-serif font-bold text-gold-gradient">
-                      Son Excellence Monsieur Joseph BOUSSAMBA
+                      S.E. Docteur Sylver Aboubakar MINKO MI-NSEME
                     </h3>
                     <p className="text-sm text-muted-foreground font-medium">
                       Ambassadeur Haut Représentant de la République Gabonaise auprès de la République du Rwanda
@@ -465,14 +465,15 @@ export default function PortailPage() {
 
                   <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
                     <p>
-                      L'Ambassade de la République Gabonaise à Kigali a l'honneur de vous accueillir sur son portail officiel. 
-                      Notre mission est de renforcer les liens fraternels entre le Gabon et le Rwanda, tout en offrant 
-                      des services consulaires modernes et efficaces à nos compatriotes.
+                      Docteur en Linguistique et Sémiologie de l'Arabe (Université Lumière Lyon II, 2003), 
+                      né à Mitzic au nord du Gabon, S.E. Dr. MINKO MI-NSEME est un diplomate chevronné 
+                      au service de la République depuis plus de deux décennies.
                     </p>
                     <p>
-                      Au carrefour de l'Afrique Centrale et de l'Est, nos deux nations partagent une vision commune 
-                      de progrès, d'innovation et de solidarité africaine. Cette représentation diplomatique œuvre 
-                      quotidiennement pour la protection des intérêts gabonais et le rayonnement de notre pays.
+                      Polyglotte (Français, Arabe, Anglais, Fang), il a servi en tant qu'Ambassadeur 
+                      Extraordinaire et Plénipotentiaire près le Togo, le Bénin et le Ghana (2012-2019), 
+                      puis Ambassadeur Haut Représentant près le Royaume du Maroc (depuis 2019), 
+                      avant d'être nommé à Kigali.
                     </p>
                   </div>
 
@@ -489,6 +490,97 @@ export default function PortailPage() {
                   </div>
                 </div>
               </div>
+            </div>
+          </motion.div>
+
+          {/* ─── NOMINATION ─── */}
+          <motion.div
+            id="nomination"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-16"
+          >
+            <div className="glass-card rounded-2xl p-8 md:p-10 space-y-8">
+              <div className="text-center space-y-2">
+                <p className="text-xs font-medium text-gold tracking-widest uppercase">Nomination</p>
+                <h3 className="text-xl md:text-2xl font-serif font-bold text-foreground">
+                  Biographie de S.E. Dr. Sylver Aboubakar MINKO MI-NSEME
+                </h3>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-8">
+                {/* Parcours académique */}
+                <div className="space-y-4">
+                  <h4 className="font-serif font-bold text-foreground flex items-center gap-2">
+                    <GraduationCap className="w-5 h-5 text-gold" /> Parcours Académique
+                  </h4>
+                  <div className="space-y-3 text-sm text-muted-foreground leading-relaxed border-l-2 border-gold/30 pl-4">
+                    <p>Naissance à <strong className="text-foreground">Mitzic</strong> (nord du Gabon), le 31 Décembre 1967.</p>
+                    <p>Études primaires et secondaires à l'École publique de Kango et au Lycée d'État de l'Estuaire (LEE) à Libreville, puis en Arabie Saoudite : <strong className="text-foreground">Bac Arabe (1990)</strong> à l'Institut Secondaire de l'Université Islamique de Médine.</p>
+                    <p><strong className="text-foreground">Université Lumière Lyon II (France) :</strong></p>
+                    <ul className="list-disc list-inside space-y-1 ml-2">
+                      <li>Licence (1994) et Maîtrise (1995) en Langue et Culture Étrangères (Arabe)</li>
+                      <li>DEA en Langue et Culture Étrangères (1996)</li>
+                      <li><strong className="text-foreground">Doctorat en Linguistique et Sémiologie de l'Arabe (2003)</strong></li>
+                    </ul>
+                    <p>2003-2004 : Stage Post-doctoral de l'AUF à l'Université de la Manouba, Tunis (Tunisie).</p>
+                    <p>Depuis 2004 : Enseignant permanent à l'<strong className="text-foreground">Université Omar BONGO</strong>, Département d'Études Ibériques et Latino-Américaines (FLSH).</p>
+                  </div>
+                </div>
+
+                {/* Fonctions occupées */}
+                <div className="space-y-4">
+                  <h4 className="font-serif font-bold text-foreground flex items-center gap-2">
+                    <Briefcase className="w-5 h-5 text-gold" /> Fonctions Occupées
+                  </h4>
+                  <div className="space-y-3 text-sm text-muted-foreground leading-relaxed border-l-2 border-gold/30 pl-4">
+                    <p><strong className="text-foreground">2005-2007 :</strong> Vice-président du Conseil Supérieur des Affaires Islamiques du Gabon (CSAIG), chargé des Affaires Académiques</p>
+                    <p><strong className="text-foreground">2006-2009 :</strong> Chargé de mission du Ministre de la Défense Nationale</p>
+                    <p><strong className="text-foreground">2007-2009 :</strong> Secrétaire Général du CSAIG</p>
+                    <p><strong className="text-foreground">Avril 2008 - Oct. 2009 :</strong> Chef de Division des Affaires Économiques et Financières Internationales (Ministère des Affaires Étrangères)</p>
+                    <p><strong className="text-foreground">Oct. 2009 - Juin 2012 :</strong> Directeur Général Adjoint du Protocole d'État</p>
+                    <p><strong className="text-foreground">Juin 2012 - Fév. 2019 :</strong> Ambassadeur Extraordinaire et Plénipotentiaire près la République Togolaise, la République du Bénin et le Ghana</p>
+                    <p><strong className="text-foreground">Depuis Fév. 2019 :</strong> Ambassadeur Haut Représentant près le Royaume du Maroc</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Traduction & Interprétariat */}
+              <div className="space-y-4">
+                <h4 className="font-serif font-bold text-foreground flex items-center gap-2">
+                  <Globe2 className="w-5 h-5 text-gold" /> Traduction & Interprétariat (Arabe – Français)
+                </h4>
+                <div className="text-sm text-muted-foreground leading-relaxed border-l-2 border-emerald/30 pl-4">
+                  <p>
+                    En parallèle de ses fonctions académiques, Dr. MINKO MI-NSEME a exercé la traduction et l'interprétariat 
+                    pour le compte de l'Assemblée Nationale Gabonaise, l'Ambassade du Royaume d'Arabie Saoudite au Gabon, 
+                    la Présidence de la République (investiture de janvier 2006), le Ministère des Affaires Étrangères 
+                    (Groupe de Contact Tchad-Soudan, Sommet CEN-SAD à Cotonou en 2008), 
+                    le Ministère de la Défense Nationale et le CSAIG (2005-2009).
+                  </p>
+                </div>
+              </div>
+
+              {/* Distinctions */}
+              <div className="space-y-4">
+                <h4 className="font-serif font-bold text-foreground flex items-center gap-2">
+                  <Shield className="w-5 h-5 text-gold" /> Distinctions Honorifiques
+                </h4>
+                <div className="flex flex-wrap gap-3">
+                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/10 text-gold text-sm font-medium">
+                    ⭐ Officier de l'Étoile Équatoriale
+                  </div>
+                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-foreground text-sm font-medium">
+                    🐆 Chevalier de l'Ordre Militaire de la Panthère Noire
+                  </div>
+                </div>
+              </div>
+
+              {/* Infos personnelles */}
+              <p className="text-sm text-muted-foreground italic border-t border-border/50 pt-4">
+                Marié et père de famille, il parle couramment le Français, l'Arabe, l'Anglais et le Fang (langue maternelle).
+              </p>
             </div>
           </motion.div>
 
