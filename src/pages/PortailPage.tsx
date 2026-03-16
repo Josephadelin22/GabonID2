@@ -269,15 +269,22 @@ export default function PortailPage() {
                 className="lg:hidden overflow-hidden border-t border-border/50"
               >
                 <div className="py-3 space-y-1">
-                  {navSections.map((item) => (
+                  {navSections.map((item) => {
+                    const isAmbassade = item.key === "ambassade";
+                    const isGabon = item.key === "gabon";
+                    const dropdownOpen = isAmbassade ? ambassadeDropdown : isGabon ? gabonDropdown : false;
+                    const toggleDropdown = isAmbassade ? () => setAmbassadeDropdown(!ambassadeDropdown) : isGabon ? () => setGabonDropdown(!gabonDropdown) : () => scrollTo(item.href);
+                    const subItems = isAmbassade ? ambassadeSubSections : isGabon ? gabonSubSections : [];
+
+                    return (
                     <div key={item.key}>
-                      <button onClick={() => item.hasDropdown ? setAmbassadeDropdown(!ambassadeDropdown) : scrollTo(item.href)} className="flex items-center justify-between w-full text-left px-4 py-3 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/30 rounded-lg">
+                      <button onClick={() => item.hasDropdown ? toggleDropdown() : scrollTo(item.href)} className="flex items-center justify-between w-full text-left px-4 py-3 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/30 rounded-lg">
                         {t(item.translationKey)}
-                        {item.hasDropdown && <ChevronDown className={`w-4 h-4 transition-transform ${ambassadeDropdown ? "rotate-180" : ""}`} />}
+                        {item.hasDropdown && <ChevronDown className={`w-4 h-4 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />}
                       </button>
-                      {item.hasDropdown && ambassadeDropdown && (
+                      {item.hasDropdown && dropdownOpen && (
                         <div className="ml-4 border-l-2 border-gold/30 pl-2 space-y-0.5">
-                          {ambassadeSubSections.map((sub) => (
+                          {subItems.map((sub) => (
                             <button key={sub.key} onClick={() => { if ((sub as any).isExternal) { window.open(sub.href, "_blank", "noopener,noreferrer"); } else if (sub.isRoute) { navigate(sub.href); } else { scrollTo(sub.href); } setMenuOpen(false); }} className="block w-full text-left px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-gold/10 rounded-lg">
                               {sub.label}
                             </button>
@@ -285,7 +292,8 @@ export default function PortailPage() {
                         </div>
                       )}
                     </div>
-                  ))}
+                    );
+                  })}
                   {/* Mobile language + CTA */}
                   <div className="flex items-center gap-2 px-4 pt-3 border-t border-border/30">
                     <div className="flex items-center rounded-full glass-card p-0.5 gap-0.5">
