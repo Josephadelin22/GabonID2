@@ -75,11 +75,11 @@ const resources = [
 type NavSection = string;
 
 const ambassadeSubSections = [
-  { key: "nomination", href: "#nomination", label: "NOMINATION" },
-  { key: "ambassade-detail", href: "#ambassade", label: "L'AMBASSADE" },
-  { key: "services-amb", href: "#services", label: "LES SERVICES" },
-  { key: "anciens", href: "#ambassade", label: "LES ANCIENS AMBASSADEURS" },
-  { key: "audience", href: "#audience", label: "DEMANDE D'AUDIENCE" },
+  { key: "nomination", href: "/nomination", label: "NOMINATION", isRoute: true },
+  { key: "ambassade-detail", href: "/ambassade", label: "L'AMBASSADE", isRoute: true },
+  { key: "services-amb", href: "/services-ambassade", label: "LES SERVICES", isRoute: true },
+  { key: "anciens", href: "#ambassade", label: "LES ANCIENS AMBASSADEURS", isRoute: false },
+  { key: "audience", href: "#audience", label: "DEMANDE D'AUDIENCE", isRoute: false },
 ];
 
 const navSections: { key: NavSection; href: string; translationKey: string; hasDropdown?: boolean }[] = [
@@ -159,7 +159,14 @@ export default function PortailPage() {
                           {ambassadeSubSections.map((sub) => (
                             <button
                               key={sub.key}
-                              onClick={() => { scrollTo(sub.href); setAmbassadeDropdown(false); }}
+                              onClick={() => {
+                                if (sub.isRoute) {
+                                  navigate(sub.href);
+                                } else {
+                                  scrollTo(sub.href);
+                                }
+                                setAmbassadeDropdown(false);
+                              }}
                               className="block w-full text-left px-5 py-3 text-xs font-semibold tracking-wide text-muted-foreground hover:text-foreground hover:bg-gold/10 transition-colors border-b border-border/20 last:border-b-0"
                             >
                               {sub.label}
@@ -254,7 +261,7 @@ export default function PortailPage() {
                       {item.hasDropdown && ambassadeDropdown && (
                         <div className="ml-4 border-l-2 border-gold/30 pl-2 space-y-0.5">
                           {ambassadeSubSections.map((sub) => (
-                            <button key={sub.key} onClick={() => scrollTo(sub.href)} className="block w-full text-left px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-gold/10 rounded-lg">
+                            <button key={sub.key} onClick={() => { if (sub.isRoute) { navigate(sub.href); } else { scrollTo(sub.href); } setMenuOpen(false); }} className="block w-full text-left px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-gold/10 rounded-lg">
                               {sub.label}
                             </button>
                           ))}
