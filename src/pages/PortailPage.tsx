@@ -159,7 +159,14 @@ export default function PortailPage() {
                           {ambassadeSubSections.map((sub) => (
                             <button
                               key={sub.key}
-                              onClick={() => { scrollTo(sub.href); setAmbassadeDropdown(false); }}
+                              onClick={() => {
+                                if (sub.isRoute) {
+                                  navigate(sub.href);
+                                } else {
+                                  scrollTo(sub.href);
+                                }
+                                setAmbassadeDropdown(false);
+                              }}
                               className="block w-full text-left px-5 py-3 text-xs font-semibold tracking-wide text-muted-foreground hover:text-foreground hover:bg-gold/10 transition-colors border-b border-border/20 last:border-b-0"
                             >
                               {sub.label}
