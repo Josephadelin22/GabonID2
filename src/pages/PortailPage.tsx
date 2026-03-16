@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import gabonCoatOfArms from "@/assets/gabon-coat-of-arms.png";
+import ambassadorPortrait from "@/assets/ambassador-portrait.jpg";
 import {
   ArrowRight,
   GraduationCap,
