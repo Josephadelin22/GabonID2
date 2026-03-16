@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, Flag, Stamp, Music, Scale } from "lucide-react";
+import { ArrowLeft, Flag, Stamp, Music, Scale, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import gabonCoatOfArms from "@/assets/gabon-coat-of-arms.png";
 
@@ -261,6 +261,83 @@ Saluons la Patrie et chantons sans arrêt.`}
                   </div>
                 </motion.div>
               ))}
+            </div>
+          </motion.section>
+        </div>
+
+        {/* ═══════════════════════════════════════════ */}
+        {/* BLOC 3 : Les Armoiries                     */}
+        {/* ═══════════════════════════════════════════ */}
+        <div className="space-y-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-center space-y-3"
+          >
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground">
+              Les Armoiries
+            </h2>
+            <div className="h-1 w-20 mx-auto rounded-full bg-gradient-to-r from-emerald via-jaune to-primary" />
+          </motion.div>
+
+          <motion.section
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="space-y-6"
+          >
+            <h3 className="text-xl md:text-2xl font-serif font-semibold text-foreground flex items-center gap-3">
+              <Shield className="w-5 h-5 text-gold" />
+              Les Armoiries de la République Gabonaise
+            </h3>
+
+            <div className="relative rounded-2xl overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-primary/5" />
+              <div className="relative p-6 sm:p-8 border border-border/50 rounded-2xl space-y-5">
+                <p className="text-sm sm:text-base leading-relaxed text-foreground/90">
+                  Adoptées le <span className="font-semibold text-foreground">15 juillet 1963</span>, les armoiries du Gabon furent dessinées par l'héraldiste et vexilologue suisse <span className="font-semibold text-foreground">Louis Mühlemann</span>, un des membres fondateurs de la Fédération internationale des associations vexillologiques (FIAV) et également dessinateur des armoiries de la République du Congo.
+                </p>
+
+                <p className="text-sm sm:text-base leading-relaxed text-foreground/90">
+                  D'or, à la nef de sable équipée du même, au pavillon du Gabon, tiercé en fasce de sinople, d'or et d'azur, navigant sur une mer d'azur ; au chef de sinople, chargé de trois besants d'or.
+                </p>
+
+                <div className="grid gap-3 sm:gap-4">
+                  {[
+                    { label: "Les émaux", text: "Représentent la forêt équatoriale (sinople), le soleil (or) et l'océan (azur)." },
+                    { label: "Les besants d'or", text: "Montrent l'abondance minérale du pays." },
+                    { label: "La nef (navire)", text: "Représente le Gabon qui part en direction d'un avenir meilleur." },
+                    { label: "Les deux panthères noires", text: "Tiennent l'écu et symbolisent la vigilance et la valeur du président qui protège la nation." },
+                    { label: "L'okoumé", text: "L'écu est posé sur un arbre, l'okoumé, symbolisant le commerce du bois." },
+                  ].map((item, i) => (
+                    <motion.div
+                      key={item.label}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.4, delay: 0.2 + i * 0.08 }}
+                      className="flex gap-3 items-start p-3 sm:p-4 rounded-xl bg-muted/50 border border-border/30"
+                    >
+                      <div className="flex-shrink-0 w-2 h-2 mt-2 rounded-full bg-gold" />
+                      <p className="text-sm text-foreground/90 leading-relaxed">
+                        <span className="font-semibold text-foreground">{item.label} :</span> {item.text}
+                      </p>
+                    </motion.div>
+                  ))}
+                </div>
+
+                <div className="pt-4 space-y-3">
+                  <div className="p-4 rounded-xl bg-gold/5 border border-gold/20 text-center">
+                    <p className="text-xs font-bold uppercase tracking-widest text-gold mb-1">Devise officielle</p>
+                    <p className="text-lg sm:text-xl font-serif font-bold text-gold">« UNION, TRAVAIL, JUSTICE »</p>
+                  </div>
+                  <div className="p-4 rounded-xl bg-primary/5 border border-primary/20 text-center">
+                    <p className="text-xs font-bold uppercase tracking-widest text-primary mb-1">Cri</p>
+                    <p className="text-lg sm:text-xl font-serif font-bold text-primary">« UNITI PROGREDIEMUR »</p>
+                    <p className="text-xs text-muted-foreground mt-1 italic">En latin : « Unis, nous allons de l'avant »</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </motion.section>
         </div>
