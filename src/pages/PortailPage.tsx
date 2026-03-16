@@ -74,8 +74,16 @@ const resources = [
 
 type NavSection = string;
 
-const navSections: { key: NavSection; href: string; translationKey: string }[] = [
-  { key: "ambassade", href: "#ambassade", translationKey: "nav.ambassade" },
+const ambassadeSubSections = [
+  { key: "nomination", href: "#ambassade", label: "NOMINATION" },
+  { key: "ambassade-detail", href: "#ambassade", label: "L'AMBASSADE" },
+  { key: "services-amb", href: "#services", label: "LES SERVICES" },
+  { key: "anciens", href: "#ambassade", label: "LES ANCIENS AMBASSADEURS" },
+  { key: "audience", href: "#audience", label: "DEMANDE D'AUDIENCE" },
+];
+
+const navSections: { key: NavSection; href: string; translationKey: string; hasDropdown?: boolean }[] = [
+  { key: "ambassade", href: "#ambassade", translationKey: "nav.ambassade", hasDropdown: true },
   { key: "gabon", href: "#aller-gabon", translationKey: "nav.gabon" },
   { key: "services", href: "#services", translationKey: "nav.services" },
   { key: "actualites", href: "#actualites", translationKey: "nav.actualites" },
@@ -91,6 +99,7 @@ export default function PortailPage() {
   const { theme, toggleTheme } = useTheme();
   const { lang, setLang, t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [ambassadeDropdown, setAmbassadeDropdown] = useState(false);
   const [ideaText, setIdeaText] = useState("");
   const [ideaSent, setIdeaSent] = useState(false);
 
@@ -123,15 +132,53 @@ export default function PortailPage() {
 
             {/* Center Nav - desktop */}
             <nav className="hidden lg:flex items-center gap-0.5">
-              {navSections.map((item) => (
-                <button
-                  key={item.key}
-                  onClick={() => scrollTo(item.href)}
-                  className="px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors"
-                >
-                  {t(item.translationKey)}
-                </button>
-              ))}
+              {navSections.map((item) =>
+                item.hasDropdown ? (
+                  <div
+                    key={item.key}
+                    className="relative"
+                    onMouseEnter={() => setAmbassadeDropdown(true)}
+                    onMouseLeave={() => setAmbassadeDropdown(false)}
+                  >
+                    <button
+                      onClick={() => scrollTo(item.href)}
+                      className="flex items-center gap-1 px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors"
+                    >
+                      {t(item.translationKey)}
+                      <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${ambassadeDropdown ? "rotate-180" : ""}`} />
+                    </button>
+                    <AnimatePresence>
+                      {ambassadeDropdown && (
+                        <motion.div
+                          initial={{ opacity: 0, y: -4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.15 }}
+                          className="absolute top-full left-0 mt-1 w-56 bg-background border border-border/60 rounded-lg shadow-xl overflow-hidden z-50"
+                        >
+                          {ambassadeSubSections.map((sub) => (
+                            <button
+                              key={sub.key}
+                              onClick={() => { scrollTo(sub.href); setAmbassadeDropdown(false); }}
+                              className="block w-full text-left px-5 py-3 text-xs font-semibold tracking-wide text-muted-foreground hover:text-foreground hover:bg-gold/10 transition-colors border-b border-border/20 last:border-b-0"
+                            >
+                              {sub.label}
+                            </button>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ) : (
+                  <button
+                    key={item.key}
+                    onClick={() => scrollTo(item.href)}
+                    className="px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors"
+                  >
+                    {t(item.translationKey)}
+                  </button>
+                )
+              )}
             </nav>
 
             {/* Right controls */}
@@ -199,9 +246,21 @@ export default function PortailPage() {
               >
                 <div className="py-3 space-y-1">
                   {navSections.map((item) => (
-                    <button key={item.key} onClick={() => scrollTo(item.href)} className="block w-full text-left px-4 py-3 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/30 rounded-lg">
-                      {t(item.translationKey)}
-                    </button>
+                    <div key={item.key}>
+                      <button onClick={() => item.hasDropdown ? setAmbassadeDropdown(!ambassadeDropdown) : scrollTo(item.href)} className="flex items-center justify-between w-full text-left px-4 py-3 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/30 rounded-lg">
+                        {t(item.translationKey)}
+                        {item.hasDropdown && <ChevronDown className={`w-4 h-4 transition-transform ${ambassadeDropdown ? "rotate-180" : ""}`} />}
+                      </button>
+                      {item.hasDropdown && ambassadeDropdown && (
+                        <div className="ml-4 border-l-2 border-gold/30 pl-2 space-y-0.5">
+                          {ambassadeSubSections.map((sub) => (
+                            <button key={sub.key} onClick={() => scrollTo(sub.href)} className="block w-full text-left px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-gold/10 rounded-lg">
+                              {sub.label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   ))}
                   {/* Mobile language + CTA */}
                   <div className="flex items-center gap-2 px-4 pt-3 border-t border-border/30">
