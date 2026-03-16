@@ -261,7 +261,7 @@ export default function PortailPage() {
                       {item.hasDropdown && ambassadeDropdown && (
                         <div className="ml-4 border-l-2 border-gold/30 pl-2 space-y-0.5">
                           {ambassadeSubSections.map((sub) => (
-                            <button key={sub.key} onClick={() => scrollTo(sub.href)} className="block w-full text-left px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-gold/10 rounded-lg">
+                            <button key={sub.key} onClick={() => { if (sub.isRoute) { navigate(sub.href); } else { scrollTo(sub.href); } setMenuOpen(false); }} className="block w-full text-left px-4 py-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-gold/10 rounded-lg">
                               {sub.label}
                             </button>
                           ))}
