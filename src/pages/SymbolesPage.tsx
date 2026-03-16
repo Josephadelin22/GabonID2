@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, Flag, Stamp, Music, Scale } from "lucide-react";
+import { ArrowLeft, Flag, Stamp, Music, Scale, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import gabonCoatOfArms from "@/assets/gabon-coat-of-arms.png";
 
