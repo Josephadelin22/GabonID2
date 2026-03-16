@@ -20,6 +20,7 @@ import AmbassadePage from "./pages/AmbassadePage";
 import ServicesPage from "./pages/ServicesPage";
 import GabonPage from "./pages/GabonPage";
 import SymbolesPage from "./pages/SymbolesPage";
+import OpportunitesPage from "./pages/OpportunitesPage";
 import NotFound from "./pages/NotFound";
 
 
