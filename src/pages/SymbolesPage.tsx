@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Flag, Stamp, Music, Scale, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import gabonCoatOfArms from "@/assets/gabon-coat-of-arms.png";
+import gabonSceau from "@/assets/gabon-sceau.png";
 
 const drapeauColors = [
   {
@@ -110,13 +111,20 @@ export default function SymbolesPage() {
 
           <div className="relative rounded-2xl overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-primary/5" />
-            <div className="relative p-6 sm:p-8 border border-border/50 rounded-2xl space-y-4">
-              <p className="text-sm sm:text-base leading-relaxed text-foreground/90">
-                Le sceau de la République gabonaise est une <span className="font-semibold text-gold">« Maternité Allaitant »</span>, c'est-à-dire une mère qui allaite son enfant. La mère représente la République, l'État Gabonais qui nourrit ses enfants, les protège, les soigne, les éduque et veille en permanence sur leur bonheur.
-              </p>
-              <p className="text-sm sm:text-base leading-relaxed text-foreground/90">
-                L'enfant représente chacun d'entre nous, membre d'une famille, la nation gabonaise à qui nous devons respect, obéissance et amour.
-              </p>
+            <div className="relative p-6 sm:p-8 border border-border/50 rounded-2xl flex flex-col sm:flex-row gap-6 items-center">
+              <img
+                src={gabonSceau}
+                alt="Sceau de la République Gabonaise"
+                className="w-40 h-40 sm:w-48 sm:h-48 object-contain rounded-xl flex-shrink-0"
+              />
+              <div className="space-y-4">
+                <p className="text-sm sm:text-base leading-relaxed text-foreground/90">
+                  Le sceau de la République gabonaise est une <span className="font-semibold text-gold">« Maternité Allaitant »</span>, c'est-à-dire une mère qui allaite son enfant. La mère représente la République, l'État Gabonais qui nourrit ses enfants, les protège, les soigne, les éduque et veille en permanence sur leur bonheur.
+                </p>
+                <p className="text-sm sm:text-base leading-relaxed text-foreground/90">
+                  L'enfant représente chacun d'entre nous, membre d'une famille, la nation gabonaise à qui nous devons respect, obéissance et amour.
+                </p>
+              </div>
             </div>
           </div>
         </motion.section>
