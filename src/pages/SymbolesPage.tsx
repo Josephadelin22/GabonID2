@@ -41,19 +41,22 @@ export default function SymbolesPage() {
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 py-12 space-y-16">
-        {/* Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center space-y-3"
-        >
-          <h1 className="text-3xl md:text-4xl font-serif font-bold text-foreground">
-            Le Drapeau et le Sceau
-          </h1>
-          <div className="h-1 w-20 mx-auto rounded-full bg-gradient-to-r from-emerald via-jaune to-primary" />
-        </motion.div>
+      <main className="max-w-5xl mx-auto px-4 py-12 space-y-20">
+        {/* ═══════════════════════════════════════════ */}
+        {/* BLOC 1 : Le Drapeau et le Sceau            */}
+        {/* ═══════════════════════════════════════════ */}
+        <div className="space-y-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-center space-y-3"
+          >
+            <h1 className="text-3xl md:text-4xl font-serif font-bold text-foreground">
+              Le Drapeau et le Sceau
+            </h1>
+            <div className="h-1 w-20 mx-auto rounded-full bg-gradient-to-r from-emerald via-jaune to-primary" />
+          </motion.div>
 
         {/* Le Drapeau */}
         <motion.section
