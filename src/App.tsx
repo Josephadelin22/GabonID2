@@ -18,6 +18,7 @@ import AdminPortal from "./pages/AdminPortal";
 import NominationPage from "./pages/NominationPage";
 import AmbassadePage from "./pages/AmbassadePage";
 import ServicesPage from "./pages/ServicesPage";
+import GabonPage from "./pages/GabonPage";
 import NotFound from "./pages/NotFound";
 
 
