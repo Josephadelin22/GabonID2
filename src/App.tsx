@@ -15,6 +15,9 @@ import PaymentPage from "./pages/PaymentPage";
 import SOSPage from "./pages/SOSPage";
 import AdminAuthPage from "./pages/AdminAuthPage";
 import AdminPortal from "./pages/AdminPortal";
+import NominationPage from "./pages/NominationPage";
+import AmbassadePage from "./pages/AmbassadePage";
+import ServicesPage from "./pages/ServicesPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
