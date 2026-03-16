@@ -18,6 +18,7 @@ import AdminPortal from "./pages/AdminPortal";
 import NominationPage from "./pages/NominationPage";
 import AmbassadePage from "./pages/AmbassadePage";
 import ServicesPage from "./pages/ServicesPage";
+import VisaPage from "./pages/VisaPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
