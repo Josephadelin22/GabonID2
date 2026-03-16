@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Building2, Cpu, Zap, Truck, Palmtree, Fuel, Droplets, Wheat, Mountain, TreePine, TrendingUp, Landmark, Award, Factory } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/hooks/useTheme";
+import gabonInvestissement from "@/assets/gabon-investissement.png";
 
 const sectors = [
   { icon: Building2, label: "Infrastructures et BTP" },
@@ -83,13 +84,13 @@ export default function OpportunitesPage() {
               </p>
             </div>
 
-            {/* Image placeholder */}
+            {/* Image */}
             <div className="w-full lg:w-[400px] shrink-0">
-              <div className="aspect-[4/3] rounded-xl border-2 border-dashed border-border bg-muted/30 flex items-center justify-center">
-                <span className="text-muted-foreground text-sm text-center px-4">
-                  Image illustrative à venir
-                </span>
-              </div>
+              <img
+                src={gabonInvestissement}
+                alt="Vue aérienne de Libreville, Gabon"
+                className="aspect-[4/3] w-full rounded-xl object-cover shadow-lg"
+              />
             </div>
           </div>
 
