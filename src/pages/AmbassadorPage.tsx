@@ -102,8 +102,8 @@ export default function AmbassadorPage() {
         <div className="flex-1 flex items-center gap-3">
           <GabonLogo size="sm" showText={false} />
           <div>
-            <h1 className="text-lg font-serif font-bold text-foreground">Portail Ambassadeur</h1>
-            <p className="text-xs text-jaune">Ambassade du Gabon - Kigali</p>
+            <h1 className="text-lg font-serif font-bold text-foreground">Portail Haut-Commissaire</h1>
+            <p className="text-xs text-jaune">Haut-Commissariat du Gabon - Kigali</p>
           </div>
         </div>
         <Button variant="outline" size="sm" className="border-gold/30" onClick={() => setShowAuditLog(true)}>
