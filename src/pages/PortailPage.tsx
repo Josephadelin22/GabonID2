@@ -38,6 +38,7 @@ import {
   Calendar,
 } from "lucide-react";
 import { PunuMaskIcon, KotaReliquaryIcon, IntoreShieldIcon, WisdomSpearIcon } from "@/components/icons";
+import EmbassyContactCard, { EMBASSY_CONTACT } from "@/components/EmbassyContactCard";
 import { useTheme } from "@/hooks/useTheme";
 import { useLanguage, Language } from "@/hooks/useLanguage";
 
@@ -536,9 +537,9 @@ export default function PortailPage() {
               </p>
               <div className="space-y-4">
                 {[
-                  { icon: MapPin, label: t("ambassade.address"), value: "KG 7 Ave, Kigali, Rwanda" },
-                  { icon: Phone, label: t("ambassade.phone"), value: "+250 788 XXX XXX" },
-                  { icon: Mail, label: "Email", value: "ambassade.gabon@gov.ga" },
+                  { icon: MapPin, label: t("ambassade.address"), value: EMBASSY_CONTACT.address + ", " + EMBASSY_CONTACT.country },
+                  { icon: Phone, label: t("ambassade.phone"), value: EMBASSY_CONTACT.phone },
+                  { icon: Mail, label: "Email", value: EMBASSY_CONTACT.email },
                 ].map((item) => (
                   <div key={item.label} className="flex items-start gap-3">
                     <item.icon className="w-5 h-5 text-gold mt-0.5" />
@@ -739,28 +740,7 @@ export default function PortailPage() {
             </motion.div>
 
             {/* Map / info */}
-            <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="glass-card rounded-2xl p-6 space-y-6">
-              <div className="w-full h-48 rounded-xl bg-muted/30 border border-border/30 flex items-center justify-center relative overflow-hidden">
-                <div className="absolute inset-0 imigongo-pattern opacity-30" />
-                <div className="relative z-10 text-center space-y-2">
-                  <MapPin className="w-8 h-8 text-gold mx-auto" />
-                  <p className="text-sm font-medium text-foreground">KG 7 Ave, Kigali</p>
-                  <p className="text-xs text-muted-foreground">Rwanda</p>
-                </div>
-              </div>
-              <div className="space-y-3">
-                {[
-                  { icon: Phone, value: "+250 788 XXX XXX" },
-                  { icon: Mail, value: "ambassade.gabon@gov.ga" },
-                  { icon: Clock, value: "Lun-Ven: 08h00 - 16h00" },
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
-                    <item.icon className="w-4 h-4 text-gold" />
-                    {item.value}
-                  </div>
-                ))}
-              </div>
-            </motion.div>
+            <EmbassyContactCard variant="full" />
           </div>
         </div>
       </section>
@@ -788,11 +768,7 @@ export default function PortailPage() {
             </div>
             <div>
               <h4 className="font-serif font-bold text-sm text-foreground mb-3">Contact</h4>
-              <div className="space-y-2 text-xs text-muted-foreground">
-                <p>KG 7 Ave, Kigali, Rwanda</p>
-                <p>+250 788 XXX XXX</p>
-                <p>ambassade.gabon@gov.ga</p>
-              </div>
+              <EmbassyContactCard variant="inline" />
             </div>
             <div>
               <h4 className="font-serif font-bold text-sm text-foreground mb-3">{t("footer.emergency")}</h4>
