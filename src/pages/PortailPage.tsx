@@ -38,6 +38,7 @@ import {
   Calendar,
 } from "lucide-react";
 import { PunuMaskIcon, KotaReliquaryIcon, IntoreShieldIcon, WisdomSpearIcon } from "@/components/icons";
+import EmbassyContactCard, { EMBASSY_CONTACT } from "@/components/EmbassyContactCard";
 import { useTheme } from "@/hooks/useTheme";
 import { useLanguage, Language } from "@/hooks/useLanguage";
 
