@@ -282,9 +282,10 @@ export default function PortailPage() {
                   {navSections.map((item) => {
                     const isAmbassade = item.key === "ambassade";
                     const isGabon = item.key === "gabon";
-                    const dropdownOpen = isAmbassade ? ambassadeDropdown : isGabon ? gabonDropdown : false;
-                    const toggleDropdown = isAmbassade ? () => setAmbassadeDropdown(!ambassadeDropdown) : isGabon ? () => setGabonDropdown(!gabonDropdown) : () => scrollTo(item.href);
-                    const subItems = isAmbassade ? ambassadeSubSections : isGabon ? gabonSubSections : [];
+                    const isServicesGabonais = item.key === "services-gabonais";
+                    const dropdownOpen = isAmbassade ? ambassadeDropdown : isGabon ? gabonDropdown : isServicesGabonais ? servicesGabonaisDropdown : false;
+                    const toggleDropdown = isAmbassade ? () => setAmbassadeDropdown(!ambassadeDropdown) : isGabon ? () => setGabonDropdown(!gabonDropdown) : isServicesGabonais ? () => setServicesGabonaisDropdown(!servicesGabonaisDropdown) : () => scrollTo(item.href);
+                    const subItems = isAmbassade ? ambassadeSubSections : isGabon ? gabonSubSections : isServicesGabonais ? servicesGabonaisSubSections : [];
 
                     return (
                     <div key={item.key}>
