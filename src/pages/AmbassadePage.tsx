@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Building2, Globe2, MapPin, Clock, Shield, Phone, Mail } from "lucide-react";
+import EmbassyContactCard, { EMBASSY_CONTACT } from "@/components/EmbassyContactCard";
 import { Button } from "@/components/ui/button";
 import gabonCoatOfArms from "@/assets/gabon-coat-of-arms.png";
 import embassyBuilding from "@/assets/embassy-building.jpg";
