@@ -5,8 +5,8 @@ import { motion } from "framer-motion";
 import gabonCoatOfArms from "@/assets/gabon-coat-of-arms.png";
 
 const annonces = [
-  { date: "12 Mars 2026", title: "Journée portes ouvertes à l'Ambassade", content: "L'Ambassade du Gabon au Rwanda organise une journée portes ouvertes le samedi 22 mars 2026 de 09h à 14h.", tag: "Événement" },
-  { date: "05 Mars 2026", title: "Appel à candidatures - Stage diplomatique", content: "L'Ambassade recrute deux stagiaires pour une durée de 6 mois dans le cadre du programme de formation diplomatique.", tag: "Recrutement" },
+  { date: "12 Mars 2026", title: "Journée portes ouvertes au Haut-Commissariat", content: "Le Haut-Commissariat du Gabon au Rwanda organise une journée portes ouvertes le samedi 22 mars 2026 de 09h à 14h.", tag: "Événement" },
+  { date: "05 Mars 2026", title: "Appel à candidatures - Stage diplomatique", content: "Le Haut-Commissariat recrute deux stagiaires pour une durée de 6 mois dans le cadre du programme de formation diplomatique.", tag: "Recrutement" },
   { date: "20 Fév. 2026", title: "Permanence consulaire exceptionnelle", content: "Une permanence consulaire exceptionnelle sera assurée le samedi 1er mars 2026 pour les demandes urgentes.", tag: "Service" },
 ];
 
