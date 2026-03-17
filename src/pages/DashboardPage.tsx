@@ -143,7 +143,13 @@ export default function DashboardPage() {
                 description={service.description}
                 badge={service.badge}
                 variant={service.variant}
-                onClick={() => navigate(service.path)}
+                onClick={() => {
+                  if (service.href) {
+                    window.open(service.href, "_blank", "noopener,noreferrer");
+                  } else if (service.path) {
+                    navigate(service.path);
+                  }
+                }}
               />
             ))}
           </div>
