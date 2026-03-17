@@ -34,7 +34,7 @@ export default function AnnoncesPage() {
             <Bell className="w-3.5 h-3.5" /> Annonces
           </div>
           <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">Annonces & Avis</h2>
-          <p className="text-muted-foreground max-w-lg mx-auto">Consultez les dernières annonces, événements et avis publiés par l'Ambassade.</p>
+          <p className="text-muted-foreground max-w-lg mx-auto">Consultez les dernières annonces, événements et avis publiés par le Haut-Commissariat.</p>
         </div>
 
         <div className="space-y-4">

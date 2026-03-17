@@ -33,8 +33,8 @@ export default function CommuniquesPage() {
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold/10 text-gold text-xs font-medium">
             <Megaphone className="w-3.5 h-3.5" /> Communications Officielles
           </div>
-          <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">Communiqués de l'Ambassade</h2>
-          <p className="text-muted-foreground max-w-lg mx-auto">Retrouvez les communiqués officiels et informations importantes de l'Ambassade du Gabon au Rwanda.</p>
+          <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">Communiqués du Haut-Commissariat</h2>
+          <p className="text-muted-foreground max-w-lg mx-auto">Retrouvez les communiqués officiels et informations importantes du Haut-Commissariat du Gabon au Rwanda.</p>
         </div>
 
         <div className="space-y-4">
