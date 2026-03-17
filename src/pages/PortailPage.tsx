@@ -370,35 +370,10 @@ export default function PortailPage() {
 
             </motion.div>
 
-            {/* Right: Flags visual */}
-            <div className="hidden md:flex justify-center">
-              <motion.div className="relative" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }}>
-                <div className="absolute inset-0 -m-8 rounded-full border border-gold/10 animate-pulse" />
-                <div className="absolute inset-0 -m-16 rounded-full border border-emerald/5" />
-                <div className="relative w-80 h-auto rounded-3xl glass-card p-8 flex flex-col items-center justify-center gap-4 overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-emerald/5" />
-                  
-                  {/* Gabon Flag */}
-                  <div className="relative z-10 rounded-md overflow-hidden shadow-lg border border-gold/20" style={{ width: 180 }}>
-                    <img src={gabonFlag} alt="Drapeau du Gabon" className="w-full h-auto block" />
-                  </div>
-                  <p className="relative z-10 text-[10px] font-sans text-muted-foreground tracking-widest uppercase">République Gabonaise</p>
-                  
-                  {/* Handshake icon */}
-                  <div className="relative z-10 w-11 h-11 rounded-full bg-gold/20 border border-gold/30 flex items-center justify-center">
-                    <Handshake className="w-5 h-5 text-gold" />
-                  </div>
-                  
-                  {/* Rwanda Flag */}
-                  <div className="relative z-10 rounded-md overflow-hidden shadow-lg border border-emerald/20" style={{ width: 180 }}>
-                    <img src={rwandaFlag} alt="Drapeau du Rwanda" className="w-full h-auto block" />
-                  </div>
-                  <p className="relative z-10 text-[10px] font-sans text-muted-foreground tracking-widest uppercase">République du Rwanda</p>
-                  
-                  <p className="relative z-10 text-xs font-serif text-gold/80 tracking-[0.3em] mt-1">FRATERNITÉ</p>
-                </div>
-              </motion.div>
-            </div>
+            {/* Right side: FRATERNITÉ label over the background image */}
+            <motion.div className="hidden md:flex flex-col items-center justify-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.4 }}>
+              <p className="text-sm font-serif text-gold tracking-[0.4em] glass-card px-6 py-3 rounded-full border border-gold/20">FRATERNITÉ</p>
+            </motion.div>
           </div>
         </div>
       </section>
