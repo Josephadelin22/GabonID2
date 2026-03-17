@@ -522,10 +522,10 @@ export default function PortailPage() {
           {/* Présentation + Infos pratiques */}
           <div className="grid md:grid-cols-2 gap-12 items-start mb-16">
             <motion.div className="space-y-6" initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <h3 className="text-xl font-serif font-bold text-gold-gradient">Présentation de l'Ambassade</h3>
+              <h3 className="text-xl font-serif font-bold text-gold-gradient">Présentation du Haut-Commissariat</h3>
               <p className="text-muted-foreground leading-relaxed">{t("ambassade.desc")}</p>
               <p className="text-muted-foreground leading-relaxed text-sm">
-                La vocation de nos diplomates à Kigali est d'accompagner l'Ambassadeur dans son rôle d'action 
+                La vocation de nos diplomates à Kigali est d'accompagner le Haut-Commissaire dans son rôle d'action 
                 pour le compte des autorités gabonaises au renforcement des relations diplomatiques avec le Rwanda 
                 et une relation de confiance avec les citoyens gabonais résidant dans ce pays.
               </p>
