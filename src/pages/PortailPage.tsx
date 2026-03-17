@@ -50,6 +50,7 @@ const services = [
   { icon: Globe2, titleKey: "Passeport", descKey: "Accédez au portail officiel de demande et suivi de passeport gabonais.", color: "emerald", href: "https://edgdi.dgdi.ga/#/home" },
   { icon: Plane, titleKey: "Visa", descKey: "Demandez votre visa électronique pour le Gabon via le portail officiel.", color: "gold", href: "https://evisa.dgdi.ga/" },
   { icon: Users, titleKey: "Attestations", descKey: "Obtenez vos attestations de nationalité, célibat, vie et existence.", color: "gold", href: null },
+  { icon: Users, titleKey: "Services aux Gabonais", descKey: "Accédez à l'ensemble des services numériques consulaires via Gabon ID.", color: "emerald", href: "/gabon-id", isInternal: true },
 ];
 
 const newsItems = [
@@ -87,17 +88,21 @@ const ambassadeSubSections = [
 ];
 
 const gabonSubSections = [
-  { key: "demande-passeport", href: "https://edgdi.dgdi.ga/#/home", label: "PASSEPORT", isRoute: false, isExternal: true },
   { key: "demande-visa", href: "https://evisa.dgdi.ga/", label: "DEMANDE DE VISA", isRoute: false, isExternal: true },
   { key: "bienvenue", href: "/gabon", label: "BIENVENUE AU GABON", isRoute: true },
   { key: "symboles", href: "/symboles-nationaux", label: "SYMBOLES NATIONAUX", isRoute: true },
   { key: "opportunites", href: "/opportunites-affaires", label: "OPPORTUNITÉS ET AFFAIRES", isRoute: true },
 ];
 
+const servicesGabonaisSubSections = [
+  { key: "passeport-ext", href: "https://edgdi.dgdi.ga/#/home", label: "PASSEPORT", isRoute: false, isExternal: true },
+  { key: "services-gabon-id", href: "/gabon-id", label: "SERVICES AUX GABONAIS", isRoute: true, isExternal: false },
+];
+
 const navSections: { key: NavSection; href: string; translationKey: string; hasDropdown?: boolean }[] = [
   { key: "ambassade", href: "#ambassade", translationKey: "nav.ambassade", hasDropdown: true },
   { key: "gabon", href: "#aller-gabon", translationKey: "nav.gabon", hasDropdown: true },
-  { key: "services", href: "#services", translationKey: "nav.services" },
+  { key: "services-gabonais", href: "#services", translationKey: "nav.services", hasDropdown: true },
   { key: "actualites", href: "#actualites", translationKey: "nav.actualites" },
   { key: "ressources", href: "#ressources", translationKey: "nav.ressources" },
   { key: "boite", href: "#boite-idees", translationKey: "nav.boite" },
@@ -113,6 +118,7 @@ export default function PortailPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [ambassadeDropdown, setAmbassadeDropdown] = useState(false);
   const [gabonDropdown, setGabonDropdown] = useState(false);
+  const [servicesGabonaisDropdown, setServicesGabonaisDropdown] = useState(false);
   const [ideaText, setIdeaText] = useState("");
   const [ideaSent, setIdeaSent] = useState(false);
 
@@ -148,9 +154,10 @@ export default function PortailPage() {
               {navSections.map((item) => {
                 const isAmbassade = item.key === "ambassade";
                 const isGabon = item.key === "gabon";
-                const dropdownOpen = isAmbassade ? ambassadeDropdown : isGabon ? gabonDropdown : false;
-                const setDropdown = isAmbassade ? setAmbassadeDropdown : isGabon ? setGabonDropdown : () => {};
-                const subItems = isAmbassade ? ambassadeSubSections : isGabon ? gabonSubSections : [];
+                const isServicesGabonais = item.key === "services-gabonais";
+                const dropdownOpen = isAmbassade ? ambassadeDropdown : isGabon ? gabonDropdown : isServicesGabonais ? servicesGabonaisDropdown : false;
+                const setDropdown = isAmbassade ? setAmbassadeDropdown : isGabon ? setGabonDropdown : isServicesGabonais ? setServicesGabonaisDropdown : () => {};
+                const subItems = isAmbassade ? ambassadeSubSections : isGabon ? gabonSubSections : isServicesGabonais ? servicesGabonaisSubSections : [];
 
                 return item.hasDropdown ? (
                   <div
@@ -276,9 +283,10 @@ export default function PortailPage() {
                   {navSections.map((item) => {
                     const isAmbassade = item.key === "ambassade";
                     const isGabon = item.key === "gabon";
-                    const dropdownOpen = isAmbassade ? ambassadeDropdown : isGabon ? gabonDropdown : false;
-                    const toggleDropdown = isAmbassade ? () => setAmbassadeDropdown(!ambassadeDropdown) : isGabon ? () => setGabonDropdown(!gabonDropdown) : () => scrollTo(item.href);
-                    const subItems = isAmbassade ? ambassadeSubSections : isGabon ? gabonSubSections : [];
+                    const isServicesGabonais = item.key === "services-gabonais";
+                    const dropdownOpen = isAmbassade ? ambassadeDropdown : isGabon ? gabonDropdown : isServicesGabonais ? servicesGabonaisDropdown : false;
+                    const toggleDropdown = isAmbassade ? () => setAmbassadeDropdown(!ambassadeDropdown) : isGabon ? () => setGabonDropdown(!gabonDropdown) : isServicesGabonais ? () => setServicesGabonaisDropdown(!servicesGabonaisDropdown) : () => scrollTo(item.href);
+                    const subItems = isAmbassade ? ambassadeSubSections : isGabon ? gabonSubSections : isServicesGabonais ? servicesGabonaisSubSections : [];
 
                     return (
                     <div key={item.key}>
@@ -407,7 +415,7 @@ export default function PortailPage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 className="group relative glass-card rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer"
-                onClick={() => service.href ? window.open(service.href, "_blank", "noopener,noreferrer") : navigate("/gabon-id")}
+                onClick={() => service.href ? ((service as any).isInternal ? navigate(service.href) : window.open(service.href, "_blank", "noopener,noreferrer")) : navigate("/gabon-id")}
               >
                 <div className="absolute top-0 left-0 right-0 h-1 rounded-t-2xl bg-gradient-to-r from-gold via-jaune to-emerald opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-4 ${service.color === "emerald" ? "bg-emerald/10" : service.color === "gold" ? "bg-gold/10" : "bg-jaune/10"}`}>
