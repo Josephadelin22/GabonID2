@@ -152,8 +152,8 @@ export default function PortailPage() {
             <div className="flex items-center gap-3">
               <img src={gabonCoatOfArms} alt="Armoiries du Gabon" className="w-12 h-12 object-contain" />
               <div className="hidden sm:block">
-                <p className="font-serif font-bold text-sm text-foreground tracking-wide">HAUT-COMMISSARIAT DU GABON</p>
-                <p className="text-[10px] text-muted-foreground tracking-widest uppercase">République du Rwanda</p>
+                <p className="font-serif font-bold text-sm text-foreground tracking-wide">{t("header.name")}</p>
+                <p className="text-[10px] text-muted-foreground tracking-widest uppercase">{t("header.country")}</p>
               </div>
             </div>
 
