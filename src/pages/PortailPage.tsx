@@ -579,7 +579,7 @@ export default function PortailPage() {
                   </div>
                   <h3 className="text-xl md:text-2xl font-serif font-bold text-foreground">Demande d'Audience</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">
-                    Vous souhaitez rencontrer l'Ambassadeur ou un membre du personnel diplomatique ? 
+                    Vous souhaitez rencontrer le Haut-Commissaire ou un membre du personnel diplomatique ? 
                     Remplissez le formulaire de demande d'audience. Toute demande sera traitée dans les meilleurs délais.
                   </p>
                   <ul className="space-y-2 text-sm text-muted-foreground">
