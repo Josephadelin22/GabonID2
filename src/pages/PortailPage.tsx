@@ -767,11 +767,7 @@ export default function PortailPage() {
             </div>
             <div>
               <h4 className="font-serif font-bold text-sm text-foreground mb-3">Contact</h4>
-              <div className="space-y-2 text-xs text-muted-foreground">
-                <p>KG 7 Ave, Kigali, Rwanda</p>
-                <p>+250 788 XXX XXX</p>
-                <p>ambassade.gabon@gov.ga</p>
-              </div>
+              <EmbassyContactCard variant="inline" />
             </div>
             <div>
               <h4 className="font-serif font-bold text-sm text-foreground mb-3">{t("footer.emergency")}</h4>
