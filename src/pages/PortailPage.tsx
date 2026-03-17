@@ -421,7 +421,7 @@ export default function PortailPage() {
             <p className="text-sm font-medium text-emerald tracking-widest uppercase">{t("gabon.label")}</p>
             <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">{t("gabon.title")}</h2>
           </div>
-          <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-6">
             {gabonSections.map((item, i) => (
               <motion.div
                 key={item.titleKey}
