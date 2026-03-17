@@ -69,9 +69,8 @@ const cooperationAreas = [
 ];
 
 const gabonSections = [
-  { icon: Plane, titleKey: "gabon.visa", descKey: "gabon.visa.desc", color: "gold" },
-  { icon: TreePine, titleKey: "gabon.tourisme", descKey: "gabon.tourisme.desc", color: "emerald" },
-  { icon: Briefcase, titleKey: "gabon.invest", descKey: "gabon.invest.desc", color: "jaune" },
+  { icon: TreePine, titleKey: "gabon.tourisme", descKey: "gabon.tourisme.desc", color: "emerald", href: "/opportunites-affaires" },
+  { icon: Briefcase, titleKey: "gabon.invest", descKey: "gabon.invest.desc", color: "jaune", href: "/opportunites-affaires" },
 ];
 
 const resources = [
