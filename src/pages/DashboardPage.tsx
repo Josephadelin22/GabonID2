@@ -26,7 +26,7 @@ const services = [
   { id: "vault", icon: KotaReliquaryIcon, title: "Coffre-Fort", description: "Documents chiffrés et certifiés", badge: "Sécurisé", variant: "gold" as const, path: "/vault" },
   { id: "consular", icon: Building2, title: "Service Consulaire", description: "Recensement et démarches consulaires", variant: "default" as const, path: "/consular" },
   { id: "passport", icon: Globe2, title: "Passeport", description: "Demande et suivi de passeport", variant: "emerald" as const, path: null, href: "https://edgdi.dgdi.ga/#/home" },
-  { id: "visa", icon: Globe2, title: "Visa", description: "Visa électronique pour le Gabon", variant: "default" as const, path: null, href: "https://evisa.dgdi.ga/" },
+  
   { id: "academic", icon: WisdomSpearIcon, title: "Académie & Bourses", description: "Connexion directe avec l'ANBG", badge: "ANBG", variant: "emerald" as const, path: "/academic" },
   { id: "documents", icon: FileCheck, title: "Actes & Attestations", description: "État civil et légalisation", variant: "default" as const, path: "/documents" },
   { id: "payment", icon: Wallet, title: "Paiement", description: "Frais consulaires et factures", variant: "default" as const, path: "/payment" },
