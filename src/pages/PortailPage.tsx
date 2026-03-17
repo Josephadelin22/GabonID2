@@ -153,9 +153,10 @@ export default function PortailPage() {
               {navSections.map((item) => {
                 const isAmbassade = item.key === "ambassade";
                 const isGabon = item.key === "gabon";
-                const dropdownOpen = isAmbassade ? ambassadeDropdown : isGabon ? gabonDropdown : false;
-                const setDropdown = isAmbassade ? setAmbassadeDropdown : isGabon ? setGabonDropdown : () => {};
-                const subItems = isAmbassade ? ambassadeSubSections : isGabon ? gabonSubSections : [];
+                const isServicesGabonais = item.key === "services-gabonais";
+                const dropdownOpen = isAmbassade ? ambassadeDropdown : isGabon ? gabonDropdown : isServicesGabonais ? servicesGabonaisDropdown : false;
+                const setDropdown = isAmbassade ? setAmbassadeDropdown : isGabon ? setGabonDropdown : isServicesGabonais ? setServicesGabonaisDropdown : () => {};
+                const subItems = isAmbassade ? ambassadeSubSections : isGabon ? gabonSubSections : isServicesGabonais ? servicesGabonaisSubSections : [];
 
                 return item.hasDropdown ? (
                   <div
