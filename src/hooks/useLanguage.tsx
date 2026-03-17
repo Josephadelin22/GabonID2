@@ -75,6 +75,8 @@ const translations: Record<string, Record<Language, string>> = {
   "footer.emergency.desc": { FR: "En cas d'urgence, accédez au portail des services et contactez le Haut-Commissariat.", EN: "In case of emergency, access the services portal and contact the High Commission.", RW: "Mu gihe cy'ihutirwa, injira mu rubuga ukande SOS." },
   "footer.copyright": { FR: "République Gabonaise • Ministère des Affaires Étrangères", EN: "Gabonese Republic • Ministry of Foreign Affairs", RW: "Repubulika ya Gabon • Minisiteri y'Ububanyi n'Amahanga" },
   "footer.secured": { FR: "Propriété de l'État Gabonais - Sécurisé par INOV E-TECH", EN: "Property of the Gabonese State - Secured by INOV E-TECH", RW: "Umutungo wa Leta ya Gabon - Ifashwe na INOV E-TECH" },
+  "header.name": { FR: "HAUT-COMMISSARIAT DU GABON", EN: "HIGH COMMISSION OF GABON", RW: "KOMISERIYA NKURU YA GABON" },
+  "header.country": { FR: "République du Rwanda", EN: "Republic of Rwanda", RW: "Repubulika y'u Rwanda" },
 };
 
 const LanguageContext = createContext<LanguageContextType>({
