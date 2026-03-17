@@ -56,7 +56,7 @@ const services = [
 ];
 
 const newsItems = [
-  { date: "08 Mars 2026", title: "Journée de la Femme Gabonaise au Rwanda", excerpt: "L'Ambassade organise une célébration spéciale en l'honneur des femmes de la diaspora.", tag: "Événement" },
+  { date: "08 Mars 2026", title: "Journée de la Femme Gabonaise au Rwanda", excerpt: "Le Haut-Commissariat organise une célébration spéciale en l'honneur des femmes de la diaspora.", tag: "Événement" },
   { date: "25 Fév. 2026", title: "Nouveau programme de bourses CAMES 2026", excerpt: "Le Ministère de l'Éducation annonce 50 nouvelles bourses pour le Rwanda.", tag: "Éducation" },
   { date: "15 Fév. 2026", title: "Coopération Gabon-Rwanda : Signature d'un MoU", excerpt: "Accord bilatéral sur la transformation digitale et l'identité numérique.", tag: "Diplomatie" },
 ];
