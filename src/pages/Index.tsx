@@ -11,7 +11,19 @@ export default function Index() {
     <div className="sovereign-dark min-h-screen gabon-gradient blockchain-mesh coat-of-arms imigongo-pattern flex flex-col">
       {/* Network pattern overlay */}
       <div className="fixed inset-0 network-pattern opacity-20 pointer-events-none" />
-      
+
+      {/* Back to vitrine */}
+      <div className="relative z-10 p-4">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => navigate("/")}
+          className="text-muted-foreground hover:text-foreground gap-1"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Retour au site
+        </Button>
+      </div>
       {/* Hero Section */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center p-6 text-center">
         <div className="space-y-8 animate-fade-in max-w-md">
