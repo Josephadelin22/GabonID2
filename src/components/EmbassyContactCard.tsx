@@ -2,11 +2,11 @@ import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { motion } from "framer-motion";
 
 const EMBASSY_CONTACT = {
-  address: "KG 7 Ave, Kigali",
+  address: "KG 617 St N°6, Kigali",
   country: "Rwanda",
-  phone: "+250 788 XXX XXX",
-  email: "ambassade.gabon@gov.ga",
-  hours: "Lun-Ven: 08h00 - 16h00",
+  phone: "+250 796 699 240",
+  email: "ambagabonrwanda@gmail.com",
+  hours: "Lun-Ven: 09h00 - 16h00",
   mapsUrl: "https://maps.app.goo.gl/rM6UP71cYsxi2o4K9",
 };
 
