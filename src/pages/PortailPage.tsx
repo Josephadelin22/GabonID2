@@ -99,12 +99,17 @@ const servicesGabonaisSubSections = [
   { key: "services-gabon-id", href: "/gabon-id", label: "SERVICES AUX GABONAIS", isRoute: true, isExternal: false },
 ];
 
+const ressourcesSubSections = [
+  { key: "communique", href: "/communiques", label: "COMMUNIQUÉS GÉNÉRAUX", isRoute: true, isExternal: false },
+  { key: "annonces", href: "/annonces", label: "ANNONCES", isRoute: true, isExternal: false },
+];
+
 const navSections: { key: NavSection; href: string; translationKey: string; hasDropdown?: boolean }[] = [
   { key: "ambassade", href: "#ambassade", translationKey: "nav.ambassade", hasDropdown: true },
   { key: "gabon", href: "#aller-gabon", translationKey: "nav.gabon", hasDropdown: true },
   { key: "services-gabonais", href: "#services", translationKey: "nav.services", hasDropdown: true },
   { key: "actualites", href: "#actualites", translationKey: "nav.actualites" },
-  { key: "ressources", href: "#ressources", translationKey: "nav.ressources" },
+  { key: "ressources", href: "#ressources", translationKey: "nav.ressources", hasDropdown: true },
   { key: "boite", href: "#boite-idees", translationKey: "nav.boite" },
   { key: "contact", href: "#contact", translationKey: "nav.contact" },
 ];
