@@ -48,7 +48,7 @@ export default function AmbassadePage() {
           className="space-y-6"
         >
           <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-            L'Ambassade Haute Représentation de la République Gabonaise près la République Rwandaise est un démembrement
+            Le Haut-Commissariat de la République Gabonaise près la République du Rwanda est un démembrement
             du Ministère des Affaires Étrangères, de l'Intégration Sous-Régionale et des Gabonais de l'Étranger, qui a sa
             raison d'être depuis l'entrée en vigueur de la Convention de Vienne sur les relations diplomatiques le 18 avril
             1961. C'est donc du ressort de ce Ministère que revient la gestion des affaires diplomatiques et consulaires du

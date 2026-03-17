@@ -19,7 +19,7 @@ const translations: Record<string, Record<Language, string>> = {
   "hero.badge": { FR: "Représentation Diplomatique Officielle", EN: "Official Diplomatic Mission", RW: "Ambasade y'Igihugu" },
   "hero.title1": { FR: "Haut-Commissariat de la", EN: "High Commission of the", RW: "Komiseriya Nkuru ya" },
   "hero.title2": { FR: "République Gabonaise", EN: "Gabonese Republic", RW: "Repubulika ya Gabon" },
-  "hero.subtitle": { FR: "auprès de la République du Rwanda", EN: "to the Republic of Rwanda", RW: "mu Rwanda" },
+  "hero.subtitle": { FR: "près la République du Rwanda", EN: "to the Republic of Rwanda", RW: "mu Rwanda" },
   "hero.desc": {
     FR: "Au carrefour de l'Afrique Centrale et de l'Est, le Haut-Commissariat du Gabon à Kigali œuvre pour le renforcement des liens fraternels et la modernisation des services consulaires.",
     EN: "At the crossroads of Central and East Africa, the High Commission of Gabon in Kigali works to strengthen fraternal ties and modernize consular services.",
