@@ -291,9 +291,10 @@ export default function PortailPage() {
                     const isAmbassade = item.key === "ambassade";
                     const isGabon = item.key === "gabon";
                     const isServicesGabonais = item.key === "services-gabonais";
-                    const dropdownOpen = isAmbassade ? ambassadeDropdown : isGabon ? gabonDropdown : isServicesGabonais ? servicesGabonaisDropdown : false;
-                    const toggleDropdown = isAmbassade ? () => setAmbassadeDropdown(!ambassadeDropdown) : isGabon ? () => setGabonDropdown(!gabonDropdown) : isServicesGabonais ? () => setServicesGabonaisDropdown(!servicesGabonaisDropdown) : () => scrollTo(item.href);
-                    const subItems = isAmbassade ? ambassadeSubSections : isGabon ? gabonSubSections : isServicesGabonais ? servicesGabonaisSubSections : [];
+                    const isRessources = item.key === "ressources";
+                    const dropdownOpen = isAmbassade ? ambassadeDropdown : isGabon ? gabonDropdown : isServicesGabonais ? servicesGabonaisDropdown : isRessources ? ressourcesDropdown : false;
+                    const toggleDropdown = isAmbassade ? () => setAmbassadeDropdown(!ambassadeDropdown) : isGabon ? () => setGabonDropdown(!gabonDropdown) : isServicesGabonais ? () => setServicesGabonaisDropdown(!servicesGabonaisDropdown) : isRessources ? () => setRessourcesDropdown(!ressourcesDropdown) : () => scrollTo(item.href);
+                    const subItems = isAmbassade ? ambassadeSubSections : isGabon ? gabonSubSections : isServicesGabonais ? servicesGabonaisSubSections : isRessources ? ressourcesSubSections : [];
 
                     return (
                     <div key={item.key}>
