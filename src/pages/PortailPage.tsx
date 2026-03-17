@@ -124,6 +124,7 @@ export default function PortailPage() {
   const [ambassadeDropdown, setAmbassadeDropdown] = useState(false);
   const [gabonDropdown, setGabonDropdown] = useState(false);
   const [servicesGabonaisDropdown, setServicesGabonaisDropdown] = useState(false);
+  const [ressourcesDropdown, setRessourcesDropdown] = useState(false);
   const [ideaText, setIdeaText] = useState("");
   const [ideaSent, setIdeaSent] = useState(false);
 
