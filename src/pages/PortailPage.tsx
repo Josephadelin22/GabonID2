@@ -405,7 +405,7 @@ export default function PortailPage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 className="group relative glass-card rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer"
-                onClick={() => navigate("/gabon-id")}
+                onClick={() => service.titleKey.includes("Passeport") ? window.open("https://evisa.dgdi.ga/", "_blank", "noopener,noreferrer") : navigate("/gabon-id")}
               >
                 <div className="absolute top-0 left-0 right-0 h-1 rounded-t-2xl bg-gradient-to-r from-gold via-jaune to-emerald opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-4 ${service.color === "emerald" ? "bg-emerald/10" : service.color === "gold" ? "bg-gold/10" : "bg-jaune/10"}`}>
