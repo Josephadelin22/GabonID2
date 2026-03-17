@@ -372,20 +372,11 @@ export default function PortailPage() {
                 <div className="absolute inset-0 -m-16 rounded-full border border-emerald/5" />
                 <div className="relative w-72 h-72 rounded-3xl glass-card p-8 flex flex-col items-center justify-center gap-6 overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-emerald/5" />
-                  <div className="relative z-10 w-48 h-12 rounded-lg overflow-hidden shadow-lg">
-                    <div className="h-1/3 bg-[hsl(163,100%,30%)]" />
-                    <div className="h-1/3 bg-[hsl(49,97%,54%)]" />
-                    <div className="h-1/3 bg-[hsl(220,100%,20%)]" />
-                  </div>
+                  <img src={gabonFlag} alt="Drapeau du Gabon" className="relative z-10 w-48 h-12 rounded-lg object-cover shadow-lg" />
                   <div className="relative z-10 w-14 h-14 rounded-full bg-gold/20 flex items-center justify-center">
                     <Handshake className="w-7 h-7 text-gold" />
                   </div>
-                  <div className="relative z-10 w-48 h-12 rounded-lg overflow-hidden shadow-lg">
-                    <div className="h-1/2 bg-[hsl(210,100%,40%)]" />
-                    <div className="h-1/4 bg-[hsl(49,97%,54%)]" />
-                    <div className="h-1/4 bg-[hsl(140,60%,40%)]" />
-                    <div className="absolute top-1 right-3 w-4 h-4 rounded-full bg-[hsl(49,97%,54%)]" />
-                  </div>
+                  <img src={rwandaFlag} alt="Drapeau du Rwanda" className="relative z-10 w-48 h-12 rounded-lg object-cover shadow-lg" />
                   <p className="relative z-10 text-xs font-serif text-gold/80 tracking-widest">FRATERNITÉ</p>
                 </div>
                 <div className="absolute -top-4 -left-4 w-12 h-12 rounded-xl glass-card flex items-center justify-center animate-float cursor-pointer hover:scale-110 transition-transform"
