@@ -87,11 +87,15 @@ const ambassadeSubSections = [
 ];
 
 const gabonSubSections = [
-  { key: "demande-passeport", href: "https://edgdi.dgdi.ga/#/home", label: "PASSEPORT", isRoute: false, isExternal: true },
   { key: "demande-visa", href: "https://evisa.dgdi.ga/", label: "DEMANDE DE VISA", isRoute: false, isExternal: true },
   { key: "bienvenue", href: "/gabon", label: "BIENVENUE AU GABON", isRoute: true },
   { key: "symboles", href: "/symboles-nationaux", label: "SYMBOLES NATIONAUX", isRoute: true },
   { key: "opportunites", href: "/opportunites-affaires", label: "OPPORTUNITÉS ET AFFAIRES", isRoute: true },
+];
+
+const servicesGabonaisSubSections = [
+  { key: "passeport-ext", href: "https://edgdi.dgdi.ga/#/home", label: "PASSEPORT", isRoute: false, isExternal: true },
+  { key: "services-gabon-id", href: "/gabon-id", label: "SERVICES AUX GABONAIS", isRoute: true, isExternal: false },
 ];
 
 const navSections: { key: NavSection; href: string; translationKey: string; hasDropdown?: boolean }[] = [
