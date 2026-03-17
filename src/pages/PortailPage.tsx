@@ -50,6 +50,7 @@ const services = [
   { icon: Globe2, titleKey: "Passeport", descKey: "Accédez au portail officiel de demande et suivi de passeport gabonais.", color: "emerald", href: "https://edgdi.dgdi.ga/#/home" },
   { icon: Plane, titleKey: "Visa", descKey: "Demandez votre visa électronique pour le Gabon via le portail officiel.", color: "gold", href: "https://evisa.dgdi.ga/" },
   { icon: Users, titleKey: "Attestations", descKey: "Obtenez vos attestations de nationalité, célibat, vie et existence.", color: "gold", href: null },
+  { icon: Users, titleKey: "Services aux Gabonais", descKey: "Accédez à l'ensemble des services numériques consulaires via Gabon ID.", color: "emerald", href: "/gabon-id", isInternal: true },
 ];
 
 const newsItems = [
