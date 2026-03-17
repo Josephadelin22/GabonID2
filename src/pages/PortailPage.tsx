@@ -536,9 +536,9 @@ export default function PortailPage() {
               </p>
               <div className="space-y-4">
                 {[
-                  { icon: MapPin, label: t("ambassade.address"), value: "KG 7 Ave, Kigali, Rwanda" },
-                  { icon: Phone, label: t("ambassade.phone"), value: "+250 788 XXX XXX" },
-                  { icon: Mail, label: "Email", value: "ambassade.gabon@gov.ga" },
+                  { icon: MapPin, label: t("ambassade.address"), value: EMBASSY_CONTACT.address + ", " + EMBASSY_CONTACT.country },
+                  { icon: Phone, label: t("ambassade.phone"), value: EMBASSY_CONTACT.phone },
+                  { icon: Mail, label: "Email", value: EMBASSY_CONTACT.email },
                 ].map((item) => (
                   <div key={item.label} className="flex items-start gap-3">
                     <item.icon className="w-5 h-5 text-gold mt-0.5" />
