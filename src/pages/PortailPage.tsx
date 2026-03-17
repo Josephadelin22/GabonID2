@@ -43,9 +43,12 @@ import { useTheme } from "@/hooks/useTheme";
 import { useLanguage, Language } from "@/hooks/useLanguage";
 
 const services = [
-  { icon: GraduationCap, titleKey: "Demande de Bourse", descKey: "Accédez aux programmes de bourses d'études pour les étudiants gabonais au Rwanda.", color: "emerald" },
+  { icon: FileCheck, titleKey: "Authentification & Légalisation", descKey: "Faites authentifier et légaliser vos documents officiels par l'Ambassade.", color: "gold" },
   { icon: CreditCard, titleKey: "Carte Consulaire", descKey: "Demandez ou renouvelez votre carte consulaire biométrique sécurisée.", color: "gold" },
-  { icon: FileCheck, titleKey: "Certification de Diplôme", descKey: "Faites certifier vos diplômes par l'Ambassade.", color: "jaune" },
+  { icon: GraduationCap, titleKey: "Demande de Bourse", descKey: "Accédez aux programmes de bourses d'études pour les étudiants gabonais au Rwanda.", color: "emerald" },
+  { icon: FileCheck, titleKey: "Actes d'État Civil", descKey: "Transcription d'actes de naissance, mariage et décès auprès du service consulaire.", color: "jaune" },
+  { icon: Globe2, titleKey: "Mon Passeport / Visa", descKey: "Accédez au portail officiel de demande de passeport et de visa électronique.", color: "emerald" },
+  { icon: Users, titleKey: "Attestations", descKey: "Obtenez vos attestations de nationalité, célibat, vie et existence.", color: "gold" },
 ];
 
 const newsItems = [
@@ -402,7 +405,7 @@ export default function PortailPage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 className="group relative glass-card rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer"
-                onClick={() => navigate("/gabon-id")}
+                onClick={() => service.titleKey.includes("Passeport") ? window.open("https://evisa.dgdi.ga/", "_blank", "noopener,noreferrer") : navigate("/gabon-id")}
               >
                 <div className="absolute top-0 left-0 right-0 h-1 rounded-t-2xl bg-gradient-to-r from-gold via-jaune to-emerald opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-4 ${service.color === "emerald" ? "bg-emerald/10" : service.color === "gold" ? "bg-gold/10" : "bg-jaune/10"}`}>
