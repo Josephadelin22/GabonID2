@@ -739,28 +739,7 @@ export default function PortailPage() {
             </motion.div>
 
             {/* Map / info */}
-            <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="glass-card rounded-2xl p-6 space-y-6">
-              <div className="w-full h-48 rounded-xl bg-muted/30 border border-border/30 flex items-center justify-center relative overflow-hidden">
-                <div className="absolute inset-0 imigongo-pattern opacity-30" />
-                <div className="relative z-10 text-center space-y-2">
-                  <MapPin className="w-8 h-8 text-gold mx-auto" />
-                  <p className="text-sm font-medium text-foreground">KG 7 Ave, Kigali</p>
-                  <p className="text-xs text-muted-foreground">Rwanda</p>
-                </div>
-              </div>
-              <div className="space-y-3">
-                {[
-                  { icon: Phone, value: "+250 788 XXX XXX" },
-                  { icon: Mail, value: "ambassade.gabon@gov.ga" },
-                  { icon: Clock, value: "Lun-Ven: 08h00 - 16h00" },
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
-                    <item.icon className="w-4 h-4 text-gold" />
-                    {item.value}
-                  </div>
-                ))}
-              </div>
-            </motion.div>
+            <EmbassyContactCard variant="full" />
           </div>
         </div>
       </section>
