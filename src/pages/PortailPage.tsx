@@ -43,12 +43,13 @@ import { useTheme } from "@/hooks/useTheme";
 import { useLanguage, Language } from "@/hooks/useLanguage";
 
 const services = [
-  { icon: FileCheck, titleKey: "Authentification & Légalisation", descKey: "Faites authentifier et légaliser vos documents officiels par l'Ambassade.", color: "gold" },
-  { icon: CreditCard, titleKey: "Carte Consulaire", descKey: "Demandez ou renouvelez votre carte consulaire biométrique sécurisée.", color: "gold" },
-  { icon: GraduationCap, titleKey: "Demande de Bourse", descKey: "Accédez aux programmes de bourses d'études pour les étudiants gabonais au Rwanda.", color: "emerald" },
-  { icon: FileCheck, titleKey: "Actes d'État Civil", descKey: "Transcription d'actes de naissance, mariage et décès auprès du service consulaire.", color: "jaune" },
-  { icon: Globe2, titleKey: "Mon Passeport / Visa", descKey: "Accédez au portail officiel de demande de passeport et de visa électronique.", color: "emerald" },
-  { icon: Users, titleKey: "Attestations", descKey: "Obtenez vos attestations de nationalité, célibat, vie et existence.", color: "gold" },
+  { icon: FileCheck, titleKey: "Authentification & Légalisation", descKey: "Faites authentifier et légaliser vos documents officiels par l'Ambassade.", color: "gold", href: null },
+  { icon: CreditCard, titleKey: "Carte Consulaire", descKey: "Demandez ou renouvelez votre carte consulaire biométrique sécurisée.", color: "gold", href: null },
+  { icon: GraduationCap, titleKey: "Demande de Bourse", descKey: "Accédez aux programmes de bourses d'études pour les étudiants gabonais au Rwanda.", color: "emerald", href: null },
+  { icon: FileCheck, titleKey: "Actes d'État Civil", descKey: "Transcription d'actes de naissance, mariage et décès auprès du service consulaire.", color: "jaune", href: null },
+  { icon: Globe2, titleKey: "Passeport", descKey: "Accédez au portail officiel de demande et suivi de passeport gabonais.", color: "emerald", href: "https://edgdi.dgdi.ga/#/home" },
+  { icon: Plane, titleKey: "Visa", descKey: "Demandez votre visa électronique pour le Gabon via le portail officiel.", color: "gold", href: "https://evisa.dgdi.ga/" },
+  { icon: Users, titleKey: "Attestations", descKey: "Obtenez vos attestations de nationalité, célibat, vie et existence.", color: "gold", href: null },
 ];
 
 const newsItems = [
