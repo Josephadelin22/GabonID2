@@ -60,7 +60,7 @@ export default function AmbassadePage() {
             <div className="rounded-xl overflow-hidden border border-border/50 shadow-lg max-w-2xl w-full">
               <img
                 src={embassyBuilding}
-                alt="Bâtiment de l'Ambassade du Gabon au Rwanda"
+                alt="Bâtiment du Haut-Commissariat du Gabon au Rwanda"
                 className="w-full h-auto object-cover"
               />
             </div>
