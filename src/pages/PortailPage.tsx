@@ -372,36 +372,27 @@ export default function PortailPage() {
               <motion.div className="relative" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }}>
                 <div className="absolute inset-0 -m-8 rounded-full border border-gold/10 animate-pulse" />
                 <div className="absolute inset-0 -m-16 rounded-full border border-emerald/5" />
-                <div className="relative w-80 h-80 rounded-3xl glass-card p-6 flex flex-col items-center justify-center gap-5 overflow-hidden">
+                <div className="relative w-80 h-auto rounded-3xl glass-card p-8 flex flex-col items-center justify-center gap-4 overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-emerald/5" />
                   
                   {/* Gabon Flag */}
-                  <div className="relative z-10 w-52 rounded-md overflow-hidden shadow-lg border border-gold/20">
-                    <img src={gabonFlag} alt="Drapeau du Gabon" className="w-full h-auto block" />
+                  <div className="relative z-10 rounded-md overflow-hidden shadow-lg border border-gold/20" style={{ width: 180, aspectRatio: '3/2' }}>
+                    <img src={gabonFlag} alt="Drapeau du Gabon" className="w-full h-full object-contain bg-white" />
                   </div>
+                  <p className="relative z-10 text-[10px] font-sans text-muted-foreground tracking-widest uppercase">République Gabonaise</p>
                   
                   {/* Handshake icon */}
-                  <div className="relative z-10 w-12 h-12 rounded-full bg-gold/20 border border-gold/30 flex items-center justify-center">
-                    <Handshake className="w-6 h-6 text-gold" />
+                  <div className="relative z-10 w-11 h-11 rounded-full bg-gold/20 border border-gold/30 flex items-center justify-center">
+                    <Handshake className="w-5 h-5 text-gold" />
                   </div>
                   
                   {/* Rwanda Flag */}
-                  <div className="relative z-10 w-52 rounded-md overflow-hidden shadow-lg border border-emerald/20">
-                    <img src={rwandaFlag} alt="Drapeau du Rwanda" className="w-full h-auto block" />
+                  <div className="relative z-10 rounded-md overflow-hidden shadow-lg border border-emerald/20" style={{ width: 180, aspectRatio: '3/2' }}>
+                    <img src={rwandaFlag} alt="Drapeau du Rwanda" className="w-full h-full object-contain bg-white" />
                   </div>
+                  <p className="relative z-10 text-[10px] font-sans text-muted-foreground tracking-widest uppercase">République du Rwanda</p>
                   
-                  <p className="relative z-10 text-xs font-serif text-gold/80 tracking-[0.3em]">FRATERNITÉ</p>
-                </div>
-                <div className="absolute -top-4 -left-4 w-12 h-12 rounded-xl glass-card flex items-center justify-center animate-float cursor-pointer hover:scale-110 transition-transform"
-                  onClick={() => navigate("/gabon-id")}
-                >
-                  <KotaReliquaryIcon className="w-6 h-6 text-gold" strokeWidth={1.5} />
-                </div>
-                <div className="absolute -bottom-4 -right-4 w-12 h-12 rounded-xl glass-card flex items-center justify-center animate-float cursor-pointer hover:scale-110 transition-transform" 
-                  style={{ animationDelay: "1s" }}
-                  onClick={() => navigate("/gabon-id")}
-                >
-                  <IntoreShieldIcon className="w-6 h-6 text-emerald" strokeWidth={1.5} />
+                  <p className="relative z-10 text-xs font-serif text-gold/80 tracking-[0.3em] mt-1">FRATERNITÉ</p>
                 </div>
               </motion.div>
             </div>
