@@ -376,8 +376,8 @@ export default function PortailPage() {
                   <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-emerald/5" />
                   
                   {/* Gabon Flag */}
-                  <div className="relative z-10 rounded-md overflow-hidden shadow-lg border border-gold/20" style={{ width: 180, aspectRatio: '3/2' }}>
-                    <img src={gabonFlag} alt="Drapeau du Gabon" className="w-full h-full object-contain bg-white" />
+                  <div className="relative z-10 rounded-md overflow-hidden shadow-lg border border-gold/20" style={{ width: 180 }}>
+                    <img src={gabonFlag} alt="Drapeau du Gabon" className="w-full h-auto block" />
                   </div>
                   <p className="relative z-10 text-[10px] font-sans text-muted-foreground tracking-widest uppercase">République Gabonaise</p>
                   
@@ -387,8 +387,8 @@ export default function PortailPage() {
                   </div>
                   
                   {/* Rwanda Flag */}
-                  <div className="relative z-10 rounded-md overflow-hidden shadow-lg border border-emerald/20" style={{ width: 180, aspectRatio: '3/2' }}>
-                    <img src={rwandaFlag} alt="Drapeau du Rwanda" className="w-full h-full object-contain bg-white" />
+                  <div className="relative z-10 rounded-md overflow-hidden shadow-lg border border-emerald/20" style={{ width: 180 }}>
+                    <img src={rwandaFlag} alt="Drapeau du Rwanda" className="w-full h-auto block" />
                   </div>
                   <p className="relative z-10 text-[10px] font-sans text-muted-foreground tracking-widest uppercase">République du Rwanda</p>
                   
