@@ -746,7 +746,7 @@ export default function PortailPage() {
             <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <img src={gabonCoatOfArms} alt="Armoiries du Gabon" className="w-10 h-10 object-contain" />
-                <span className="font-serif font-bold text-sm text-foreground">Ambassade du Gabon</span>
+                <span className="font-serif font-bold text-sm text-foreground">Haut-Commissariat du Gabon</span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">{t("footer.brand.desc")}</p>
             </div>
