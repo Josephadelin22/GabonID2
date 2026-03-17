@@ -101,7 +101,7 @@ const servicesGabonaisSubSections = [
 const navSections: { key: NavSection; href: string; translationKey: string; hasDropdown?: boolean }[] = [
   { key: "ambassade", href: "#ambassade", translationKey: "nav.ambassade", hasDropdown: true },
   { key: "gabon", href: "#aller-gabon", translationKey: "nav.gabon", hasDropdown: true },
-  { key: "services-gabonais", href: "#services", translationKey: "Services aux Gabonais", hasDropdown: true },
+  { key: "services-gabonais", href: "#services", translationKey: "nav.services", hasDropdown: true },
   { key: "actualites", href: "#actualites", translationKey: "nav.actualites" },
   { key: "ressources", href: "#ressources", translationKey: "nav.ressources" },
   { key: "boite", href: "#boite-idees", translationKey: "nav.boite" },
