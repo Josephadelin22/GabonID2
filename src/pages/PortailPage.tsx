@@ -429,6 +429,7 @@ export default function PortailPage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 className="glass-card rounded-2xl p-8 text-center space-y-4 hover:shadow-lg transition-all hover:-translate-y-1 cursor-pointer group"
+                onClick={() => navigate(item.href)}
               >
                 <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto ${item.color === "emerald" ? "bg-emerald/10" : item.color === "gold" ? "bg-gold/10" : "bg-jaune/10"}`}>
                   <item.icon className={`w-8 h-8 ${item.color === "emerald" ? "text-emerald" : item.color === "gold" ? "text-gold" : "text-jaune"}`} />
