@@ -78,9 +78,7 @@ const ambassadeSubSections = [
   { key: "nomination", href: "/nomination", label: "NOMINATION", isRoute: true },
   { key: "ambassade-detail", href: "/ambassade", label: "L'AMBASSADE", isRoute: true },
   { key: "services-amb", href: "/services-ambassade", label: "LES SERVICES", isRoute: true },
-  { key: "anciens", href: "#ambassade", label: "LES ANCIENS AMBASSADEURS", isRoute: false },
   { key: "audience", href: "#audience", label: "DEMANDE D'AUDIENCE", isRoute: false },
-  { key: "visa", href: "https://evisa.dgdi.ga/", label: "DEMANDE DE VISA", isRoute: false, isExternal: true },
 ];
 
 const gabonSubSections = [
