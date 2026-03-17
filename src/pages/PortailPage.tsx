@@ -87,6 +87,7 @@ const ambassadeSubSections = [
 ];
 
 const gabonSubSections = [
+  { key: "demande-passeport", href: "https://edgdi.dgdi.ga/#/home", label: "PASSEPORT", isRoute: false, isExternal: true },
   { key: "demande-visa", href: "https://evisa.dgdi.ga/", label: "DEMANDE DE VISA", isRoute: false, isExternal: true },
   { key: "bienvenue", href: "/gabon", label: "BIENVENUE AU GABON", isRoute: true },
   { key: "symboles", href: "/symboles-nationaux", label: "SYMBOLES NATIONAUX", isRoute: true },
