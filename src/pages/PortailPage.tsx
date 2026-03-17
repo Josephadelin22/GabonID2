@@ -69,9 +69,8 @@ const cooperationAreas = [
 ];
 
 const gabonSections = [
-  { icon: Plane, titleKey: "gabon.visa", descKey: "gabon.visa.desc", color: "gold" },
-  { icon: TreePine, titleKey: "gabon.tourisme", descKey: "gabon.tourisme.desc", color: "emerald" },
-  { icon: Briefcase, titleKey: "gabon.invest", descKey: "gabon.invest.desc", color: "jaune" },
+  { icon: TreePine, titleKey: "gabon.tourisme", descKey: "gabon.tourisme.desc", color: "emerald", href: "/opportunites-affaires" },
+  { icon: Briefcase, titleKey: "gabon.invest", descKey: "gabon.invest.desc", color: "jaune", href: "/opportunites-affaires" },
 ];
 
 const resources = [
@@ -421,7 +420,7 @@ export default function PortailPage() {
             <p className="text-sm font-medium text-emerald tracking-widest uppercase">{t("gabon.label")}</p>
             <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">{t("gabon.title")}</h2>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
             {gabonSections.map((item, i) => (
               <motion.div
                 key={item.titleKey}
@@ -430,6 +429,7 @@ export default function PortailPage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 className="glass-card rounded-2xl p-8 text-center space-y-4 hover:shadow-lg transition-all hover:-translate-y-1 cursor-pointer group"
+                onClick={() => navigate(item.href)}
               >
                 <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto ${item.color === "emerald" ? "bg-emerald/10" : item.color === "gold" ? "bg-gold/10" : "bg-jaune/10"}`}>
                   <item.icon className={`w-8 h-8 ${item.color === "emerald" ? "text-emerald" : item.color === "gold" ? "text-gold" : "text-jaune"}`} />
