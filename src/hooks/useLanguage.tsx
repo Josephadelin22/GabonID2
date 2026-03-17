@@ -9,7 +9,7 @@ interface LanguageContextType {
 }
 
 const translations: Record<string, Record<Language, string>> = {
-  "nav.ambassade": { FR: "L'Ambassade", EN: "The Embassy", RW: "Ambasade" },
+  "nav.ambassade": { FR: "Le Haut-Commissariat", EN: "The High Commission", RW: "Komiseriya Nkuru" },
   "nav.gabon": { FR: "Aller au Gabon", EN: "Visit Gabon", RW: "Gusura Gabon" },
   "nav.services": { FR: "Services aux Gabonais", EN: "Services", RW: "Serivisi" },
   "nav.actualites": { FR: "Actualités", EN: "News", RW: "Amakuru" },
@@ -17,13 +17,13 @@ const translations: Record<string, Record<Language, string>> = {
   "nav.boite": { FR: "Boîte à idées", EN: "Idea Box", RW: "Igitekerezo" },
   "nav.contact": { FR: "Contact", EN: "Contact", RW: "Twandikire" },
   "hero.badge": { FR: "Représentation Diplomatique Officielle", EN: "Official Diplomatic Mission", RW: "Ambasade y'Igihugu" },
-  "hero.title1": { FR: "Ambassade de la", EN: "Embassy of the", RW: "Ambasade ya" },
+  "hero.title1": { FR: "Haut-Commissariat de la", EN: "High Commission of the", RW: "Komiseriya Nkuru ya" },
   "hero.title2": { FR: "République Gabonaise", EN: "Gabonese Republic", RW: "Repubulika ya Gabon" },
   "hero.subtitle": { FR: "auprès de la République du Rwanda", EN: "to the Republic of Rwanda", RW: "mu Rwanda" },
   "hero.desc": {
-    FR: "Au carrefour de l'Afrique Centrale et de l'Est, l'Ambassade du Gabon à Kigali œuvre pour le renforcement des liens fraternels et la modernisation des services consulaires.",
-    EN: "At the crossroads of Central and East Africa, the Embassy of Gabon in Kigali works to strengthen fraternal ties and modernize consular services.",
-    RW: "Ambasade ya Gabon i Kigali ikorera gukomeza ubucuti n'ubukungu hagati y'ibihugu byombi.",
+    FR: "Au carrefour de l'Afrique Centrale et de l'Est, le Haut-Commissariat du Gabon à Kigali œuvre pour le renforcement des liens fraternels et la modernisation des services consulaires.",
+    EN: "At the crossroads of Central and East Africa, the High Commission of Gabon in Kigali works to strengthen fraternal ties and modernize consular services.",
+    RW: "Komiseriya Nkuru ya Gabon i Kigali ikorera gukomeza ubucuti n'ubukungu hagati y'ibihugu byombi.",
   },
   "hero.cta": { FR: "Accéder à mon Espace", EN: "Access my Space", RW: "Injira" },
   "hero.services": { FR: "Nos Services", EN: "Our Services", RW: "Serivisi zacu" },
