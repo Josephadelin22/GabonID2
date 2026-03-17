@@ -45,7 +45,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { useLanguage, Language } from "@/hooks/useLanguage";
 
 const services = [
-  { icon: FileCheck, titleKey: "Authentification & Légalisation", descKey: "Faites authentifier et légaliser vos documents officiels par l'Ambassade.", color: "gold", href: null },
+  { icon: FileCheck, titleKey: "Authentification & Légalisation", descKey: "Faites authentifier et légaliser vos documents officiels par le Haut-Commissariat.", color: "gold", href: null },
   { icon: CreditCard, titleKey: "Carte Consulaire", descKey: "Demandez ou renouvelez votre carte consulaire biométrique sécurisée.", color: "gold", href: null },
   { icon: GraduationCap, titleKey: "Demande de Bourse", descKey: "Accédez aux programmes de bourses d'études pour les étudiants gabonais au Rwanda.", color: "emerald", href: null },
   { icon: FileCheck, titleKey: "Actes d'État Civil", descKey: "Transcription d'actes de naissance, mariage et décès auprès du service consulaire.", color: "jaune", href: null },
@@ -56,7 +56,7 @@ const services = [
 ];
 
 const newsItems = [
-  { date: "08 Mars 2026", title: "Journée de la Femme Gabonaise au Rwanda", excerpt: "L'Ambassade organise une célébration spéciale en l'honneur des femmes de la diaspora.", tag: "Événement" },
+  { date: "08 Mars 2026", title: "Journée de la Femme Gabonaise au Rwanda", excerpt: "Le Haut-Commissariat organise une célébration spéciale en l'honneur des femmes de la diaspora.", tag: "Événement" },
   { date: "25 Fév. 2026", title: "Nouveau programme de bourses CAMES 2026", excerpt: "Le Ministère de l'Éducation annonce 50 nouvelles bourses pour le Rwanda.", tag: "Éducation" },
   { date: "15 Fév. 2026", title: "Coopération Gabon-Rwanda : Signature d'un MoU", excerpt: "Accord bilatéral sur la transformation digitale et l'identité numérique.", tag: "Diplomatie" },
 ];
@@ -152,7 +152,7 @@ export default function PortailPage() {
             <div className="flex items-center gap-3">
               <img src={gabonCoatOfArms} alt="Armoiries du Gabon" className="w-12 h-12 object-contain" />
               <div className="hidden sm:block">
-                <p className="font-serif font-bold text-sm text-foreground tracking-wide">AMBASSADE DU GABON</p>
+                <p className="font-serif font-bold text-sm text-foreground tracking-wide">HAUT-COMMISSARIAT DU GABON</p>
                 <p className="text-[10px] text-muted-foreground tracking-widest uppercase">République du Rwanda</p>
               </div>
             </div>
@@ -522,10 +522,10 @@ export default function PortailPage() {
           {/* Présentation + Infos pratiques */}
           <div className="grid md:grid-cols-2 gap-12 items-start mb-16">
             <motion.div className="space-y-6" initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <h3 className="text-xl font-serif font-bold text-gold-gradient">Présentation de l'Ambassade</h3>
+              <h3 className="text-xl font-serif font-bold text-gold-gradient">Présentation du Haut-Commissariat</h3>
               <p className="text-muted-foreground leading-relaxed">{t("ambassade.desc")}</p>
               <p className="text-muted-foreground leading-relaxed text-sm">
-                La vocation de nos diplomates à Kigali est d'accompagner l'Ambassadeur dans son rôle d'action 
+                La vocation de nos diplomates à Kigali est d'accompagner le Haut-Commissaire dans son rôle d'action 
                 pour le compte des autorités gabonaises au renforcement des relations diplomatiques avec le Rwanda 
                 et une relation de confiance avec les citoyens gabonais résidant dans ce pays.
               </p>
@@ -579,7 +579,7 @@ export default function PortailPage() {
                   </div>
                   <h3 className="text-xl md:text-2xl font-serif font-bold text-foreground">Demande d'Audience</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">
-                    Vous souhaitez rencontrer l'Ambassadeur ou un membre du personnel diplomatique ? 
+                    Vous souhaitez rencontrer le Haut-Commissaire ou un membre du personnel diplomatique ? 
                     Remplissez le formulaire de demande d'audience. Toute demande sera traitée dans les meilleurs délais.
                   </p>
                   <ul className="space-y-2 text-sm text-muted-foreground">
@@ -746,7 +746,7 @@ export default function PortailPage() {
             <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <img src={gabonCoatOfArms} alt="Armoiries du Gabon" className="w-10 h-10 object-contain" />
-                <span className="font-serif font-bold text-sm text-foreground">Ambassade du Gabon</span>
+                <span className="font-serif font-bold text-sm text-foreground">Haut-Commissariat du Gabon</span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">{t("footer.brand.desc")}</p>
             </div>

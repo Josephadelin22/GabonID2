@@ -43,7 +43,7 @@ export default function NominationPage() {
           <img src={gabonCoatOfArms} alt="Armoiries du Gabon" className="w-10 h-10 object-contain" />
           <div>
             <p className="font-serif font-bold text-sm text-foreground tracking-wide">NOMINATION</p>
-            <p className="text-[10px] text-muted-foreground tracking-widest uppercase">Ambassade du Gabon</p>
+            <p className="text-[10px] text-muted-foreground tracking-widest uppercase">Haut-Commissariat du Gabon</p>
           </div>
         </div>
       </header>

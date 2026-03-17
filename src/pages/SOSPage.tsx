@@ -138,7 +138,7 @@ export default function SOSPage() {
 
         <p className="text-xs text-center text-muted-foreground">
           <MapPin className="w-3 h-3 inline mr-1" />
-          Votre position GPS est partagée en temps réel avec l'Ambassade du Gabon
+          Votre position GPS est partagée en temps réel avec le Haut-Commissariat du Gabon
         </p>
       </div>
 

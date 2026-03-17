@@ -60,7 +60,7 @@ export default function AmbassadePage() {
             <div className="rounded-xl overflow-hidden border border-border/50 shadow-lg max-w-2xl w-full">
               <img
                 src={embassyBuilding}
-                alt="Bâtiment de l'Ambassade du Gabon au Rwanda"
+                alt="Bâtiment du Haut-Commissariat du Gabon au Rwanda"
                 className="w-full h-auto object-cover"
               />
             </div>
@@ -91,7 +91,7 @@ export default function AmbassadePage() {
           </h3>
 
           <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-            L'Ambassade du Gabon au Rwanda joue également un rôle stratégique dans le renforcement des liens entre le Gabon
+            Le Haut-Commissariat du Gabon au Rwanda joue également un rôle stratégique dans le renforcement des liens entre le Gabon
             et la Communauté de l'Afrique de l'Est (EAC). Le Rwanda, membre actif de cette communauté, constitue une porte
             d'entrée privilégiée pour le développement de partenariats économiques, culturels et diplomatiques dans la
             sous-région.
@@ -102,7 +102,7 @@ export default function AmbassadePage() {
             <div className="rounded-xl overflow-hidden border border-border/50 shadow-lg max-w-2xl w-full">
               <img
                 src={embassyEntrance}
-                alt="Entrée de l'Ambassade du Gabon au Rwanda"
+                alt="Entrée du Haut-Commissariat du Gabon au Rwanda"
                 className="w-full h-auto object-cover"
               />
             </div>
