@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import gabonCoatOfArms from "@/assets/gabon-coat-of-arms.png";
 import ambassadorPortrait from "@/assets/ambassador-portrait.jpg";
+import gabonFlag from "@/assets/gabon-flag.png";
+import rwandaFlag from "@/assets/rwanda-flag.png";
 import {
   ArrowRight,
   GraduationCap,
