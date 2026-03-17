@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { GabonLogo } from "@/components/GabonLogo";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, LockKeyhole } from "lucide-react";
+import { ArrowRight, ArrowLeft, LockKeyhole } from "lucide-react";
 import { PunuMaskIcon, KotaReliquaryIcon, IntoreShieldIcon } from "@/components/icons";
 
 export default function Index() {
