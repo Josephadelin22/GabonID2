@@ -45,7 +45,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { useLanguage, Language } from "@/hooks/useLanguage";
 
 const services = [
-  { icon: FileCheck, titleKey: "Authentification & Légalisation", descKey: "Faites authentifier et légaliser vos documents officiels par l'Ambassade.", color: "gold", href: null },
+  { icon: FileCheck, titleKey: "Authentification & Légalisation", descKey: "Faites authentifier et légaliser vos documents officiels par le Haut-Commissariat.", color: "gold", href: null },
   { icon: CreditCard, titleKey: "Carte Consulaire", descKey: "Demandez ou renouvelez votre carte consulaire biométrique sécurisée.", color: "gold", href: null },
   { icon: GraduationCap, titleKey: "Demande de Bourse", descKey: "Accédez aux programmes de bourses d'études pour les étudiants gabonais au Rwanda.", color: "emerald", href: null },
   { icon: FileCheck, titleKey: "Actes d'État Civil", descKey: "Transcription d'actes de naissance, mariage et décès auprès du service consulaire.", color: "jaune", href: null },
