@@ -339,7 +339,7 @@ export default function PortailPage() {
       {/* ─── HERO ─── */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src="/images/hero-fraternite.png" alt="" className="w-full h-full object-cover" />
+          <img src="/images/hero-fraternite.png" alt="" className="w-full h-full object-cover object-[center_20%]" />
           <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background" />
         </div>
