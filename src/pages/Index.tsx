@@ -71,11 +71,11 @@ export default function Index() {
           <div className="w-8 h-[1px] bg-gradient-to-l from-transparent to-gold/30" />
         </div>
         <p className="text-xs text-muted-foreground">
-          République Gabonaise • Ministère de l'Intérieur
+           2026 Gabon-connect 
         </p>
         <div className="flex items-center justify-center gap-1">
           <p className="text-xs text-gold/50">
-            Propriété de l'État Gabonais - Sécurisé par INOV E-TECH
+            Sécurisé par BOUSSAMBA QUENUM Joseph - Développeur Fullstack
           </p>
           {/* Hidden ambassador access - tiny lock icon */}
           <button

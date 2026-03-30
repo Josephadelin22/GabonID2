@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { supabase } from "@/integrations/supabase/client";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GabonLogo } from "@/components/GabonLogo";
@@ -19,7 +19,13 @@ import {
 
 // ─── Types ─────────────────────────────────────────────────
 type PortalTab = "overview" | "admins" | "documents" | "sos" | "checkins" | "contacts" | "audit" | "analytics";
-
+type DbAdmin = {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  active: boolean;
+};
 // ─── Mock Data ─────────────────────────────────────────────
 const stats = [
   { label: "Total Enrôlés", value: "450", sub: "Étudiants actifs", icon: Users, color: "jaune" },
@@ -88,31 +94,37 @@ export default function AdminPortal() {
   const [sosAlertFlash, setSosAlertFlash] = useState(sosCases.some(s => s.status === "active"));
 
   // DB admins (real data)
-  const [dbAdmins, setDbAdmins] = useState<{ id: string; name: string; email: string; role: string; active: boolean }[]>([]);
+  const [dbAdmins, setDbAdmins] = useState<DbAdmin[]>([]);
   const [adminsLoading, setAdminsLoading] = useState(false);
 
   const fetchAdmins = async () => {
     setAdminsLoading(true);
-    const { data: roles } = await supabase
-      .from("user_roles")
-      .select("user_id, role")
-      .in("role", ["admin", "ambassador"]);
-    if (roles && roles.length > 0) {
-      const userIds = roles.map(r => r.user_id);
-      const { data: profiles } = await supabase
-        .from("profiles")
-        .select("user_id, full_name")
-        .in("user_id", userIds);
-      const adminList = roles.map(r => {
-        const profile = profiles?.find(p => p.user_id === r.user_id);
-        return { id: r.user_id, name: profile?.full_name || "Sans nom", email: "", role: r.role, active: true };
+
+    try {
+      const savedToken = localStorage.getItem("token");
+
+      const response = await fetch(`${API_BASE_URL}/admins`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${savedToken}`,
+          "Content-Type": "application/json",
+        },
       });
-      setDbAdmins(adminList);
-    } else {
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Erreur lors du chargement des admins");
+      }
+
+      setDbAdmins(data);
+    } catch (error) {
+      console.error(error);
       setDbAdmins([]);
+    } finally {
+      setAdminsLoading(false);
     }
-    setAdminsLoading(false);
-  };
+};
 
   useEffect(() => {
     if (hasAccess) fetchAdmins();
@@ -163,35 +175,53 @@ export default function AdminPortal() {
   const handleRegisterAdmin = async () => {
     setRegisterError("");
     setRegisterSuccess("");
+
     if (!newAdminEmail || !newAdminPassword || !newAdminName) {
       setRegisterError("Tous les champs sont requis.");
       return;
     }
+
     if (newAdminPassword.length < 6) {
       setRegisterError("Le mot de passe doit contenir au moins 6 caractères.");
       return;
     }
+
     setRegisterLoading(true);
-    const { data, error } = await supabase.auth.signUp({
-      email: newAdminEmail,
-      password: newAdminPassword,
-      options: { data: { full_name: newAdminName }, emailRedirectTo: window.location.origin },
-    });
-    if (error) { setRegisterError(error.message); setRegisterLoading(false); return; }
-    if (data.user) {
-      const { error: roleError } = await supabase.from("user_roles").insert({
-        user_id: data.user.id, role: "admin" as const, granted_by: user?.id,
+
+    try {
+      const savedToken = localStorage.getItem("token");
+
+      const response = await fetch(`${API_BASE_URL}/admins`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${savedToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: newAdminEmail,
+          password: newAdminPassword,
+          full_name: newAdminName,
+          role: "admin",
+        }),
       });
-      if (roleError) {
-        setRegisterError("Compte créé mais erreur lors de l'attribution du rôle: " + roleError.message);
-      } else {
-        setRegisterSuccess(`Admin "${newAdminName}" créé avec succès !`);
-        setNewAdminEmail(""); setNewAdminPassword(""); setNewAdminName("");
-        fetchAdmins();
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Erreur lors de la création de l'admin");
       }
+
+      setRegisterSuccess(`Admin "${newAdminName}" créé avec succès !`);
+      setNewAdminEmail("");
+      setNewAdminPassword("");
+      setNewAdminName("");
+      fetchAdmins();
+    } catch (error: any) {
+      setRegisterError(error.message || "Erreur inconnue");
+    } finally {
+      setRegisterLoading(false);
     }
-    setRegisterLoading(false);
-  };
+};
 
   const handleLogout = async () => { await signOut(); navigate("/"); };
 
@@ -228,7 +258,7 @@ export default function AdminPortal() {
                 {isAmbassador ? "L'Œil de l'Ambassade" : "Panel Administratif"}
               </h1>
               <p className="text-[10px] text-gold font-medium tracking-widest uppercase">
-                {isAmbassador ? "Son Excellence Mr l'Ambassadeur" : (user?.user_metadata?.full_name || "Administration")}
+                {isAmbassador ? "Son Excellence Mr l'Ambassadeur" : (user?.full_name || "Administration")}
               </p>
             </div>
           </div>

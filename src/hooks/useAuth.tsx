@@ -1,92 +1,188 @@
 import { useState, useEffect, createContext, useContext } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import type { User, Session } from "@supabase/supabase-js";
+
+type AppUser = {
+  id: string;
+  email: string;
+  full_name?: string;
+};
 
 interface AuthContextType {
-  user: User | null;
-  session: Session | null;
+  user: AppUser | null;
+  token: string | null;
   loading: boolean;
-  signUp: (email: string, password: string, fullName: string) => Promise<{ error: any }>;
+  signUp: (
+    email: string,
+    password: string,
+    fullName: string
+  ) => Promise<{ error: any }>;
   signIn: (email: string, password: string) => Promise<{ error: any }>;
   signOut: () => Promise<void>;
   userRole: string | null;
 }
 
+type MeResponse = {
+  user: AppUser;
+  role: string | null;
+};
+
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [session, setSession] = useState<Session | null>(null);
+  const [user, setUser] = useState<AppUser | null>(null);
+  const [token, setToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [userRole, setUserRole] = useState<string | null>(null);
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (_event, session) => {
-        setSession(session);
-        setUser(session?.user ?? null);
-        
-        if (session?.user) {
-          // Fetch role using setTimeout to avoid deadlock
-          setTimeout(async () => {
-            const { data } = await supabase
-              .from("user_roles")
-              .select("role")
-              .eq("user_id", session.user.id);
-            
-            if (data && data.length > 0) {
-              // Priority: ambassador > admin > user
-              const roles = data.map((r: any) => r.role);
-              if (roles.includes("ambassador")) setUserRole("ambassador");
-              else if (roles.includes("admin")) setUserRole("admin");
-              else setUserRole("user");
-            } else {
-              setUserRole("user");
-            }
-          }, 0);
-        } else {
+    const savedToken = localStorage.getItem("token");
+
+    if (!savedToken) {
+      setLoading(false);
+      return;
+    }
+
+    setToken(savedToken);
+
+    const loadSession = async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}/auth/me`, {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${savedToken}`,
+            "Content-Type": "application/json",
+          },
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          localStorage.removeItem("token");
+          setUser(null);
+          setToken(null);
           setUserRole(null);
+          setLoading(false);
+          return;
         }
-        
+
+        const sessionData: MeResponse = data;
+
+        setUser(sessionData.user);
+        setUserRole(sessionData.role || "user");
+      } catch (error) {
+        console.error("Erreur de restauration de session :", error);
+        localStorage.removeItem("token");
+        setUser(null);
+        setToken(null);
+        setUserRole(null);
+      } finally {
         setLoading(false);
       }
-    );
+    };
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      setUser(session?.user ?? null);
-      if (!session) setLoading(false);
-    });
-
-    return () => subscription.unsubscribe();
+    loadSession();
   }, []);
 
   const signUp = async (email: string, password: string, fullName: string) => {
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { full_name: fullName },
-        emailRedirectTo: window.location.origin,
-      },
-    });
-    return { error };
+    try {
+      const response = await fetch(`${API_BASE_URL}/auth/signup`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          password,
+          full_name: fullName,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        return {
+          error: {
+            message: data.error || "Erreur lors de l'inscription",
+          },
+        };
+      }
+
+      if (data.token) {
+        localStorage.setItem("token", data.token);
+        setToken(data.token);
+      }
+
+      setUser(data.user);
+      setUserRole(data.role || "user");
+
+      return { error: null };
+    } catch (error: any) {
+      return {
+        error: {
+          message: error.message || "Erreur réseau",
+        },
+      };
+    }
   };
 
   const signIn = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    return { error };
+    try {
+      const response = await fetch(`${API_BASE_URL}/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        return {
+          error: {
+            message: data.error || "Identifiants invalides",
+          },
+        };
+      }
+
+      localStorage.setItem("token", data.token);
+      setToken(data.token);
+      setUser(data.user);
+      setUserRole(data.role || "user");
+
+      return { error: null };
+    } catch (error: any) {
+      return {
+        error: {
+          message: error.message || "Erreur réseau",
+        },
+      };
+    }
   };
 
   const signOut = async () => {
-    await supabase.auth.signOut();
+    localStorage.removeItem("token");
     setUser(null);
-    setSession(null);
+    setToken(null);
     setUserRole(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, session, loading, signUp, signIn, signOut, userRole }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        token,
+        loading,
+        signUp,
+        signIn,
+        signOut,
+        userRole,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
@@ -94,6 +190,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (!context) throw new Error("useAuth must be used within an AuthProvider");
+
+  if (!context) {
+    throw new Error("useAuth must be used within an AuthProvider");
+  }
+
   return context;
 }

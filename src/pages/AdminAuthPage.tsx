@@ -22,17 +22,19 @@ export default function AdminAuthPage() {
     setLoading(true);
 
     const { error } = await signIn(email, password);
+
     if (error) {
       setError(
-        error.message === "Invalid login credentials"
+        error.message === "Identifiants invalides"
           ? "Identifiants incorrects. Accès réservé à l'administration."
-          : error.message
+          : error.message || "Connexion impossible."
       );
-    } else {
-      navigate("/admin-portal");
+      setLoading(false);
+      return;
     }
-    setLoading(false);
-  };
+
+    navigate("/admin-portal");
+ };
 
   return (
     <div className="sovereign-dark min-h-screen gabon-gradient blockchain-mesh coat-of-arms imigongo-pattern flex flex-col items-center justify-center p-6">
@@ -63,7 +65,7 @@ export default function AdminAuthPage() {
                 <Shield className="w-7 h-7 text-gold" />
               </div>
               <h2 className="text-xl font-serif font-bold text-foreground">
-                Portail Administratif
+                  TEST JOSEPH 8080
               </h2>
               <p className="text-sm text-muted-foreground">
                 Accès réservé – Ambassadeur & Administrateurs
@@ -136,10 +138,10 @@ export default function AdminAuthPage() {
 
         <div className="text-center space-y-2">
           <p className="text-xs text-muted-foreground">
-            République Gabonaise • Ministère de l'Intérieur
+           2026 Gabon-connect 
           </p>
           <p className="text-xs text-gold/50">
-            Propriété de l'État Gabonais - Sécurisé par INOV E-TECH
+             Sécurisé par BOUSSAMBA QUENUM Joseph - Développeur Fullstack
           </p>
         </div>
       </div>
